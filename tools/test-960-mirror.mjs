@@ -72,6 +72,16 @@ try {
   // Spegelboten har lärt sig av partierna efter att den skapades
   r = await a.call('/api/mirror/Anna_t');
   ok(r.mirror.style.games === 3 && r.mirror.style.moves > 0 && r.mirror.positions > 0, `spegelboten lärde sig av ${r.mirror.style.games} partier och ${r.mirror.style.moves} drag`);
+  // Remi och uppgivande mot datorn sparas, och spegelboten lär sig av dem
+  const ten = ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5', 'c3', 'Nf6', 'd3', 'd6'];
+  r = await a.call('/api/games/bot', { moves: ten, playerColor: 'w', botName: 'Spegel: Anna_t', botRating: 1200, drawAgreed: true });
+  const dg = await a.call(`/api/games/${r.id}`);
+  ok(dg.game?.result === '1/2-1/2' && dg.game.reason === 'agreement', 'remi mot datorn sparas');
+  r = await a.call('/api/games/bot', { moves: ten, playerColor: 'b', botName: 'Spegel: Anna_t', botRating: 1200, botResigned: true });
+  const rg = await a.call(`/api/games/${r.id}`);
+  ok(rg.game?.result === '0-1' && rg.game.reason === 'resign', 'boten ger upp: sparas som vinst för spelaren');
+  r = await a.call('/api/mirror/Anna_t');
+  ok(r.mirror.style.agreed === 1 && r.mirror.style.drawMove === 5, 'spegelboten lärde sig remin (drag 5)');
   r = await b.call('/api/mirror/Bertil_t');
   ok(r.mirror === null, 'Bertil har ingen spegelbot');
   r = await a.call('/api/mirror', {});

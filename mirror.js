@@ -12,7 +12,7 @@ module.exports = (ctx) => {
   const mq = {
     get: db.prepare('SELECT * FROM mirror_bots WHERE user_id = ?'),
     create: mirrored('INSERT OR REPLACE INTO mirror_bots (user_id, created_at) VALUES (?, ?)'),
-    games: db.prepare(`SELECT id, white_id, black_id, moves, variant, start_fen, white_acc, black_acc, result FROM games
+    games: db.prepare(`SELECT id, white_id, black_id, moves, variant, start_fen, white_acc, black_acc, result, reason FROM games
       WHERE (white_id = ?1 OR black_id = ?1) AND created_at >= ?2 AND moves != '' ORDER BY created_at DESC LIMIT 400`),
     count: db.prepare('SELECT COUNT(*) AS c, MAX(created_at) AS last FROM games WHERE (white_id = ?1 OR black_id = ?1) AND created_at >= ?2'),
   };
@@ -22,7 +22,7 @@ module.exports = (ctx) => {
 
   function compute(uid, since) {
     const book = new Map();
-    const s = { moves: 0, captures: 0, checks: 0, pawns: 0, equalTrades: 0, pieces: { p: 0, n: 0, b: 0, r: 0, q: 0, k: 0 }, games: 0, castled: 0, castleMoves: 0, earlyQueen: 0, accs: [], w: 0, d: 0, l: 0, g960: 0 };
+    const s = { moves: 0, captures: 0, checks: 0, pawns: 0, equalTrades: 0, pieces: { p: 0, n: 0, b: 0, r: 0, q: 0, k: 0 }, games: 0, castled: 0, castleMoves: 0, earlyQueen: 0, accs: [], w: 0, d: 0, l: 0, g960: 0, agreed: 0, agreedMoves: 0, resigned: 0, resignDeficit: 0, playedOut: 0 };
     for (const g of mq.games.all(uid, since)) {
       if (g.variant && g.variant !== '960') continue; // andra varianter har andra regler – lär inte av dem
       const color = g.white_id === uid ? 'w' : 'b';
@@ -56,6 +56,16 @@ module.exports = (ctx) => {
         if (mv.piece === 'q' && full < 8) queenEarly = true;
       }
       if (queenEarly) s.earlyQueen++;
+      // Remi och uppgivande: hur ofta, när, och hur mycket material du låg under när du gav upp.
+      const lost = g.result !== '1/2-1/2' && !won;
+      if (g.result === '1/2-1/2' && g.reason === 'agreement') { s.agreed++; s.agreedMoves += Math.ceil(sans.length / 2); }
+      if (lost && g.reason === 'resign') {
+        let mat = 0;
+        for (const ch of c.fen().split(' ')[0]) { const t = ch.toLowerCase(); if (VAL[t] != null) mat += (ch === t ? -1 : 1) * VAL[t]; }
+        s.resigned++;
+        s.resignDeficit += Math.max(0, color === 'w' ? -mat : mat);
+      }
+      if (lost && g.reason === 'checkmate') s.playedOut++;
     }
     const n = Math.max(1, s.moves), games = Math.max(1, s.games);
     const style = {
@@ -64,6 +74,10 @@ module.exports = (ctx) => {
       pieces: Object.fromEntries(Object.entries(s.pieces).map(([p, x]) => [p, x / n])),
       castle: s.castled / games, castleMove: s.castled ? s.castleMoves / s.castled : null, earlyQueen: s.earlyQueen / games,
       acc: s.accs.length ? s.accs.reduce((a, b) => a + b, 0) / s.accs.length : null, score: { w: s.w, d: s.d, l: s.l },
+      // null betyder "vet inte än" – då används normalvärden i webbläsaren.
+      drawRate: s.games >= 3 ? s.agreed / s.games : null, drawMove: s.agreed ? s.agreedMoves / s.agreed : null,
+      resignRate: s.resigned + s.playedOut >= 2 ? s.resigned / (s.resigned + s.playedOut) : null, resignDeficit: s.resigned ? s.resignDeficit / s.resigned : null,
+      agreed: s.agreed, resigned: s.resigned, playedOut: s.playedOut,
     };
     // Bara de 1500 vanligaste ställningarna skickas med, så att profilen hålls liten.
     const entries = [...book.entries()].map(([k, m]) => [k, Object.entries(m).sort((a, b) => b[1] - a[1])])

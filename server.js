@@ -475,6 +475,8 @@ app.post('/api/games/bot', (req, res) => {
   if (chess.isCheckmate()) [result, reason] = [chess.turn() === 'w' ? '0-1' : '1-0', 'checkmate'];
   else if (chess.isDraw()) [result, reason] = ['1/2-1/2', drawReason(chess)];
   else if (resigned) [result, reason] = [playerColor === 'w' ? '0-1' : '1-0', 'resign'];
+  else if (req.body?.botResigned) [result, reason] = [playerColor === 'w' ? '1-0' : '0-1', 'resign'];
+  else if (req.body?.drawAgreed && moves.length >= 10) [result, reason] = ['1/2-1/2', 'agreement'];
   else return res.status(400).json({ error: 'Partiet är inte slut.' });
   const bot = { name: String(botName || 'Dator').slice(0, 30), rating: Math.max(100, Math.min(3500, Number(botRating) || 0)) };
   const me = { name: req.user.username, rating: req.user.rating };

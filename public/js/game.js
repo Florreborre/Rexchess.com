@@ -6,9 +6,9 @@ import { finalCard } from './community.js';
 import { chatBox } from './chat.js';
 import { Board, parseFen } from './board.js';
 import { net, send, on } from './net.js';
-import { BOTS, botMove, botFromElo } from './engine.js';
+import { BOTS, botMove, botFromElo, getEngine } from './engine.js';
 import { make960, random960Fen } from './chess960.js';
-import { mirrorRating, describeStyle } from './mirror.js';
+import { mirrorRating, describeStyle, mirrorShouldResign, mirrorShouldOfferDraw, mirrorAcceptsDraw } from './mirror.js';
 import { chessFor, VARIANTS } from './variants.js';
 const Chess960 = make960(Chess);
 export const variantName = (v) => (v === '960' ? 'Chess960' : VARIANTS[v]?.name || null);
@@ -542,13 +542,24 @@ async function botThink(b) {
   const mv = await botMove(b.cfg, c);
   b.thinking = false;
   if (bot !== b || b.over) return;
+  // Spegelboten ger upp, som du brukar, när ställningen är hopplös.
+  if (b.cfg.mirror && mv.eval != null && mirrorShouldResign(b.cfg.mirror, mv.eval, b)) {
+    b.over = { result: b.color === 'w' ? '1-0' : '0-1', reason: 'resign' };
+    b.note = `${b.cfg.name} gav upp.`;
+    botFinish(b, { botResigned: true });
+    b.draw?.();
+    return;
+  }
   b.moves.push(c.move(mv).san);
+  b.playerOffer = false;
+  if (b.cfg.mirror && mv.eval != null && mirrorShouldOfferDraw(b.cfg.mirror, mv.eval, Math.ceil(b.moves.length / 2), b)) b.botOffer = true;
   botAfterMove(b);
 }
-function botFinish(b, resigned = false) {
+function botFinish(b, extra = {}) {
+  const resigned = extra === true || !!extra.resigned;
   playSound(endSound(b.over, b.color));
   if (state.user && (!b.startFen || b.variant === '960') && b.moves.length >= 2) {
-    api('/api/games/bot', { moves: b.moves, playerColor: b.color, botName: b.cfg.name, botRating: b.cfg.rating, resigned, variant: b.variant, startFen: b.variant === '960' ? b.startFen : undefined })
+    api('/api/games/bot', { moves: b.moves, playerColor: b.color, botName: b.cfg.name, botRating: b.cfg.rating, resigned, botResigned: !!extra.botResigned, drawAgreed: !!extra.drawAgreed, variant: b.variant, startFen: b.variant === '960' ? b.startFen : undefined })
       .then((r) => { b.savedId = r.id; b.draw?.(); })
       .catch(() => {});
   }
@@ -563,6 +574,7 @@ export function botView(ctx) {
       if (b.over || b.thinking) return;
       let mv;
       try { mv = screen.chess.move({ from, to, promotion }); } catch { return; }
+      b.botOffer = false; // ett drag är ett nej till botens remierbjudande
       b.moves.push(mv.san);
       botAfterMove(b);
     },
@@ -578,6 +590,7 @@ export function botView(ctx) {
     let panel;
     if (b.over) {
       panel = [h('div.result', h('h3', resultText(b.over, b.color)),
+        b.note && h('p', b.note),
         h('p.muted', state.user ? 'Partier mot datorn påverkar inte din rating.' : 'Logga in för att spara dina partier.'),
         h('div.btnrow',
           (!b.startFen || b.variant === '960') && h('button.primary', {
@@ -589,16 +602,37 @@ export function botView(ctx) {
           }, 'Analysera partiet'),
           h('button', { onclick: () => { bot = null; ctx.refresh(); } }, 'Nytt parti')))];
     } else {
-      panel = [h('div.btnrow',
+      const agree = () => { b.botOffer = false; b.over = { result: '1/2-1/2', reason: 'agreement' }; botFinish(b, { drawAgreed: true }); b.draw(); };
+      panel = [
+        b.botOffer && h('div.offer', `${b.cfg.name} erbjuder remi.`,
+          h('div.btnrow', h('button.primary', { onclick: agree }, 'Acceptera'), h('button', { onclick: () => { b.botOffer = false; b.draw(); } }, 'Avböj'))),
+        b.note && h('p.muted', b.note),
+        h('div.btnrow',
+        h('button', {
+          disabled: b.thinking || b.playerOffer || b.moves.length < 10,
+          title: 'Remi kan erbjudas efter fem drag',
+          onclick: async () => {
+            // Boten svarar utifrån ställningen: står den bättre spelar den vidare. Spegelboten svarar som du brukar.
+            b.playerOffer = true; b.note = `${b.cfg.name} funderar på remierbjudandet…`; b.draw();
+            const c = chessFrom(b.moves, b.startFen, b.variant), is960 = typeof c.fenX === 'function';
+            const r = await getEngine().search(is960 ? c.fenX() : c.fen(), { depth: 10, chess960: is960 });
+            if (bot !== b || b.over) return;
+            const l = r.lines[0] || { cp: 0 };
+            let ev = l.mate != null ? (l.mate > 0 ? 10000 : -10000) : l.cp;
+            if (c.turn() === b.color) ev = -ev; // värderingen gäller sidan vid draget – vänd den till botens sida
+            const yes = b.cfg.mirror ? mirrorAcceptsDraw(b.cfg.mirror, ev) : ev <= 30;
+            if (yes) { b.note = `${b.cfg.name} tackade ja till remi.`; agree(); } else { b.note = `${b.cfg.name} tackade nej till remi.`; b.draw(); }
+          },
+        }, 'Erbjud remi'),
         h('button', {
           disabled: b.thinking || b.moves.length < (b.color === 'w' ? 2 : 3),
           onclick: () => { b.moves.splice(-2); b.draw(); },
         }, 'Ångra drag'),
         confirmButton('Ge upp', () => {
           b.over = { result: b.color === 'w' ? '0-1' : '1-0', reason: 'resign' };
-          botFinish(b, true);
+          botFinish(b, { resigned: true });
           b.draw();
-        }))];
+        }))].filter(Boolean);
     }
     screen.update({
       moves: b.moves, startFen: b.startFen, variant: b.variant, orientation: b.color, movable: !b.over && !b.thinking && turn === b.color ? b.color : null,

@@ -65,11 +65,44 @@ export async function mirrorMove(profile, chess) {
   // Temperatur: hur mycket sämre drag den är beredd att välja. Hög träffsäkerhet ger en exakt bot.
   const acc = profile.style?.acc;
   const T = acc != null ? clamp((100 - acc) * 5, 15, 250) : clamp(320 - rating / 7, 20, 250);
+  const first = res.lines[0], evalCp = first.mate != null ? (first.mate > 0 ? 10000 - first.mate * 10 : -10000 - first.mate * 10) : first.cp;
   const top = Math.max(...cands.map((c) => c.val));
   const weights = cands.map((c) => Math.exp((c.val - top) / T));
   let r = Math.random() * weights.reduce((a, b) => a + b, 0);
-  for (let i = 0; i < cands.length; i++) { r -= weights[i]; if (r <= 0) return pickMove(cands[i].m); }
-  return pickMove(cands[0].m);
+  for (let i = 0; i < cands.length; i++) { r -= weights[i]; if (r <= 0) return { ...pickMove(cands[i].m), eval: evalCp }; }
+  return { ...pickMove(cands[0].m), eval: evalCp };
+}
+
+// ---------- Remi och uppgivande, som spelaren brukar göra ----------
+// evalCp är motorns värdering från botens sida (positiv = boten står bättre). `b` håller räknare mellan dragen.
+export function mirrorShouldResign(profile, evalCp, b) {
+  const s = profile.style || {};
+  // Hur mycket boten måste ligga under: som spelaren brukade ligga under när hen gav upp (standard: ungefär ett torn och en bonde).
+  const limit = clamp((s.resignDeficit != null ? s.resignDeficit : 6) * 100, 300, 1500);
+  b.lowCount = evalCp <= -limit ? (b.lowCount || 0) + 1 : 0;
+  if (b.lowCount < (evalCp <= -9000 ? 1 : 2)) return false;
+  // Spelar du alltid ända till matt gör boten också det.
+  const rate = s.resignRate != null ? s.resignRate : 0.85;
+  if (b.resignRolled) return b.resignRolled === 'yes';
+  b.resignRolled = Math.random() < rate ? 'yes' : 'no';
+  return b.resignRolled === 'yes';
+}
+export function mirrorShouldOfferDraw(profile, evalCp, fullmove, b) {
+  const s = profile.style || {};
+  b.evenCount = Math.abs(evalCp) <= 40 ? (b.evenCount || 0) + 1 : 0;
+  if (b.evenCount < 3 || fullmove < (s.drawMove ? Math.max(12, s.drawMove - 5) : 30)) return false;
+  if (b.lastOffer != null && fullmove - b.lastOffer < 10) return false;
+  const rate = s.drawRate != null ? s.drawRate : 0.08;
+  if (Math.random() >= clamp(rate * 3, 0.03, 0.5)) return false;
+  b.lastOffer = fullmove;
+  return true;
+}
+export function mirrorAcceptsDraw(profile, evalCp) {
+  const s = profile.style || {};
+  if (evalCp <= -150) return true; // står sämre: tackar ja
+  if (evalCp >= 100) return false; // står bättre: spelar vidare
+  const rate = s.drawRate != null ? s.drawRate : 0.1;
+  return Math.random() < clamp(0.3 + rate * 3, 0.15, 0.9);
 }
 
 // Kort beskrivning av stilen, för sidan där man väljer motståndare.
@@ -84,5 +117,7 @@ export function describeStyle(style) {
   const fav = Object.entries(style.pieces || {}).filter(([p]) => p !== 'p' && p !== 'k').sort((a, b) => ratio(b[1], BASE.pieces[b[0]]) - ratio(a[1], BASE.pieces[a[0]]))[0];
   if (fav && ratio(fav[1], BASE.pieces[fav[0]]) > 0.15) out.push(`Favoritpjäs: ${{ n: 'springaren', b: 'löparen', r: 'tornet', q: 'damen' }[fav[0]]}.`);
   if (style.acc != null) out.push(`Träffsäkerhet ungefär ${style.acc.toFixed(0)}, så den gör ungefär lika många misstag som du.`);
+  if (style.agreed) out.push(`Har kommit överens om remi i ${style.agreed} av ${style.games} partier${style.drawMove ? `, i snitt i drag ${Math.round(style.drawMove)}` : ''}.`);
+  if (style.resignRate != null) out.push(style.resignRate >= 0.6 ? `Ger upp när det ser hopplöst ut${style.resignDeficit != null ? ` (i snitt ${style.resignDeficit.toFixed(1)} bönder under)` : ''}.` : style.resignRate <= 0.25 ? 'Ger nästan aldrig upp – spelar till matt.' : 'Ger upp ibland, spelar ibland till matt.');
   return out;
 }
