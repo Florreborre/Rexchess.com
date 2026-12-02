@@ -2,6 +2,7 @@
 import { h, svg, state, api, titleEl, userLink, flagEl, countryName, avatarImg, crownEl, icon } from './util.js';
 import { matchOpening } from './openings.js';
 import { VARIANTS } from './variants.js';
+import { startMirrorGame } from './game.js';
 
 const pct = (n, total) => (total ? Math.round((100 * n) / total) : 0);
 const timeClass = (tc) => {
@@ -136,6 +137,7 @@ export function profileView(ctx, rawName) {
         user.club && h('a.btn.small', { href: `/clubs/${user.club.id}` }, `Klubb: ${user.club.name}`),
         h('a.btn.small', { href: `/blog?user=${encodeURIComponent(user.username)}` }, 'Blogg'),
         user.gameId && h('a.btn.small.primary', { href: `/watch/${user.gameId}` }, 'Titta på partiet'),
+        user.mirror && h('button.small', { onclick: () => api(`/api/mirror/${encodeURIComponent(user.username)}`).then(({ mirror }) => mirror && startMirrorGame(mirror)) }, own ? 'Spela mot min spegelbot' : `Spela mot ${user.username}s spegelbot`),
         own && h('a.btn.small', { href: '/settings' }, 'Inställningar och konto'),
         state.user && !own && h('button.small', { onclick: () => api(`/api/block/${user.blocked ? 'unblock' : 'block'}`, { username: user.username }).then(load) }, user.blocked ? 'Sluta blockera' : 'Blockera'),
         state.user && !own && h('button.small', {
@@ -162,7 +164,7 @@ export function profileView(ctx, rawName) {
           tile(label, user.ratings[k].games && !user.provisional ? user.ratings[k].rating : '–', `${user.ratings[k].games} ${user.ratings[k].games === 1 ? 'parti' : 'partier'}`)),
           tile('Problem', user.puzzleRating, `${user.puzzlesSolved} lösta`),
           tile('Veckoliga', user.league || 'Brons', `${user.stars || 0} stjärnor · ${user.followers || 0} följare`)),
-        user.variants && Object.values(user.variants).some((v) => v.games) && h('div.tiles', Object.entries(VARIANTS).filter(([k]) => user.variants[k]?.games).map(([k, v]) =>
+        user.variants && Object.values(user.variants).some((v) => v.games) && h('div.tiles', Object.entries({ 960: { name: 'Chess960' }, ...VARIANTS }).filter(([k]) => user.variants[k]?.games).map(([k, v]) =>
           tile(v.name, user.variants[k].rating, `${user.variants[k].games} ${user.variants[k].games === 1 ? 'parti' : 'partier'}`))),
         h('p.muted', 'Rating per betänketid: bullet (under 3 min), blixt (3–9 min) och snabb (10 min och längre). Siffrorna nedan gäller alla rankade partier.'),
         h('div.tiles',

@@ -307,7 +307,7 @@ module.exports = (ctx) => {
     }
   }
   // Topplistor för schackvarianterna (kolumnerna v_crazyhouse, v_koth, v_3check, v_atomic)
-  const VARIANT_COLS = { crazyhouse: 'v_crazyhouse', koth: 'v_koth', '3check': 'v_3check', atomic: 'v_atomic' };
+  const VARIANT_COLS = { 960: 'v_960', crazyhouse: 'v_crazyhouse', koth: 'v_koth', '3check': 'v_3check', atomic: 'v_atomic' };
   const variantBoard = Object.fromEntries(Object.entries(VARIANT_COLS).map(([k, c]) => [k, one(`SELECT username, country, crown_until, ${c} AS rating, peak, trophies, games, ${c}_g AS class_games, wins, losses, draws
     FROM users WHERE ${c}_g > 0 AND banned = 0 ORDER BY ${c} DESC LIMIT 50`)]));
   function leaderboard(req, res) {
@@ -502,7 +502,7 @@ module.exports = (ctx) => {
       if (i < 0) i = 0;
       const [b] = left.splice(i, 1);
       met.add(pairKey(a, b));
-      const g = createGame(a, b, t.tc, tid);
+      const g = createGame(a, b, t.tc, tid, false, t.variant || null);
       g.noAbort = true; // i rundor räknas även partier där någon aldrig drar
       games.add(g.id);
     }
@@ -749,6 +749,7 @@ module.exports = (ctx) => {
   }
   function profileExtra(u, viewer) {
     return {
+      mirror: !!one('SELECT 1 AS x FROM mirror_bots WHERE user_id = ?').get(u.id),
       variants: Object.fromEntries(Object.entries(VARIANT_COLS).map(([k, c]) => [k, { rating: u[c], games: u[c + '_g'] }])),
       achievements: achievementsOf(u.id), club: r.clubOf.get(u.id) || null, gameId: [...gamesOf(u.id).keys()][0] || null,
       blocked: viewer ? isBlocked(viewer.id, u.id) : false, banned: viewer?.is_admin ? !!u.banned : undefined,

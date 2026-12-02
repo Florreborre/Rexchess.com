@@ -205,7 +205,7 @@ function gamesView() {
 function leaderboardView() {
   let by = '';
   const el = h('div.card.wide', h('h2', 'Topplista'), h('p.muted', 'Laddar…'));
-  const tabs = () => h('div.tabs.small.wrap', [['', 'Totalt'], ['bullet', 'Bullet'], ['blitz', 'Blixt'], ['rapid', 'Snabb'], ['season', 'Säsong'], ...Object.entries(VARIANTS).map(([k, v]) => [k, v.name])].map(([k, label]) =>
+  const tabs = () => h('div.tabs.small.wrap', [['', 'Totalt'], ['bullet', 'Bullet'], ['blitz', 'Blixt'], ['rapid', 'Snabb'], ['season', 'Säsong'], ['960', 'Chess960'], ...Object.entries(VARIANTS).map(([k, v]) => [k, v.name])].map(([k, label]) =>
     h('button' + (by === k ? '.active' : ''), { onclick: () => { by = k; load(); } }, label)));
   const loadSeason = () => api('/api/seasons').then((s) => {
     el.replaceChildren(...[h('h2', 'Topplista'), tabs(),

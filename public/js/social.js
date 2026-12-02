@@ -3,10 +3,12 @@ import { Chess } from '/vendor/chess.js';
 import { h, state, api, REASONS, go, titleEl, userLink, crownEl, icon } from './util.js';
 import { Board } from './board.js';
 import { net, send, on } from './net.js';
+import { VARIANTS } from './variants.js';
 const gameIn = (tid) => [...net.games.values()].find((g) => !g.over && g.tournament === tid);
 import { chatBox } from './chat.js';
 
 const TCS = ['1+0', '2+1', '3+0', '3+2', '5+0', '5+3', '10+0', '10+5', '15+10'];
+const variantLabel = (v) => (v === '960' ? 'Chess960' : VARIANTS[v]?.name || v);
 const select = (options, value) => h('select', options.map(([v, label]) => h('option', { value: v, selected: v === value }, label)));
 // Fält för turneringens tider: betänketid (minuter + sekunder per drag), längd och ev. minuter till start.
 function timeFields(init, withStart = true) {
@@ -131,6 +133,7 @@ export function tournamentsView(ctx, showForm) {
       const fields = timeFields({ tc: '3+2', duration: 30, startsIn: 5 });
       const format = select([['arena', 'Arena'], ['swiss', 'Schweizer'], ['knockout', 'Utslagning']], 'arena');
       const rounds = h('input.num', { type: 'number', min: 2, max: 9, value: 5 });
+      const variant = select([['', 'Vanligt schack'], ['960', 'Chess960'], ...Object.entries(VARIANTS).map(([k, v]) => [k, v.name])], '');
       const err = h('p.error');
       stack.append(h('div.card.wide',
         h('h2', 'Skapa en turnering'),
@@ -139,13 +142,14 @@ export function tournamentsView(ctx, showForm) {
           onsubmit: async (e) => {
             e.preventDefault();
             try {
-              const { id } = await api('/api/tournaments', { name: name.value, ...fields.values(), format: format.value, rounds: Number(rounds.value) });
+              const { id } = await api('/api/tournaments', { name: name.value, ...fields.values(), format: format.value, rounds: Number(rounds.value), variant: variant.value || null });
               go(`/tournament/${id}`);
             } catch (ex) { err.textContent = ex.message; }
           },
         },
         name,
-        h('div.formrow', h('label', 'Format ', format), h('label', 'Rundor (schweizer) ', rounds)),
+        h('div.formrow', h('label', 'Format ', format), h('label', 'Rundor (schweizer) ', rounds), h('label', 'Variant ', variant)),
+        h('p.muted', 'Turneringar i Chess960 och de andra varianterna räknas till variantens egen rating.'),
         h('p.muted', 'Schweizer: alla spelar ett fast antal rundor mot motståndare med liknande poäng. Utslagning: förloraren åker ut, och vid remi går svart vidare. I båda startar nästa runda när alla partier är klara, och längden nedan används inte.'),
         fields.row,
         h('p.muted', 'Skriv 0 vid "Startar om" för att starta direkt. Du kan också starta i förtid eller ändra tiderna på turneringens sida.'),
@@ -162,7 +166,7 @@ export function tournamentsView(ctx, showForm) {
         tournaments.length ? h('div.tablewrap', h('table',
           h('thead', h('tr', ['Namn', 'Tid', 'Längd', 'Spelare', 'Status', ''].map((t) => h('th', t)))),
           h('tbody', tournaments.map((t) => h('tr',
-            h('td', t.weekly ? h('span.weeklytag', icon('crown', 14)) : null, h('strong', t.name), h('span.muted', ` av ${t.creator_name}`)), h('td', t.tc), h('td', `${t.duration} min`), h('td', t.players),
+            h('td', t.weekly ? h('span.weeklytag', icon('crown', 14)) : null, h('strong', t.name), t.variant ? h('span.booktag', variantLabel(t.variant)) : null, h('span.muted', ` av ${t.creator_name}`)), h('td', t.tc), h('td', `${t.duration} min`), h('td', t.players),
             h('td', h('span.' + (t.status === 'running' ? 'up' : t.status === 'open' ? 'gold' : 'muted'), statusText(t, now))),
             h('td', h('a.btn.small', { href: `/tournament/${t.id}` }, 'Öppna')))))))
           : h('p.muted', 'Det finns inga turneringar ännu. Skapa den första!'));
@@ -228,7 +232,7 @@ export function tournamentView(ctx, id) {
     tick();
     el.replaceChildren(...[
       h('div.revhead', h('h2', t.name), h('a.btn.small', { href: '/tournaments' }, 'Alla turneringar')),
-      h('p.muted', `${{ arena: 'Arena', swiss: `Schweizer, ${t.rounds} rundor`, knockout: 'Utslagning' }[t.format] || 'Arena'} · ${t.tc}${t.format === 'arena' ? ` · ${t.duration} min` : ''} · skapad av ${t.creator_name}`),
+      h('p.muted', `${t.variant ? variantLabel(t.variant) + ' · ' : ''}${{ arena: 'Arena', swiss: `Schweizer, ${t.rounds} rundor`, knockout: 'Utslagning' }[t.format] || 'Arena'} · ${t.tc}${t.format === 'arena' ? ` · ${t.duration} min` : ''} · skapad av ${t.creator_name}`),
       status,
       t.status === 'finished' && players[0]?.games > 0 && h('p.winner', icon('trophy', 20), ' ', `Segrare: ${players[0].username} med ${players[0].score} poäng`),
       data.match && h('div.matchscore',

@@ -48,6 +48,13 @@ export function make960(Chess) {
     _count() { const k = this._key(); this.reps.set(k, (this.reps.get(k) || 0) + 1); }
 
     fen() { return this.c.fen(); }
+    // FEN där rockadrätterna anges med tornens linjer (t.ex. "HAha"), som Stockfish förstår i Chess960-läge.
+    fenX() {
+      const f = this.c.fen().split(' ');
+      const r = this.rights, cr = (r.w.k || '').toUpperCase() + (r.w.q || '').toUpperCase() + (r.b.k || '') + (r.b.q || '');
+      f[2] = cr || '-';
+      return f.join(' ');
+    }
     turn() { return this.c.turn(); }
     board() { return this.c.board(); }
     get(sq) { return this.c.get(sq); }

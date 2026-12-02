@@ -7,7 +7,8 @@ import { chatBox } from './chat.js';
 import { Board, parseFen } from './board.js';
 import { net, send, on } from './net.js';
 import { BOTS, botMove, botFromElo } from './engine.js';
-import { make960 } from './chess960.js';
+import { make960, random960Fen } from './chess960.js';
+import { mirrorRating, describeStyle } from './mirror.js';
 import { chessFor, VARIANTS } from './variants.js';
 const Chess960 = make960(Chess);
 export const variantName = (v) => (v === '960' ? 'Chess960' : VARIANTS[v]?.name || null);
@@ -207,7 +208,7 @@ export function lobbyView() {
   const draw = () => {
     online.replaceChildren(h('h2', 'Spela online'),
       h('div.tabs.small.wrap', [[null, 'Standard'], ['960', 'Chess960'], ...Object.entries(VARIANTS).map(([k, v]) => [k, v.name])].map(([v, label]) => h('button' + (lobbyVariant === v ? '.active' : ''), { onclick: () => { lobbyVariant = v; draw(); } }, label))),
-      h('p.muted', lobbyVariant === '960' ? 'Chess960: pjäserna på första raden ställs upp slumpvis (kungen alltid mellan tornen). Orankat.'
+      h('p.muted', lobbyVariant === '960' ? 'Chess960: pjäserna på första raden ställs upp slumpvis (kungen alltid mellan tornen). Egen rating för Chess960.'
         : VARIANTS[lobbyVariant] ? `${VARIANTS[lobbyVariant].desc} Egen rating för varianten.` : 'Rankade partier mot andra spelare. Välj betänketid: minuter + sekunder som läggs till per drag.'));
     if (!state.user) {
       online.append(h('p', 'Du behöver ett konto för att spela online.'), h('a.btn.primary', { href: '/login' }, 'Logga in / skapa konto'));
@@ -448,7 +449,6 @@ export function onlineGameView(ctx, id) {
       panel = [h('div.result',
         h('h3', resultText(g.over, me)),
         !r && g.over.result !== '*' && g.variant !== '960' && h('p.muted', 'Placeringsparti: din rating visas när du har spelat fem rankade partier.'),
-        g.variant === '960' && g.over.result !== '*' && h('p.muted', 'Chess960 är orankat.'),
         r && h('p.ratingchange', 'Rating: ', h('strong', r[1]), ' ', h('span.' + (diff >= 0 ? 'up' : 'down'), `${diff >= 0 ? '+' : ''}${diff}`)),
         g.over.result !== '*' && !g.variant && summaryBox(g, me),
         h('div.btnrow',
@@ -516,16 +516,16 @@ export function watchView(ctx, id) {
 }
 
 // ---------- Parti mot datorn ----------
-let bot = null; // { cfg, color (spelarens färg), moves, over, thinking, savedId, draw }
+let bot = null; // { cfg, color (spelarens färg), moves, over, thinking, savedId, draw, variant, startFen }
 
-function chessFrom(moves, fen) {
-  const c = new Chess(fen);
+function chessFrom(moves, fen, variant = null) {
+  const c = variant === '960' ? new Chess960(fen) : new Chess(fen);
   for (const san of moves) c.move(san);
   return c;
 }
 
 function botAfterMove(b) {
-  const c = chessFrom(b.moves, b.startFen);
+  const c = chessFrom(b.moves, b.startFen, b.variant);
   if (c.isCheckmate()) b.over = { result: c.turn() === 'w' ? '0-1' : '1-0', reason: 'checkmate' };
   else if (c.isDraw()) {
     b.over = { result: '1/2-1/2', reason: c.isStalemate() ? 'stalemate' : c.isInsufficientMaterial() ? 'insufficient' : c.isThreefoldRepetition() ? 'repetition' : 'fifty' };
@@ -538,7 +538,7 @@ async function botThink(b) {
   if (b.thinking) return;
   b.thinking = true;
   b.draw?.();
-  const c = chessFrom(b.moves, b.startFen);
+  const c = chessFrom(b.moves, b.startFen, b.variant);
   const mv = await botMove(b.cfg, c);
   b.thinking = false;
   if (bot !== b || b.over) return;
@@ -547,8 +547,8 @@ async function botThink(b) {
 }
 function botFinish(b, resigned = false) {
   playSound(endSound(b.over, b.color));
-  if (state.user && !b.startFen && b.moves.length >= 2) {
-    api('/api/games/bot', { moves: b.moves, playerColor: b.color, botName: b.cfg.name, botRating: b.cfg.rating, resigned })
+  if (state.user && (!b.startFen || b.variant === '960') && b.moves.length >= 2) {
+    api('/api/games/bot', { moves: b.moves, playerColor: b.color, botName: b.cfg.name, botRating: b.cfg.rating, resigned, variant: b.variant, startFen: b.variant === '960' ? b.startFen : undefined })
       .then((r) => { b.savedId = r.id; b.draw?.(); })
       .catch(() => {});
   }
@@ -574,16 +574,16 @@ export function botView(ctx) {
   };
   b.draw = () => {
     const { me, it } = players();
-    const turn = chessFrom(b.moves, b.startFen).turn();
+    const turn = chessFrom(b.moves, b.startFen, b.variant).turn();
     let panel;
     if (b.over) {
       panel = [h('div.result', h('h3', resultText(b.over, b.color)),
         h('p.muted', state.user ? 'Partier mot datorn påverkar inte din rating.' : 'Logga in för att spara dina partier.'),
         h('div.btnrow',
-          !b.startFen && h('button.primary', {
+          (!b.startFen || b.variant === '960') && h('button.primary', {
             onclick: () => {
               const [white, black] = b.color === 'w' ? [me, it] : [it, me];
-              state.review = { moves: [...b.moves], white, black, result: b.over.result, reason: b.over.reason };
+              state.review = { moves: [...b.moves], white, black, result: b.over.result, reason: b.over.reason, variant: b.variant, startFen: b.variant === '960' ? b.startFen : undefined };
               go(b.savedId ? `/review/${b.savedId}` : '/review/local');
             },
           }, 'Analysera partiet'),
@@ -601,15 +601,15 @@ export function botView(ctx) {
         }))];
     }
     screen.update({
-      moves: b.moves, startFen: b.startFen, orientation: b.color, movable: !b.over && !b.thinking && turn === b.color ? b.color : null,
+      moves: b.moves, startFen: b.startFen, variant: b.variant, orientation: b.color, movable: !b.over && !b.thinking && turn === b.color ? b.color : null,
       premovable: !b.over && (b.thinking || turn !== b.color) ? b.color : null,
       top: it, bottom: me, clocks: null,
-      status: b.over ? 'Partiet är slut' : b.thinking ? `${b.cfg.name} tänker…` : 'Din tur',
+      status: (b.variant === '960' ? 'Chess960 · ' : '') + (b.over ? 'Partiet är slut' : b.thinking ? `${b.cfg.name} tänker…` : 'Din tur'),
       panel,
     });
   };
   b.draw();
-  if (!b.over && !b.thinking && chessFrom(b.moves, b.startFen).turn() !== b.color) botThink(b);
+  if (!b.over && !b.thinking && chessFrom(b.moves, b.startFen, b.variant).turn() !== b.color) botThink(b);
   return { el: screen.el, destroy() { b.draw = null; screen.destroy(); } };
 }
 
@@ -620,13 +620,46 @@ export function startBotGame({ cfg, color, startFen }) {
   go('/bot');
 }
 
+// Spelar mot en spelares spegelbot (används även från profilsidan).
+export function startMirrorGame(profile, variant = null, color = null) {
+  const is960 = variant === '960';
+  const cfg = { name: `Spegel: ${profile.owner}`, rating: mirrorRating(profile, is960), mirror: profile };
+  const mine = color || (Math.random() < 0.5 ? 'w' : 'b');
+  bot = { cfg, color: mine, moves: [], over: null, thinking: false, savedId: null, draw: null, variant: is960 ? '960' : null, startFen: is960 ? random960Fen() : undefined };
+  playSound('start');
+  go('/bot');
+}
+
+let botVariant = null; // null = vanligt schack, '960' = Chess960
 function botSetup(ctx) {
-  let chosen = BOTS[5], color = 'w';
+  let chosen = BOTS[5], color = 'w', mirror = undefined;
   const el = h('div.card.wide');
+  if (state.user) api(`/api/mirror/${encodeURIComponent(state.user.username)}`).then((r) => { mirror = r.mirror; draw(); }).catch(() => {});
+  const mirrorCard = () => {
+    if (!state.user) return h('div.mirrorcard', h('h3', 'Spegelboten'), h('p.muted', 'Logga in för att skapa en bot som lär sig spela precis som du.'));
+    if (mirror === undefined) return h('div.mirrorcard', h('p.muted', 'Laddar spegelboten…'));
+    if (!mirror) {
+      return h('div.mirrorcard', h('h3', icon('users', 18), ' Din spegelbot'),
+        h('p', 'En motståndare som lär sig spela som du. Den börjar helt blind och tittar inte på dina gamla partier – den lär sig bara av de partier du spelar från och med att du skapar den: vilka öppningar du väljer, hur ofta du slår och schackar, när du rockerar och hur exakt du spelar. Ju mer du spelar, desto mer lik dig blir den.'),
+        h('button.primary', { onclick: () => api('/api/mirror', {}).then((r) => { mirror = r.mirror; draw(); }).catch((e) => alert(e.message)) }, 'Skapa min spegelbot'));
+    }
+    const s = mirror.style;
+    return h('div.mirrorcard',
+      h('h3', icon('users', 18), ' Din spegelbot'),
+      h('p.muted', `Skapad ${new Date(mirror.createdAt).toLocaleDateString('sv-SE')} · har lärt sig av ${s.games} ${s.games === 1 ? 'parti' : 'partier'} och ${s.moves} av dina drag · ${mirror.positions} ställningar i din öppningsbok · spelar på din nivå (${mirrorRating(mirror, botVariant === '960')})`),
+      h('ul.why', describeStyle(s).map((t) => h('li', t))),
+      h('div.btnrow.left',
+        h('button.primary', { onclick: () => startMirrorGame(mirror, botVariant, color === 'r' ? null : color) }, botVariant === '960' ? 'Spela Chess960 mot spegelboten' : 'Spela mot spegelboten'),
+        h('button.small', { onclick: () => confirm('Börja om från noll? Spegelboten glömmer allt den har lärt sig och börjar lära sig igen från och med nu.') && api('/api/mirror', {}).then((r) => { mirror = r.mirror; draw(); }) }, 'Börja om från noll')));
+  };
   const custom = h('input.num', { type: 'number', min: 250, max: 3200, step: 50, value: 1500 });
   const draw = () => {
     el.replaceChildren(
       h('h2', 'Spela mot datorn'),
+      h('div.tabs.small', [[null, 'Vanligt schack'], ['960', 'Chess960']].map(([v, label]) => h('button' + (botVariant === v ? '.active' : ''), { onclick: () => { botVariant = v; draw(); } }, label))),
+      botVariant === '960' ? h('p.muted', 'Chess960: pjäserna på första raden ställs upp slumpvis. Alla motståndare, även spegelboten, kan spela det.') : '',
+      mirrorCard(),
+      h('h3', 'Välj motståndare'),
       h('div.botgrid', BOTS.map((b) =>
         h('button.bot' + (b === chosen ? '.active' : ''), { onclick: () => { chosen = b; draw(); } },
           h('strong', b.name), h('span.prating', b.rating), h('span.muted', b.desc)))),
@@ -639,7 +672,7 @@ function botSetup(ctx) {
       h('button.primary.big', {
         onclick: () => {
           const mine = color === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
-          bot = { cfg: chosen, color: mine, moves: [], over: null, thinking: false, savedId: null, draw: null };
+          bot = { cfg: chosen, color: mine, moves: [], over: null, thinking: false, savedId: null, draw: null, variant: botVariant, startFen: botVariant === '960' ? random960Fen() : undefined };
           playSound('start');
           ctx.refresh();
         },

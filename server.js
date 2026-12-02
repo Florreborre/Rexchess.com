@@ -11,7 +11,9 @@ const { DatabaseSync } = require('node:sqlite');
 const { make960, random960Fen } = require('./public/js/chess960.js');
 const Chess960 = make960(Chess);
 const { chessFor, VARIANTS } = require('./public/js/variants.js');
-const VARIANT_KEYS = Object.keys(VARIANTS); // crazyhouse, koth, 3check, atomic – varje variant har en egen rating
+const VARIANT_KEYS = [...Object.keys(VARIANTS), '960']; // crazyhouse, koth, 3check, atomic och Chess960 – varje variant har en egen rating
+const ratedVariant = (v) => VARIANT_KEYS.includes(v);
+const variantLabel = (v) => (v === '960' ? 'Chess960' : VARIANTS[v]?.name || v);
 const vcol = (v) => 'v_' + v.replace(/\W/g, '');
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -101,11 +103,12 @@ const SCHEMA = `
   CREATE TABLE IF NOT EXISTS blog_posts (id TEXT PRIMARY KEY, user_id INTEGER, username TEXT, title TEXT NOT NULL, body TEXT NOT NULL, game_id TEXT, created_at INTEGER NOT NULL, likes INTEGER NOT NULL DEFAULT 0);
   CREATE TABLE IF NOT EXISTS blog_comments (id TEXT PRIMARY KEY, post_id TEXT NOT NULL, user_id INTEGER, username TEXT, text TEXT NOT NULL, created_at INTEGER NOT NULL);
   CREATE TABLE IF NOT EXISTS blog_likes (post_id TEXT NOT NULL, user_id INTEGER NOT NULL, PRIMARY KEY (post_id, user_id));
+  CREATE TABLE IF NOT EXISTS mirror_bots (user_id INTEGER PRIMARY KEY, created_at INTEGER NOT NULL);
   CREATE TABLE IF NOT EXISTS follows (follower_id INTEGER NOT NULL, followee_id INTEGER NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY (follower_id, followee_id));
 `;
 const TABLES = ['users', 'sessions', 'games', 'friendships', 'tournaments', 'tournament_players', 'achievements', 'seasons', 'clubs', 'club_members',
   'reports', 'blocks', 'flags', 'corr_games', 'migrations', 'messages', 'notifications', 'studies', 'league', 'league_tier', 'challenge_claims', 'puzzle_log',
-  'club_match_results', 'club_league_champions', 'final_players', 'forum_threads', 'forum_posts', 'blog_posts', 'blog_comments', 'blog_likes', 'follows'];
+  'club_match_results', 'club_league_champions', 'final_players', 'forum_threads', 'forum_posts', 'blog_posts', 'blog_comments', 'blog_likes', 'follows', 'mirror_bots'];
 const CLASSES = ['bullet', 'blitz', 'rapid'];
 const EXTRA_COLUMNS = [['games', 'tournament_id TEXT'], ['games', 'white_acc REAL'], ['games', 'black_acc REAL'], ['games', 'quality REAL'],
   ['users', `peak INTEGER NOT NULL DEFAULT ${START_RATING}`], ['users', 'trophies INTEGER NOT NULL DEFAULT 0'],
@@ -118,7 +121,7 @@ const EXTRA_COLUMNS = [['games', 'tournament_id TEXT'], ['games', 'white_acc REA
   ['users', 'crown_until INTEGER NOT NULL DEFAULT 0'], ['users', 'weekly_wins INTEGER NOT NULL DEFAULT 0'], ['tournaments', 'weekly INTEGER NOT NULL DEFAULT 0'],
   ['tournaments', "format TEXT NOT NULL DEFAULT 'arena'"], ['tournaments', 'rounds INTEGER NOT NULL DEFAULT 0'], ['tournaments', 'round INTEGER NOT NULL DEFAULT 0'],
   ['tournament_players', 'out INTEGER NOT NULL DEFAULT 0'],
-  ['users', 'stars INTEGER NOT NULL DEFAULT 0'], ['games', 'analysis TEXT'], ['games', 't1_w REAL'], ['games', 't1_b REAL'], ['tournaments', 'final INTEGER NOT NULL DEFAULT 0'],
+  ['users', 'stars INTEGER NOT NULL DEFAULT 0'], ['tournaments', 'variant TEXT'], ['games', 'analysis TEXT'], ['games', 't1_w REAL'], ['games', 't1_b REAL'], ['tournaments', 'final INTEGER NOT NULL DEFAULT 0'],
   ...VARIANT_KEYS.flatMap((v) => [['users', `${vcol(v)} INTEGER NOT NULL DEFAULT 0`], ['users', `${vcol(v)}_g INTEGER NOT NULL DEFAULT 0`]])];
 db.exec(SCHEMA);
 for (const [table, col] of EXTRA_COLUMNS) {
@@ -224,6 +227,7 @@ const mirrored = (sql) => {
   return { run(...args) { const info = stmt.run(...args); mirror(sql, args); return info; } };
 };
 const tFormat = mirrored('UPDATE tournaments SET format = ?, rounds = ? WHERE id = ?');
+const tVariant = mirrored('UPDATE tournaments SET variant = ? WHERE id = ?');
 // Nya spelare väljer själva ungefär hur starka de är och börjar på motsvarande rating. Ratingen visas först efter
 // PLACEMENT_GAMES rankade partier; fram till dess syns "?" och spelaren står inte på topplistan.
 const START_LEVELS = { new: 600, beginner: 800, intermediate: 1200, advanced: 1600, expert: 2000 };
@@ -332,7 +336,7 @@ function buildPgn(chess, white, black, result, tc, startFen = null, variant = nu
   if (startFen || variant) { // Chess960: dragen skrivs ut direkt, eftersom chess.js inte kan spela upp 960-rockader
     const sans = chess.history();
     const body = sans.map((s, i) => (i % 2 === 0 ? `${i / 2 + 1}. ` : '') + s).join(' ');
-    const head = [['Event', 'Schack Online'], ['Variant', variant && VARIANTS[variant] ? VARIANTS[variant].name : 'Chess960'], ['White', white.name], ['Black', black.name], ['Result', result]];
+    const head = [['Event', 'Schack Online'], ['Variant', variant ? variantLabel(variant) : 'Chess960'], ['White', white.name], ['Black', black.name], ['Result', result]];
     if (startFen) head.push(['SetUp', '1'], ['FEN', startFen]);
     return [...head, ['TimeControl', tc]]
       .map(([k, v]) => `[${k} "${v}"]`).join('\n') + `\n\n${body} ${result}`;
@@ -457,10 +461,12 @@ app.get('/api/games/:id', (req, res) => {
 app.post('/api/games/bot', (req, res) => {
   if (!req.user) return res.status(401).json({ error: 'Inte inloggad.' });
   const { moves, playerColor, botName, botRating, resigned } = req.body || {};
+  const is960 = req.body?.variant === '960' && typeof req.body?.startFen === 'string';
   if (!Array.isArray(moves) || moves.length < 2 || moves.length > 1000 || !['w', 'b'].includes(playerColor))
     return res.status(400).json({ error: 'Ogiltigt parti.' });
-  const chess = new Chess();
+  let chess;
   try {
+    chess = is960 ? new Chess960(String(req.body.startFen)) : new Chess();
     for (const san of moves) chess.move(String(san));
   } catch {
     return res.status(400).json({ error: 'Ogiltiga drag.' });
@@ -476,7 +482,8 @@ app.post('/api/games/bot', (req, res) => {
   const id = crypto.randomBytes(6).toString('hex');
   q.insertGame.run(id, playerColor === 'w' ? req.user.id : null, playerColor === 'b' ? req.user.id : null,
     white.name, black.name, white.rating, black.rating, 0, 0, result, reason,
-    chess.history().join(' '), buildPgn(chess, white, black, result, null), null, 0, Date.now(), null);
+    chess.history().join(' '), buildPgn(chess, white, black, result, null, is960 ? String(req.body.startFen) : null), null, 0, Date.now(), null);
+  if (is960) setVariant.run('960', String(req.body.startFen), id);
   res.json({ id });
 });
 
@@ -551,6 +558,7 @@ app.post('/api/tournaments', (req, res) => {
   // Format: arena (löpande parning under en viss tid), schweizer (fast antal rundor) eller utslagning.
   const format = ['swiss', 'knockout'].includes(req.body?.format) ? req.body.format : 'arena';
   if (format !== 'arena') tFormat.run(format, format === 'swiss' ? Math.max(2, Math.min(9, Number(req.body?.rounds) || 5)) : 0, id);
+  if (ratedVariant(req.body?.variant)) tVariant.run(String(req.body.variant), id);
   scheduleTournament(q.tById.get(id));
   broadcastAll({ t: 'tournament', id });
   res.json({ id });
@@ -771,7 +779,7 @@ function pairTournament(id) {
     set.delete(b);
     tLastOpp.set(`${id}:${a}`, b);
     tLastOpp.set(`${id}:${b}`, a);
-    createGame(a, b, t.tc, id);
+    createGame(a, b, t.tc, id, false, t.variant || null);
   }
 }
 function leaveTournamentPools(userId) {
@@ -861,7 +869,7 @@ function createGame(aId, bId, tc, tournamentId = null, fixedColors = false, vari
   const [wId, bIdd] = fixedColors || Math.random() < 0.5 ? [aId, bId] : [bId, aId];
   const k = tcClass(tc);
   const [w, b] = [q.userById.get(wId), q.userById.get(bIdd)];
-  const shownFor = (u) => (VARIANTS[variant] ? variantRating(u, variant) : shownRating(classRating(u, k), u.games));
+  const shownFor = (u) => (ratedVariant(variant) ? variantRating(u, variant) : shownRating(classRating(u, k), u.games));
   const [base, inc] = TIME_CONTROLS[tc] || parseTc(tc);
   const g = {
     id: crypto.randomBytes(6).toString('hex'), tc, inc: inc * 1000, variant, startFen: variant === '960' ? random960Fen() : null,
@@ -893,19 +901,24 @@ function endGame(g, result, reason) {
   }
   const [w, b] = [q.userById.get(g.white.id), q.userById.get(g.black.id)];
   const sw = result === '1-0' ? 1 : result === '0-1' ? 0 : 0.5;
-  if (VARIANTS[g.variant]) { // schackvarianter: egen rating per variant, påverkar inte den vanliga ratingen
+  if (ratedVariant(g.variant) && !g.simul) { // schackvarianter och Chess960: egen rating per variant, påverkar inte den vanliga ratingen
     const v = g.variant, [rw, rb] = [variantRating(w, v), variantRating(b, v)];
     const nw = elo(rw, rb, sw, w[vcol(v) + '_g']), nb = elo(rb, rw, 1 - sw, b[vcol(v) + '_g']);
     updateVariant[v].run(nw, w.id);
     updateVariant[v].run(nb, b.id);
     q.insertGame.run(g.id, w.id, b.id, w.username, b.username, rw, rb, nw - rw, nb - rb, result, reason, g.chess.history().join(' '),
-      buildPgn(g.chess, { name: w.username }, { name: b.username }, result, g.tc, null, v), g.tc, 0, Date.now(), g.tournamentId);
-    setVariant.run(v, null, g.id);
+      buildPgn(g.chess, { name: w.username }, { name: b.username }, result, g.tc, g.startFen, v), g.tc, 0, Date.now(), g.tournamentId);
+    setVariant.run(v, g.startFen || null, g.id);
     g.over = { result, reason, ratings: { w: [rw, nw], b: [rb, nb] } };
     broadcast(g);
+    if (g.tournamentId) {
+      q.tScore.run(sw, sw === 1 ? 1 : 0, sw === 0.5 ? 1 : 0, sw === 0 ? 1 : 0, g.tournamentId, w.id);
+      q.tScore.run(1 - sw, sw === 0 ? 1 : 0, sw === 0.5 ? 1 : 0, sw === 1 ? 1 : 0, g.tournamentId, b.id);
+      broadcastAll({ t: 'tournament', id: g.tournamentId });
+    }
     return features.afterGame(g, { w, b, sw, result, reason, rw, rb, unrated: true });
   }
-  if (g.variant === '960' || g.simul) {
+  if (g.simul) {
     const white = { name: w.username, rating: w.rating }, black = { name: b.username, rating: b.rating };
     q.insertGame.run(g.id, w.id, b.id, w.username, b.username, w.rating, b.rating, 0, 0, result, reason, g.chess.history().join(' '),
       buildPgn(g.chess, white, black, result, g.tc, g.startFen), g.tc, 0, Date.now(), null);
@@ -1065,6 +1078,7 @@ const features2 = require('./features2')({ ...ctx, features });
 ctx.notify = features2.notify; // så att features.js kan skicka aviseringar (prestationer, korrespondens)
 const features3 = require('./features3')({ ...ctx, features, notify: features2.notify, remote, TABLES, VARIANT_KEYS, features2Match: features2.matchScore });
 ctx.onGameStart = features3.onGameStart;
+require('./mirror')({ ...ctx, features }); // spegelboten
 ctx.after3 = features3.afterGame;
 ctx.onPuzzle = features3.onPuzzle;
 // Engångsåtgärder på databasen. Varje åtgärd körs en enda gång; att den har körts sparas i tabellen migrations
