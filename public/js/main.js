@@ -4,6 +4,10 @@ import { h, state, api, go, titleEl, playSound, userLink, applySettings, spriteL
 import { profileView } from './profile.js';
 import { tvView, explorerView, messagesView, headerIcons, refreshBadges } from './extra.js';
 import { initI18n } from './i18n.js';
+import { VARIANTS } from './variants.js';
+import { learnView, visionView } from './learn.js';
+import { studiesView, studyView } from './study.js';
+import { communityView, forumView, threadView, blogView, leagueView, challengesView, clubLeagueView, simulsView, simulView, followingView } from './community.js';
 import { net, connect, disconnect, on } from './net.js';
 import { lobbyView, onlineGameView, botView, watchView, liveGames } from './game.js';
 import { puzzlesView, mistakesView, analysisView, openingsView, endgamesView, trainingView } from './train.js';
@@ -43,6 +47,20 @@ const routes = [
   [/^\/tv$/, tvView],
   [/^\/explorer$/, explorerView],
   [/^\/messages(?:\/([^/]+))?$/, (ctx, u) => messagesView(ctx, u && decodeURIComponent(u))],
+  [/^\/learn(?:\/([\w-]+))?$/, learnView],
+  [/^\/vision$/, visionView],
+  [/^\/studies$/, studiesView],
+  [/^\/study\/([\w-]+)$/, studyView],
+  [/^\/community$/, communityView],
+  [/^\/forum\/t\/([\w-]+)$/, threadView],
+  [/^\/forum(?:\/([\w-]+))?$/, forumView],
+  [/^\/blog(?:\/([\w-]+))?$/, blogView],
+  [/^\/league$/, leagueView],
+  [/^\/challenges$/, challengesView],
+  [/^\/clubleague$/, clubLeagueView],
+  [/^\/simuls$/, simulsView],
+  [/^\/simul\/([\w-]+)$/, simulView],
+  [/^\/following$/, followingView],
 ];
 
 function render() {
@@ -66,7 +84,7 @@ function renderNav() {
   const hash = location.pathname;
   const link = (href, label) => h('a' + (hash.startsWith(href) ? '.active' : ''), { href }, label);
   document.getElementById('nav').replaceChildren(
-    link('/play', 'Spela'), link('/training', 'Träna'), link('/tv', 'TV'), link('/tournament', 'Turneringar'), link('/clubs', 'Klubbar'), link('/friends', 'Vänner'),
+    link('/play', 'Spela'), link('/learn', 'Lär dig'), link('/training', 'Träna'), link('/tv', 'TV'), link('/tournament', 'Turneringar'), link('/clubs', 'Klubbar'), link('/community', 'Gemenskap'), link('/friends', 'Vänner'),
     link('/top', 'Topplista'), link('/games', 'Mina partier'),
     state.user ? link(`/profile/${encodeURIComponent(state.user.username)}`, 'Min profil') : '',
     liveGames().length === 1 ? h('a.live', { href: `/game/${liveGames()[0].id}` }, h('span.livedot'), 'Pågående parti')
@@ -187,7 +205,7 @@ function gamesView() {
 function leaderboardView() {
   let by = '';
   const el = h('div.card.wide', h('h2', 'Topplista'), h('p.muted', 'Laddar…'));
-  const tabs = () => h('div.tabs.small', [['', 'Totalt'], ['bullet', 'Bullet'], ['blitz', 'Blixt'], ['rapid', 'Snabb'], ['season', 'Säsong']].map(([k, label]) =>
+  const tabs = () => h('div.tabs.small.wrap', [['', 'Totalt'], ['bullet', 'Bullet'], ['blitz', 'Blixt'], ['rapid', 'Snabb'], ['season', 'Säsong'], ...Object.entries(VARIANTS).map(([k, v]) => [k, v.name])].map(([k, label]) =>
     h('button' + (by === k ? '.active' : ''), { onclick: () => { by = k; load(); } }, label)));
   const loadSeason = () => api('/api/seasons').then((s) => {
     el.replaceChildren(...[h('h2', 'Topplista'), tabs(),

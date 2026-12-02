@@ -1,0 +1,125 @@
+/* Stil för förklaringar i analysen, varianter, lektioner, brädseende, studier, forum, bloggar, ligor, utmaningar,
+   simultaner, partiöversikt, pjäsuppsättningar och brädmönster. */
+:root { --brass: var(--gold); --serif-display: 'Playfair Display', Georgia, serif; }
+
+/* ---------- Förklaringar i partianalysen ---------- */
+ul.why { margin: 4px 0 6px; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14.5px; line-height: 1.45; }
+ul.why li::marker { color: var(--gold); }
+ul.why.best { font-size: 13.5px; color: var(--muted); }
+
+/* ---------- Crazyhouse: fickorna ---------- */
+.pocket { display: flex; gap: 4px; min-height: 34px; padding: 2px 4px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line-soft); }
+.pocket[hidden] { display: none; }
+.pocketpc { position: relative; width: 36px; height: 36px; padding: 2px; border-radius: 6px; }
+.pocketpc .piece { width: 100%; height: 100%; }
+.pocketpc.empty { opacity: .25; }
+.pocketpc.sel { border-color: var(--gold); background: var(--me-row); box-shadow: 0 0 0 2px var(--gold); }
+.pocketpc span { position: absolute; right: -3px; bottom: -3px; background: var(--primary); color: #fff; font: 700 10px/15px var(--sans); min-width: 15px; border-radius: 8px; text-align: center; }
+.tabs.small.wrap { flex-wrap: wrap; }
+
+/* ---------- Blindschack ---------- */
+.board.blind .piece { opacity: 0 !important; }
+.board.blind .ghost .piece { opacity: 1 !important; }
+
+/* ---------- Brädmönster ---------- */
+[data-boardtex="wood"] .board .sq { background-image: repeating-linear-gradient(92deg, rgba(255, 255, 255, .07) 0 2px, transparent 2px 7px), repeating-linear-gradient(88deg, rgba(60, 30, 10, .08) 0 1px, transparent 1px 11px), linear-gradient(135deg, rgba(255, 255, 255, .18), transparent 60%); }
+[data-boardtex="marble"] .board .sq { background-image: radial-gradient(120% 80% at 20% 10%, rgba(255, 255, 255, .35), transparent 55%), repeating-linear-gradient(35deg, rgba(90, 90, 100, .07) 0 1px, transparent 1px 9px), linear-gradient(160deg, rgba(0, 0, 0, .05), transparent); }
+[data-boardtex="slate"] .board .sq { background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 4px), linear-gradient(135deg, rgba(255, 255, 255, .12), transparent 60%); }
+.themes.pieces button { display: inline-flex; align-items: center; gap: 4px; }
+.pieceprev { width: 28px; height: 28px; }
+
+/* ---------- Partiöversikt efter partiet ---------- */
+.gamesummary { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--panel2); text-align: left; }
+.gamesummary h4 { margin: 0 0 6px; font-family: var(--display); letter-spacing: .06em; font-size: 12.5px; color: var(--muted); text-transform: uppercase; }
+.gamesummary p { margin: 6px 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sumacc { display: flex; gap: 10px; }
+.sumacc > div { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 6px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line-soft); }
+.sumacc strong { font-family: var(--serif-display); font-size: 24px; color: var(--accent); }
+.sumacc small { color: var(--muted); font-size: 11.5px; }
+
+/* ---------- Lektioner ---------- */
+.lesson { display: flex; flex-direction: column; gap: 8px; }
+.lessonnum { font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); }
+.lessonbar { height: 7px; border-radius: 4px; background: var(--panel2); border: 1px solid var(--line-soft); overflow: hidden; }
+.lessonbar b { display: block; height: 100%; background: linear-gradient(90deg, #7d1d1d, var(--gold)); transition: width .3s; }
+.taskdots { display: flex; gap: 6px; flex-wrap: wrap; }
+.taskdot { width: 32px; height: 32px; padding: 0; border-radius: 50%; font-weight: 700; }
+.taskdot.solved { background: color-mix(in srgb, var(--up) 22%, var(--panel)); border-color: var(--up); }
+.taskdot.current { box-shadow: 0 0 0 2px var(--gold); }
+.lessontext { font-size: 16px; line-height: 1.5; margin: 4px 0; }
+.lessonmsg { min-height: 1.4em; font-weight: 600; margin: 0; }
+.lessonmsg.good { color: var(--up); } .lessonmsg.bad { color: var(--down); }
+a.back { font-size: 13px; }
+
+/* ---------- Brädseende ---------- */
+.visionboard { position: relative; }
+.visiontarget { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; font: 800 92px/1 var(--serif-display); color: rgba(125, 29, 29, .55); text-shadow: 0 2px 12px rgba(255, 255, 255, .5); }
+.visionrun { display: flex; gap: 14px; align-items: baseline; font-size: 18px; }
+.visionclock { font: 700 22px/1 var(--sans); color: var(--accent); }
+.nameopts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.nameopts button { font: 700 20px/1 var(--serif-display); padding: 12px; }
+
+/* ---------- Studier ---------- */
+.studylist { display: flex; flex-direction: column; }
+.studyrow { display: flex; flex-direction: column; gap: 2px; padding: 10px 6px; border-bottom: 1px solid var(--line-soft); color: var(--text); }
+.studyrow:hover { background: var(--panel2); }
+.studytitle { font: 700 18px/1.2 var(--display); letter-spacing: .04em; color: var(--accent); background: transparent; border: 1px dashed transparent; padding: 4px; }
+.studytitle:hover, .studytitle:focus { border-color: var(--line); }
+.studytree { max-height: 320px; overflow-y: auto; line-height: 1.9; padding: 8px; border: 1px solid var(--line-soft); border-radius: 8px; background: var(--field); }
+.mv.inline { display: inline; width: auto; padding: 1px 4px; border: 0; background: transparent; font-weight: 600; }
+.mv.inline.current { background: var(--me-row); box-shadow: inset 0 -2px 0 var(--gold); }
+.mvcomment { color: var(--gold-text); font-style: italic; font-size: 13px; margin: 0 4px; }
+.variation { color: var(--muted); font-size: 13.5px; margin: 0 2px; }
+.variation .mv.inline { font-weight: 500; color: var(--muted); }
+.studycomment { width: 100%; resize: vertical; }
+.studynote { background: var(--panel2); border-left: 3px solid var(--gold); padding: 8px 10px; margin: 0; white-space: pre-wrap; }
+.studyeval { min-height: 22px; font-size: 14px; padding: 2px 4px; }
+.chapform { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--line-soft); border-radius: 8px; }
+.savestatus { font-size: 12px; }
+button.danger, .btn.danger { color: var(--down); }
+
+/* ---------- Gemenskap: forum och bloggar ---------- */
+.threadlist, .catlist { display: flex; flex-direction: column; }
+.threadrow, .catrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 6px; border-bottom: 1px solid var(--line-soft); color: var(--text); flex-wrap: wrap; }
+.threadrow:hover, .catrow:hover { background: var(--panel2); }
+.catrow > div { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 200px; }
+.threadtitle { font-weight: 600; }
+.pin { font: 600 10px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-text); border: 1px solid var(--gold); border-radius: 3px; padding: 2px 4px; margin-right: 6px; vertical-align: 2px; }
+.newthread, .reply, .blogedit { display: flex; flex-direction: column; gap: 8px; }
+.newthread[hidden] { display: none; }
+.posts { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+.post { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 12px; background: var(--field); }
+.posthead { display: flex; gap: 10px; align-items: baseline; font-size: 13.5px; margin-bottom: 4px; }
+.posthead .linkbtn { margin-left: auto; }
+.linkbtn { border: 0; background: transparent; color: var(--muted); padding: 0; font-size: 12px; }
+.postbody p, .blogbody p { margin: 0 0 8px; line-height: 1.55; overflow-wrap: anywhere; }
+.bloglist { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+.blogcard { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); color: var(--text); }
+.blogcard:hover { border-color: var(--gold); }
+.blogcard strong { font: 700 18px/1.25 var(--serif-display); color: var(--accent); }
+.blogcard p { margin: 0; font-size: 14px; }
+.blogtitle { font: 800 32px/1.15 var(--serif-display); color: var(--accent); margin: 6px 0; }
+.blogbody { font-size: 16.5px; max-width: 720px; }
+.minireplay { float: right; width: 300px; margin: 0 0 12px 18px; display: flex; flex-direction: column; gap: 6px; }
+.miniboard .board { width: 100%; }
+@media (max-width: 760px) { .minireplay { float: none; width: 100%; margin: 0 0 12px; } }
+
+/* ---------- Veckoligan, utmaningar, simultaner ---------- */
+.tierrow { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 12px; }
+.tier { padding: 5px 12px; border-radius: 20px; font: 700 12px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--line); color: var(--muted); }
+.tier.t0 { --c: #a8693b; } .tier.t1 { --c: #8f979f; } .tier.t2 { --c: #c9a13a; } .tier.t3 { --c: #5aa3a0; } .tier.t4 { --c: #5f86c9; } .tier.t5 { --c: #8f2422; }
+.tier { border-color: var(--c); color: var(--c); }
+.tier.current { background: var(--c); color: #fff; box-shadow: 0 2px 8px -2px var(--c); }
+table.league tr.up td:first-child { box-shadow: inset 3px 0 0 var(--up); }
+table.league tr.down td:first-child { box-shadow: inset 3px 0 0 var(--down); }
+.stars { font: 700 20px/1 var(--serif-display); color: var(--gold-text); display: flex; align-items: center; gap: 6px; }
+.challenges { display: flex; flex-direction: column; gap: 10px; }
+.challenge { display: grid; grid-template-columns: 1fr 160px auto; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--field); }
+.challenge.done { border-color: var(--up); }
+.chtext { display: flex; flex-direction: column; gap: 2px; }
+.chdone { color: var(--up); font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+@media (max-width: 600px) { .challenge { grid-template-columns: 1fr; } }
+.simulgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+.simulcell { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); color: var(--text); }
+a.simulcell:hover { border-color: var(--gold); }
+.finalcard { border-color: var(--gold); }

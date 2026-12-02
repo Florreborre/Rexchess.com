@@ -6,7 +6,12 @@ export const BOARD_THEMES = {
   marmor: ['Marmor', '#f1e7cf', '#b07f56'], oliv: ['Oliv', '#ecebd0', '#7d9a5f'], hav: ['Hav', '#e6ebf0', '#6f8fad'],
   sten: ['Sten', '#e6e3dc', '#8f8a80'], valnot: ['Valnöt', '#e9cfa6', '#9c6a3c'],
   guld: ['Guld', '#f6e7b4', '#b8862b'], // belöning: bara för den som har vunnit en veckoturnering
+  tra: ['Trä', '#e6c79c', '#a8703f', 'wood'], ebenholts: ['Ebenholts', '#dcc6a3', '#4f3626', 'wood'], rosentra: ['Rosenträ', '#ecd0b2', '#8e4c3b', 'wood'],
+  vitmarmor: ['Vit marmor', '#efece6', '#9da3a8', 'marble'], skiffer: ['Skiffer', '#cfd2d6', '#5c636c', 'slate'],
+  turnering: ['Turnering', '#eeeed2', '#769656'], is: ['Is', '#e3edf6', '#8eb0cf'], vin: ['Vinröd', '#f1dfc8', '#8a2f2f'],
 };
+// Pjäsuppsättningar. Alla bygger på fria pjäsritningar (se sidfoten); några är omfärgade varianter av Cburnett.
+export const PIECE_SETS = { cburnett: 'Klassisk', staunty: 'Staunty', elfenben: 'Elfenben och ebenholts', rodguld: 'Rött och guld', silver: 'Silver och skiffer' };
 // Ikoner som ritas av sidan själv (24×24, linjer i textfärgen). Inga emojis, så de ser likadana ut överallt.
 const ICONS = {
   crown: [['path', { d: 'M3.5 17.5h17l1-10-5.2 4.3L12 4.5l-4.3 7.3L2.5 7.5z', fill: 'currentColor', stroke: 'none' }], ['path', { d: 'M4 20.5h16', 'stroke-width': 2.2 }]],
@@ -40,12 +45,13 @@ export function icon(name, size = 18, cls = '') {
 }
 // Krona vid namnet för veckans mästare.
 export const crownEl = (on) => (on ? h('span.crown', { title: 'Veckans mästare' }, icon('crown', 15)) : null);
-export const settings = { board: 'marmor', sound: true, volume: 0.8, autoQueen: false, hints: true, coords: true, theme: 'auto', lang: 'sv' };
+export const settings = { pieces: 'cburnett', blind: false, board: 'marmor', sound: true, volume: 0.8, autoQueen: false, hints: true, coords: true, theme: 'auto', lang: 'sv' };
 try { Object.assign(settings, JSON.parse(localStorage.getItem('settings') || '{}')); } catch { /* standardvärden */ }
 export function applySettings() {
   const [, light, dark] = BOARD_THEMES[settings.board] || BOARD_THEMES.marmor;
   document.documentElement.style.setProperty('--light-sq', light);
   document.documentElement.style.setProperty('--dark-sq', dark);
+  document.documentElement.dataset.boardtex = (BOARD_THEMES[settings.board] || [])[3] || '';
   document.body.classList.toggle('nocoords', !settings.coords);
   // Ljust eller mörkt läge; "auto" följer datorns eller telefonens inställning.
   const darkMode = settings.theme === 'dark' || (settings.theme === 'auto' && window.matchMedia?.('(prefers-color-scheme: dark)').matches);
@@ -91,7 +97,8 @@ export function svg(tag, attrs = {}, ...kids) {
 // Pjäsbilderna läggs in i sidan en gång vid start. Då kan brädet ritas om utan att bilderna hämtas på nytt
 // (annars blinkar alla pjäser till varje gång man rör en pjäs).
 let spriteReady = false;
-export const spriteLoaded = fetch('/vendor/pieces.svg').then((r) => r.text()).then((text) => {
+const pieceUrl = () => `/vendor/pieces-${PIECE_SETS[settings.pieces] ? settings.pieces : 'cburnett'}.svg`;
+export const spriteLoaded = fetch(pieceUrl()).then((r) => r.text()).then((text) => {
   const holder = document.createElement('div');
   holder.setAttribute('aria-hidden', 'true');
   holder.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
@@ -100,7 +107,7 @@ export const spriteLoaded = fetch('/vendor/pieces.svg').then((r) => r.text()).th
   spriteReady = true;
 }).catch(() => { /* då används filen direkt, som förut */ });
 export function pieceSvg(code) {
-  return svg('svg', { viewBox: '0 0 40 40', class: 'piece' }, svg('use', { href: spriteReady ? `#${code}` : `/vendor/pieces.svg#${code}` }));
+  return svg('svg', { viewBox: '0 0 40 40', class: 'piece' }, svg('use', { href: spriteReady ? `#${code}` : `${pieceUrl()}#${code}` }));
 }
 
 export async function api(path, body) {
@@ -123,6 +130,7 @@ export const REASONS = {
   checkmate: 'schackmatt', resign: 'uppgivet', timeout: 'tiden tog slut', stalemate: 'patt',
   insufficient: 'otillräckligt material', repetition: 'trefaldig upprepning', fifty: '50-dragsregeln',
   agreement: 'överenskommelse', aborted: 'partiet avbröts',
+  explosion: 'kungen sprängdes', threecheck: 'tre schackar', hill: 'kungen nådde mitten',
 };
 
 // Byter sida utan omladdning (adressen blir t.ex. /play i stället för /#/play).

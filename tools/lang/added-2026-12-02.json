@@ -1,0 +1,2684 @@
+{
+ "bonden": [
+  "the pawn",
+  "der Bauer",
+  "el peón",
+  "le pion"
+ ],
+ "springaren": [
+  "the knight",
+  "der Springer",
+  "el caballo",
+  "le cavalier"
+ ],
+ "löparen": [
+  "the bishop",
+  "der Läufer",
+  "el alfil",
+  "le fou"
+ ],
+ "tornet": [
+  "the rook",
+  "der Turm",
+  "la torre",
+  "la tour"
+ ],
+ "damen": [
+  "the queen",
+  "die Dame",
+  "la dama",
+  "la dame"
+ ],
+ "kungen": [
+  "the king",
+  "der König",
+  "el rey",
+  "le roi"
+ ],
+ "Bonden": [
+  "The pawn",
+  "Der Bauer",
+  "El peón",
+  "Le pion"
+ ],
+ "Springaren": [
+  "The knight",
+  "Der Springer",
+  "El caballo",
+  "Le cavalier"
+ ],
+ "Löparen": [
+  "The bishop",
+  "Der Läufer",
+  "El alfil",
+  "Le fou"
+ ],
+ "Tornet": [
+  "The rook",
+  "Der Turm",
+  "La torre",
+  "La tour"
+ ],
+ "Damen": [
+  "The queen",
+  "Die Dame",
+  "La dama",
+  "La dame"
+ ],
+ "Kungen": [
+  "The king",
+  "Der König",
+  "El rey",
+  "Le roi"
+ ],
+ "en bonde": [
+  "a pawn",
+  "einen Bauern",
+  "un peón",
+  "un pion"
+ ],
+ "en springare": [
+  "a knight",
+  "einen Springer",
+  "un caballo",
+  "un cavalier"
+ ],
+ "en löpare": [
+  "a bishop",
+  "einen Läufer",
+  "un alfil",
+  "un fou"
+ ],
+ "ett torn": [
+  "a rook",
+  "einen Turm",
+  "una torre",
+  "une tour"
+ ],
+ "en dam": [
+  "a queen",
+  "eine Dame",
+  "una dama",
+  "une dame"
+ ],
+ "en pjäs": [
+  "a piece",
+  "eine Figur",
+  "una pieza",
+  "une pièce"
+ ],
+ "två bönder": [
+  "two pawns",
+  "zwei Bauern",
+  "dos peones",
+  "deux pions"
+ ],
+ "mycket material": [
+  "a lot of material",
+  "viel Material",
+  "mucho material",
+  "beaucoup de matériel"
+ ],
+ "vit": [
+  "White",
+  "Weiß",
+  "las blancas",
+  "les Blancs"
+ ],
+ "svart": [
+  "Black",
+  "Schwarz",
+  "las negras",
+  "les Noirs"
+ ],
+ "{1} på {2}": [
+  "{1} on {2}",
+  "{1} auf {2}",
+  "{1} en {2}",
+  "{1} en {2}"
+ ],
+ "{1} och {2}": [
+  "{1} and {2}",
+  "{1} und {2}",
+  "{1} y {2}",
+  "{1} et {2}"
+ ],
+ "matt i {1}": [
+  "mate in {1}",
+  "Matt in {1}",
+  "mate en {1}",
+  "mat en {1}"
+ ],
+ "matt emot i {1}": [
+  "mated in {1}",
+  "Matt gegen sich in {1}",
+  "recibe mate en {1}",
+  "maté en {1}"
+ ],
+ "Schackmatt!": [
+  "Checkmate!",
+  "Schachmatt!",
+  "¡Jaque mate!",
+  "Échec et mat !"
+ ],
+ "Leder till matt i {1}: {2} {3}": [
+  "Leads to mate in {1}: {2} {3}",
+  "Führt zu Matt in {1}: {2} {3}",
+  "Lleva a mate en {1}: {2} {3}",
+  "Mène au mat en {1} : {2} {3}"
+ ],
+ "Leder till matt i {1}.": [
+  "Leads to mate in {1}.",
+  "Führt zu Matt in {1}.",
+  "Lleva a mate en {1}.",
+  "Mène au mat en {1}."
+ ],
+ "Ett offer: {1} kan slås, men det lönar sig för {2}.": [
+  "A sacrifice: {1} can be taken, but it pays off for {2}.",
+  "Ein Opfer: {1} kann geschlagen werden, aber es lohnt sich für {2}.",
+  "Un sacrificio: {1} puede ser capturado, pero compensa para {2}.",
+  "Un sacrifice : {1} peut être pris, mais c'est payant pour {2}."
+ ],
+ "Slår {1} på {2} som stod oskyddad.": [
+  "Captures {1} on {2}, which was undefended.",
+  "Schlägt {1} auf {2}, der ungedeckt stand.",
+  "Captura {1} en {2}, que estaba sin defensa.",
+  "Prend {1} en {2}, qui n'était pas défendu."
+ ],
+ "Slår {1} med en billigare pjäs och vinner material.": [
+  "Captures {1} with a cheaper piece and wins material.",
+  "Schlägt {1} mit einer billigeren Figur und gewinnt Material.",
+  "Captura {1} con una pieza más barata y gana material.",
+  "Prend {1} avec une pièce moins chère et gagne du matériel."
+ ],
+ "Vinner {1}: {2} {3}": [
+  "Wins {1}: {2} {3}",
+  "Gewinnt {1}: {2} {3}",
+  "Gana {1}: {2} {3}",
+  "Gagne {1} : {2} {3}"
+ ],
+ "{1} gafflar {2}.": [
+  "{1} forks {2}.",
+  "{1} gabelt {2}.",
+  "{1} hace una horquilla a {2}.",
+  "{1} fait une fourchette sur {2}."
+ ],
+ "Räddar {1}, som var hotad.": [
+  "Saves {1}, which was under attack.",
+  "Rettet {1}, der bedroht war.",
+  "Salva {1}, que estaba amenazado.",
+  "Sauve {1}, qui était attaqué."
+ ],
+ "Skyddar {1}, som var hotad.": [
+  "Defends {1}, which was under attack.",
+  "Deckt {1}, der bedroht war.",
+  "Defiende {1}, que estaba amenazado.",
+  "Défend {1}, qui était attaqué."
+ ],
+ "Kungen kommer i säkerhet och tornen kopplas ihop.": [
+  "The king gets to safety and the rooks are connected.",
+  "Der König kommt in Sicherheit und die Türme werden verbunden.",
+  "El rey se pone a salvo y las torres quedan conectadas.",
+  "Le roi est mis en sécurité et les tours sont reliées."
+ ],
+ "Bonden förvandlas till {1}.": [
+  "The pawn promotes to {1}.",
+  "Der Bauer wird zu {1} umgewandelt.",
+  "El peón corona en {1}.",
+  "Le pion est promu en {1}."
+ ],
+ "Schack – {1} måste ta hand om kungen först.": [
+  "Check – {1} must deal with the king first.",
+  "Schach – {1} muss sich zuerst um den König kümmern.",
+  "Jaque – {1} debe ocuparse primero del rey.",
+  "Échec – {1} doit d'abord s'occuper du roi."
+ ],
+ "Utvecklar {1} till ett aktivt fält.": [
+  "Develops {1} to an active square.",
+  "Entwickelt {1} auf ein aktives Feld.",
+  "Desarrolla {1} a una casilla activa.",
+  "Développe {1} sur une case active."
+ ],
+ "Tar plats i centrum med bonden.": [
+  "Takes space in the centre with the pawn.",
+  "Besetzt das Zentrum mit dem Bauern.",
+  "Ocupa el centro con el peón.",
+  "Prend de l'espace au centre avec le pion."
+ ],
+ "Det enda draget som håller ställningen – de andra dragen är klart sämre.": [
+  "The only move that holds the position – the others are clearly worse.",
+  "Der einzige Zug, der die Stellung hält – die anderen sind klar schlechter.",
+  "La única jugada que mantiene la posición: las demás son claramente peores.",
+  "Le seul coup qui tient la position – les autres sont nettement moins bons."
+ ],
+ "Nu kan {1} göra matt direkt med {2}.": [
+  "Now {1} can mate at once with {2}.",
+  "Jetzt kann {1} sofort mit {2} mattsetzen.",
+  "Ahora {1} puede dar mate de inmediato con {2}.",
+  "Maintenant {1} peut mater tout de suite avec {2}."
+ ],
+ "Nu har {1} matt i {2}: {3}": [
+  "Now {1} has mate in {2}: {3}",
+  "Jetzt hat {1} Matt in {2}: {3}",
+  "Ahora {1} tiene mate en {2}: {3}",
+  "Maintenant {1} a un mat en {2} : {3}"
+ ],
+ "Nu har {1} matt i {2}.": [
+  "Now {1} has mate in {2}.",
+  "Jetzt hat {1} Matt in {2}.",
+  "Ahora {1} tiene mate en {2}.",
+  "Maintenant {1} a un mat en {2}."
+ ],
+ "{1} på {2} står oskyddad och slås med {3}.": [
+  "{1} on {2} is undefended and is taken by {3}.",
+  "{1} auf {2} steht ungedeckt und wird mit {3} geschlagen.",
+  "{1} en {2} está sin defensa y se captura con {3}.",
+  "{1} en {2} n'est pas défendu et se fait prendre par {3}."
+ ],
+ "{1} på {2} kan slås med {3}, och du förlorar material.": [
+  "{1} on {2} can be taken by {3}, and you lose material.",
+  "{1} auf {2} kann mit {3} geschlagen werden, und du verlierst Material.",
+  "{1} en {2} puede capturarse con {3} y pierdes material.",
+  "{1} en {2} peut être pris par {3}, et vous perdez du matériel."
+ ],
+ "Draget gör inget åt hotet mot {1} på {2}, som slås med {3}.": [
+  "The move does nothing about the threat to {1} on {2}, which is taken by {3}.",
+  "Der Zug tut nichts gegen die Drohung gegen {1} auf {2}, der mit {3} geschlagen wird.",
+  "La jugada no hace nada contra la amenaza a {1} en {2}, que se captura con {3}.",
+  "Le coup ne fait rien contre la menace sur {1} en {2}, qui est pris par {3}."
+ ],
+ "Draget lämnar {1} på {2} utan skydd – {3} vinner den.": [
+  "The move leaves {1} on {2} without protection – {3} wins it.",
+  "Der Zug lässt {1} auf {2} ungedeckt – {3} gewinnt ihn.",
+  "La jugada deja {1} en {2} sin protección: {3} lo gana.",
+  "Le coup laisse {1} en {2} sans protection – {3} le gagne."
+ ],
+ "Efter {1} gafflar {2} {3}.": [
+  "After {1}, {2} forks {3}.",
+  "Nach {1} gabelt {2} {3}.",
+  "Tras {1}, {2} hace una horquilla a {3}.",
+  "Après {1}, {2} fait une fourchette sur {3}."
+ ],
+ "{1} är schack, och efter {2} förlorar du {3}.": [
+  "{1} is check, and after {2} you lose {3}.",
+  "{1} ist Schach, und nach {2} verlierst du {3}.",
+  "{1} es jaque, y tras {2} pierdes {3}.",
+  "{1} est échec, et après {2} vous perdez {3}."
+ ],
+ "Efter {1} förlorar du {2}.": [
+  "After {1} you lose {2}.",
+  "Nach {1} verlierst du {2}.",
+  "Tras {1} pierdes {2}.",
+  "Après {1} vous perdez {2}."
+ ],
+ "Du missade matt i {1}: {2}": [
+  "You missed mate in {1}: {2}",
+  "Du hast Matt in {1} verpasst: {2}",
+  "Te perdiste un mate en {1}: {2}",
+  "Vous avez manqué un mat en {1} : {2}"
+ ],
+ "Du missade matt i {1}.": [
+  "You missed mate in {1}.",
+  "Du hast Matt in {1} verpasst.",
+  "Te perdiste un mate en {1}.",
+  "Vous avez manqué un mat en {1}."
+ ],
+ "{1} hade slagit {2} som stod oskyddad.": [
+  "{1} would have won {2}, which was undefended.",
+  "{1} hätte {2} geschlagen, der ungedeckt stand.",
+  "{1} habría capturado {2}, que estaba sin defensa.",
+  "{1} aurait pris {2}, qui n'était pas défendu."
+ ],
+ "Med {1} hade du vunnit {2}.": [
+  "With {1} you would have won {2}.",
+  "Mit {1} hättest du {2} gewonnen.",
+  "Con {1} habrías ganado {2}.",
+  "Avec {1} vous auriez gagné {2}."
+ ],
+ "Ställningen försämras från {1} till {2} (sett från {3}).": [
+  "The position gets worse from {1} to {2} (seen from {3}).",
+  "Die Stellung verschlechtert sich von {1} auf {2} (aus Sicht von {3}).",
+  "La posición empeora de {1} a {2} (desde el punto de vista de {3}).",
+  "La position se dégrade de {1} à {2} (du point de vue des {3})."
+ ],
+ "Kungen blir mer utsatt och kan inte längre rockera.": [
+  "The king becomes more exposed and can no longer castle.",
+  "Der König wird verwundbarer und kann nicht mehr rochieren.",
+  "El rey queda más expuesto y ya no puede enrocar.",
+  "Le roi devient plus exposé et ne peut plus roquer."
+ ],
+ "Bondedrag går inte att ta tillbaka och kan försvaga rutorna runt omkring.": [
+  "Pawn moves cannot be taken back and can weaken the squares around them.",
+  "Bauernzüge lassen sich nicht zurücknehmen und können die Felder ringsum schwächen.",
+  "Las jugadas de peón no se pueden deshacer y pueden debilitar las casillas cercanas.",
+  "Les coups de pion sont définitifs et peuvent affaiblir les cases voisines."
+ ],
+ "Att flytta ut damen tidigt gör att den kan jagas med tempo.": [
+  "Bringing the queen out early lets the opponent chase it with tempo.",
+  "Wer die Dame früh herausbringt, lässt sie mit Tempo jagen.",
+  "Sacar la dama pronto permite que el rival la persiga ganando tiempos.",
+  "Sortir la dame tôt permet à l'adversaire de la chasser avec gain de temps."
+ ],
+ "Det fanns inget annat lagligt drag.": [
+  "There was no other legal move.",
+  "Es gab keinen anderen legalen Zug.",
+  "No había otra jugada legal.",
+  "Il n'y avait pas d'autre coup légal."
+ ],
+ "Ett känt teoridrag som spelas av starka spelare i den här öppningen.": [
+  "A known theory move played by strong players in this opening.",
+  "Ein bekannter Theoriezug, den starke Spieler in dieser Eröffnung spielen.",
+  "Una jugada teórica conocida que juegan los jugadores fuertes en esta apertura.",
+  "Un coup théorique connu, joué par les forts joueurs dans cette ouverture."
+ ],
+ "Tre schackar": [
+  "Three-check",
+  "Dreischach",
+  "Tres jaques",
+  "Trois échecs"
+ ],
+ "Atomschack": [
+  "Atomic chess",
+  "Atomschach",
+  "Ajedrez atómico",
+  "Échecs atomiques"
+ ],
+ "Pjäser du slår hamnar i din ficka och kan sättas in på brädet som egna i stället för ett drag.": [
+  "Pieces you capture go into your pocket and can be dropped onto the board as your own instead of a move.",
+  "Geschlagene Figuren kommen in deine Tasche und können statt eines Zuges als eigene eingesetzt werden.",
+  "Las piezas que capturas van a tu bolsillo y puedes colocarlas en el tablero como tuyas en lugar de mover.",
+  "Les pièces prises vont dans votre poche et peuvent être parachutées sur l'échiquier à la place d'un coup."
+ ],
+ "Vanligt schack, men du vinner också om din kung når en av de fyra mittrutorna.": [
+  "Normal chess, but you also win if your king reaches one of the four centre squares.",
+  "Normales Schach, aber du gewinnst auch, wenn dein König eines der vier Zentrumsfelder erreicht.",
+  "Ajedrez normal, pero también ganas si tu rey llega a una de las cuatro casillas centrales.",
+  "Échecs normaux, mais vous gagnez aussi si votre roi atteint l'une des quatre cases centrales."
+ ],
+ "Vanligt schack, men den som först ger schack tre gånger vinner.": [
+  "Normal chess, but whoever gives check three times first wins.",
+  "Normales Schach, aber wer zuerst dreimal Schach gibt, gewinnt.",
+  "Ajedrez normal, pero gana quien dé jaque tres veces primero.",
+  "Échecs normaux, mais le premier à donner trois échecs gagne."
+ ],
+ "Varje slag exploderar: alla pjäser utom bönder runt rutan försvinner. Spräng kungen för att vinna.": [
+  "Every capture explodes: all pieces except pawns around the square disappear. Blow up the king to win.",
+  "Jedes Schlagen explodiert: alle Figuren außer Bauern um das Feld verschwinden. Sprenge den König, um zu gewinnen.",
+  "Cada captura explota: desaparecen todas las piezas salvo los peones alrededor de la casilla. Haz explotar al rey para ganar.",
+  "Chaque prise explose : toutes les pièces sauf les pions autour de la case disparaissent. Faites exploser le roi pour gagner."
+ ],
+ "{1} Egen rating för varianten.": [
+  "{1} Separate rating for the variant.",
+  "{1} Eigene Wertung für die Variante.",
+  "{1} Puntuación propia para la variante.",
+  "{1} Classement propre à la variante."
+ ],
+ "· schackar: vit {1}/3, svart {2}/3": [
+  "· checks: White {1}/3, Black {2}/3",
+  "· Schachs: Weiß {1}/3, Schwarz {2}/3",
+  "· jaques: blancas {1}/3, negras {2}/3",
+  "· échecs : Blancs {1}/3, Noirs {2}/3"
+ ],
+ "Sätt in": [
+  "Drop",
+  "Einsetzen",
+  "Colocar",
+  "Parachuter"
+ ],
+ "kungen sprängdes": [
+  "the king exploded",
+  "der König wurde gesprengt",
+  "el rey explotó",
+  "le roi a explosé"
+ ],
+ "tre schackar": [
+  "three checks",
+  "drei Schachs",
+  "tres jaques",
+  "trois échecs"
+ ],
+ "kungen nådde mitten": [
+  "the king reached the centre",
+  "der König erreichte das Zentrum",
+  "el rey llegó al centro",
+  "le roi a atteint le centre"
+ ],
+ "Motoranalys finns bara för vanligt schack och Chess960. Stega igenom partiet med pilarna.": [
+  "Engine analysis is only available for standard chess and Chess960. Step through the game with the arrows.",
+  "Engine-Analyse gibt es nur für normales Schach und Chess960. Gehe die Partie mit den Pfeilen durch.",
+  "El análisis con motor solo está disponible para ajedrez normal y Chess960. Recorre la partida con las flechas.",
+  "L'analyse moteur n'existe que pour les échecs classiques et Chess960. Parcourez la partie avec les flèches."
+ ],
+ "Lär dig": [
+  "Learn",
+  "Lernen",
+  "Aprende",
+  "Apprendre"
+ ],
+ "Gemenskap": [
+  "Community",
+  "Community",
+  "Comunidad",
+  "Communauté"
+ ],
+ "Lär dig schack": [
+  "Learn chess",
+  "Schach lernen",
+  "Aprende ajedrez",
+  "Apprendre les échecs"
+ ],
+ "Korta lektioner med uppgifter på brädet. Börja från början om du är ny, eller hoppa direkt till det du vill öva på.": [
+  "Short lessons with tasks on the board. Start from the beginning if you are new, or jump straight to what you want to practise.",
+  "Kurze Lektionen mit Aufgaben am Brett. Fang von vorn an, wenn du neu bist, oder spring direkt zu dem, was du üben willst.",
+  "Lecciones cortas con tareas en el tablero. Empieza desde el principio si eres nuevo, o salta directamente a lo que quieras practicar.",
+  "Courtes leçons avec des exercices sur l'échiquier. Commencez au début si vous débutez, ou allez directement à ce que vous voulez travailler."
+ ],
+ "Lektion {1}": [
+  "Lesson {1}",
+  "Lektion {1}",
+  "Lección {1}",
+  "Leçon {1}"
+ ],
+ "{1} av {2} uppgifter klara": [
+  "{1} of {2} tasks done",
+  "{1} von {2} Aufgaben gelöst",
+  "{1} de {2} tareas hechas",
+  "{1} sur {2} exercices réussis"
+ ],
+ "Repetera": [
+  "Review",
+  "Wiederholen",
+  "Repasar",
+  "Revoir"
+ ],
+ "Fortsätt": [
+  "Continue",
+  "Weiter",
+  "Continuar",
+  "Continuer"
+ ],
+ "Börja": [
+  "Start",
+  "Beginnen",
+  "Empezar",
+  "Commencer"
+ ],
+ "Brädseende": [
+  "Board vision",
+  "Brettsicht",
+  "Visión del tablero",
+  "Vision de l'échiquier"
+ ],
+ "Lär dig rutornas namn och se brädet framför dig utan att titta.": [
+  "Learn the names of the squares and see the board in your head.",
+  "Lerne die Namen der Felder und sieh das Brett vor dir, ohne hinzuschauen.",
+  "Aprende los nombres de las casillas y visualiza el tablero sin mirar.",
+  "Apprenez le nom des cases et voyez l'échiquier sans le regarder."
+ ],
+ "Öva brädseende": [
+  "Practise board vision",
+  "Brettsicht üben",
+  "Practicar visión",
+  "Travailler la vision"
+ ],
+ "Lektionen finns inte": [
+  "The lesson does not exist",
+  "Die Lektion gibt es nicht",
+  "La lección no existe",
+  "La leçon n'existe pas"
+ ],
+ "Till lektionerna": [
+  "To the lessons",
+  "Zu den Lektionen",
+  "A las lecciones",
+  "Vers les leçons"
+ ],
+ "Hur pjäserna går": [
+  "How the pieces move",
+  "Wie die Figuren ziehen",
+  "Cómo se mueven las piezas",
+  "Comment bougent les pièces"
+ ],
+ "Varje pjäs rör sig på sitt eget sätt. Slå den svarta pjäsen i varje uppgift.": [
+  "Each piece moves in its own way. Capture the black piece in each task.",
+  "Jede Figur zieht auf ihre eigene Art. Schlage in jeder Aufgabe die schwarze Figur.",
+  "Cada pieza se mueve a su manera. Captura la pieza negra en cada tarea.",
+  "Chaque pièce se déplace à sa façon. Prenez la pièce noire dans chaque exercice."
+ ],
+ "Tornet går rakt fram, bakåt och åt sidorna, hur långt som helst. Slå bonden.": [
+  "The rook moves straight forward, backward and sideways, as far as it likes. Capture the pawn.",
+  "Der Turm zieht gerade vor, zurück und zur Seite, so weit er will. Schlage den Bauern.",
+  "La torre se mueve en línea recta hacia delante, atrás y a los lados, tan lejos como quiera. Captura el peón.",
+  "La tour se déplace tout droit, en avant, en arrière et sur les côtés, aussi loin qu'elle veut. Prenez le pion."
+ ],
+ "Löparen går diagonalt och stannar alltid på samma färg. Slå bonden.": [
+  "The bishop moves diagonally and always stays on the same colour. Capture the pawn.",
+  "Der Läufer zieht diagonal und bleibt immer auf derselben Farbe. Schlage den Bauern.",
+  "El alfil se mueve en diagonal y siempre se queda en el mismo color. Captura el peón.",
+  "Le fou se déplace en diagonale et reste toujours sur la même couleur. Prenez le pion."
+ ],
+ "Damen är starkast: hon går både som tornet och löparen. Slå bonden.": [
+  "The queen is the strongest: she moves like both the rook and the bishop. Capture the pawn.",
+  "Die Dame ist am stärksten: Sie zieht wie Turm und Läufer. Schlage den Bauern.",
+  "La dama es la más fuerte: se mueve como la torre y el alfil. Captura el peón.",
+  "La dame est la plus forte : elle se déplace comme la tour et le fou. Prenez le pion."
+ ],
+ "Springaren hoppar i ett L: två steg åt ett håll och ett åt sidan. Den kan hoppa över andra pjäser. Slå bonden.": [
+  "The knight jumps in an L: two steps one way and one to the side. It can jump over other pieces. Capture the pawn.",
+  "Der Springer springt in einem L: zwei Felder in eine Richtung und eins zur Seite. Er kann über andere Figuren springen. Schlage den Bauern.",
+  "El caballo salta en forma de L: dos pasos en una dirección y uno al lado. Puede saltar sobre otras piezas. Captura el peón.",
+  "Le cavalier saute en L : deux cases dans une direction et une sur le côté. Il peut sauter par-dessus les autres pièces. Prenez le pion."
+ ],
+ "Kungen går ett steg åt vilket håll som helst. Slå bonden.": [
+  "The king moves one step in any direction. Capture the pawn.",
+  "Der König zieht ein Feld in jede Richtung. Schlage den Bauern.",
+  "El rey se mueve una casilla en cualquier dirección. Captura el peón.",
+  "Le roi se déplace d'une case dans n'importe quelle direction. Prenez le pion."
+ ],
+ "Bonden går rakt fram men slår snett framåt. Slå springaren.": [
+  "The pawn moves straight ahead but captures diagonally forward. Capture the knight.",
+  "Der Bauer zieht geradeaus, schlägt aber schräg nach vorn. Schlage den Springer.",
+  "El peón avanza recto pero captura en diagonal hacia delante. Captura el caballo.",
+  "Le pion avance tout droit mais prend en diagonale vers l'avant. Prenez le cavalier."
+ ],
+ "Schack och matt": [
+  "Check and mate",
+  "Schach und Matt",
+  "Jaque y mate",
+  "Échec et mat"
+ ],
+ "Schack betyder att kungen är anfallen. Kan kungen inte undkomma är det matt, och partiet är slut. Hitta matt i ett drag.": [
+  "Check means the king is attacked. If the king cannot escape it is mate and the game is over. Find mate in one.",
+  "Schach bedeutet, dass der König angegriffen ist. Kann er nicht entkommen, ist es Matt und die Partie ist vorbei. Finde Matt in einem Zug.",
+  "Jaque significa que el rey está atacado. Si no puede escapar es mate y la partida termina. Encuentra mate en una.",
+  "Échec signifie que le roi est attaqué. S'il ne peut pas s'échapper, c'est mat et la partie est finie. Trouvez le mat en un coup."
+ ],
+ "Kungen är instängd bakom sina egna bönder. Sätt matt på sista raden.": [
+  "The king is trapped behind its own pawns. Mate on the back rank.",
+  "Der König ist hinter seinen eigenen Bauern eingesperrt. Setze auf der Grundreihe matt.",
+  "El rey está encerrado tras sus propios peones. Da mate en la última fila.",
+  "Le roi est enfermé derrière ses propres pions. Matez sur la dernière rangée."
+ ],
+ "Kungen och damen samarbetar. Sätt matt.": [
+  "King and queen work together. Give mate.",
+  "König und Dame arbeiten zusammen. Setze matt.",
+  "El rey y la dama colaboran. Da mate.",
+  "Le roi et la dame coopèrent. Matez."
+ ],
+ "Kungen är omringad av sina egna pjäser. Springaren kan sätta kvävningsmatt.": [
+  "The king is surrounded by its own pieces. The knight can give smothered mate.",
+  "Der König ist von eigenen Figuren umgeben. Der Springer kann ersticktes Matt setzen.",
+  "El rey está rodeado por sus propias piezas. El caballo puede dar mate de la coz.",
+  "Le roi est entouré de ses propres pièces. Le cavalier peut donner le mat à l'étouffée."
+ ],
+ "Den svaga punkten f7 skyddas bara av kungen. Sätt matt.": [
+  "The weak point f7 is only defended by the king. Give mate.",
+  "Der schwache Punkt f7 wird nur vom König gedeckt. Setze matt.",
+  "El punto débil f7 solo lo defiende el rey. Da mate.",
+  "Le point faible f7 n'est défendu que par le roi. Matez."
+ ],
+ "Taktik är korta drag-följder som vinner material. Här är de vanligaste mönstren.": [
+  "Tactics are short sequences of moves that win material. Here are the most common patterns.",
+  "Taktik sind kurze Zugfolgen, die Material gewinnen. Hier sind die häufigsten Muster.",
+  "La táctica son secuencias cortas de jugadas que ganan material. Aquí tienes los patrones más comunes.",
+  "La tactique, ce sont de courtes séquences de coups qui gagnent du matériel. Voici les motifs les plus courants."
+ ],
+ "Gaffel: en pjäs anfaller två saker samtidigt. Ge schack och anfall tornet på samma gång.": [
+  "Fork: one piece attacks two things at once. Give check and attack the rook at the same time.",
+  "Gabel: Eine Figur greift zwei Dinge gleichzeitig an. Gib Schach und greife zugleich den Turm an.",
+  "Horquilla: una pieza ataca dos cosas a la vez. Da jaque y ataca la torre al mismo tiempo.",
+  "Fourchette : une pièce attaque deux cibles à la fois. Donnez échec et attaquez la tour en même temps."
+ ],
+ "Bindning: springaren får inte flytta, för då står kungen i schack. Bind den med löparen.": [
+  "Pin: the knight cannot move, because then the king would be in check. Pin it with the bishop.",
+  "Fesselung: Der Springer darf nicht ziehen, sonst steht der König im Schach. Fessle ihn mit dem Läufer.",
+  "Clavada: el caballo no puede moverse porque el rey quedaría en jaque. Clávalo con el alfil.",
+  "Clouage : le cavalier ne peut pas bouger, sinon le roi serait en échec. Clouez-le avec le fou."
+ ],
+ "Spett: anfall kungen så att den måste flytta, och slå sedan damen bakom.": [
+  "Skewer: attack the king so it must move, then take the queen behind it.",
+  "Spieß: Greife den König an, damit er ziehen muss, und schlage dann die Dame dahinter.",
+  "Ensartada: ataca al rey para que tenga que moverse y luego captura la dama que está detrás.",
+  "Enfilade : attaquez le roi pour qu'il bouge, puis prenez la dame derrière."
+ ],
+ "Avdragsschack: flytta löparen så att tornet ger schack, och slå samtidigt något.": [
+  "Discovered check: move the bishop so the rook gives check, and capture something at the same time.",
+  "Abzugsschach: Ziehe den Läufer, sodass der Turm Schach gibt, und schlage dabei etwas.",
+  "Jaque a la descubierta: mueve el alfil para que la torre dé jaque y captura algo a la vez.",
+  "Échec à la découverte : déplacez le fou pour que la tour donne échec, et prenez quelque chose en même temps."
+ ],
+ "Öppningens grunder": [
+  "Opening basics",
+  "Eröffnungsgrundlagen",
+  "Fundamentos de la apertura",
+  "Les bases de l'ouverture"
+ ],
+ "I öppningen vill du ta plats i centrum, få ut pjäserna och få kungen i säkerhet.": [
+  "In the opening you want to take the centre, develop your pieces and get your king to safety.",
+  "In der Eröffnung willst du das Zentrum besetzen, die Figuren entwickeln und den König in Sicherheit bringen.",
+  "En la apertura quieres ocupar el centro, desarrollar las piezas y poner al rey a salvo.",
+  "Dans l'ouverture, il faut prendre le centre, sortir ses pièces et mettre son roi à l'abri."
+ ],
+ "Ta plats i centrum med en bonde.": [
+  "Take the centre with a pawn.",
+  "Besetze das Zentrum mit einem Bauern.",
+  "Ocupa el centro con un peón.",
+  "Prenez le centre avec un pion."
+ ],
+ "Utveckla en springare mot centrum.": [
+  "Develop a knight towards the centre.",
+  "Entwickle einen Springer zum Zentrum.",
+  "Desarrolla un caballo hacia el centro.",
+  "Développez un cavalier vers le centre."
+ ],
+ "Utveckla löparen till ett aktivt fält.": [
+  "Develop the bishop to an active square.",
+  "Entwickle den Läufer auf ein aktives Feld.",
+  "Desarrolla el alfil a una casilla activa.",
+  "Développez le fou sur une case active."
+ ],
+ "Rockera kort: kungen hamnar i säkerhet och tornet kommer in i spelet. Flytta kungen två steg mot tornet.": [
+  "Castle kingside: the king gets to safety and the rook comes into play. Move the king two squares towards the rook.",
+  "Rochiere kurz: Der König kommt in Sicherheit und der Turm ins Spiel. Ziehe den König zwei Felder zum Turm.",
+  "Enroca corto: el rey se pone a salvo y la torre entra en juego. Mueve el rey dos casillas hacia la torre.",
+  "Roquez côté roi : le roi est à l'abri et la tour entre en jeu. Déplacez le roi de deux cases vers la tour."
+ ],
+ "Slutspel": [
+  "Endgame",
+  "Endspiel",
+  "Final",
+  "Finale"
+ ],
+ "När få pjäser är kvar handlar det om att göra dam av en bonde och att sätta matt med få pjäser.": [
+  "With few pieces left, it is about promoting a pawn and mating with few pieces.",
+  "Wenn nur noch wenige Figuren übrig sind, geht es darum, einen Bauern umzuwandeln und mit wenigen Figuren mattzusetzen.",
+  "Con pocas piezas, se trata de coronar un peón y dar mate con poco material.",
+  "Avec peu de pièces, il s'agit de promouvoir un pion et de mater avec peu de matériel."
+ ],
+ "En bonde som når sista raden förvandlas. Gör den till en dam.": [
+  "A pawn that reaches the last rank promotes. Make it a queen.",
+  "Ein Bauer, der die letzte Reihe erreicht, wird umgewandelt. Mach ihn zur Dame.",
+  "Un peón que llega a la última fila corona. Conviértelo en dama.",
+  "Un pion qui atteint la dernière rangée est promu. Faites-en une dame."
+ ],
+ "Dam och kung mot ensam kung. Sätt matt.": [
+  "Queen and king against a lone king. Give mate.",
+  "Dame und König gegen einen einzelnen König. Setze matt.",
+  "Dama y rey contra rey solo. Da mate.",
+  "Dame et roi contre roi seul. Matez."
+ ],
+ "Torn och kung mot ensam kung: tryck kungen mot kanten och sätt matt.": [
+  "Rook and king against a lone king: push the king to the edge and give mate.",
+  "Turm und König gegen einen einzelnen König: Drücke den König an den Rand und setze matt.",
+  "Torre y rey contra rey solo: empuja al rey al borde y da mate.",
+  "Tour et roi contre roi seul : repoussez le roi au bord et matez."
+ ],
+ "Inte riktigt. Försök igen!": [
+  "Not quite. Try again!",
+  "Nicht ganz. Versuch es noch einmal!",
+  "No del todo. ¡Inténtalo de nuevo!",
+  "Pas tout à fait. Réessayez !"
+ ],
+ "Bra! Fortsätt.": [
+  "Good! Keep going.",
+  "Gut! Weiter so.",
+  "¡Bien! Sigue.",
+  "Bien ! Continuez."
+ ],
+ "Rätt! Snyggt.": [
+  "Correct! Nicely done.",
+  "Richtig! Schön gemacht.",
+  "¡Correcto! Bien hecho.",
+  "Correct ! Bien joué."
+ ],
+ "Schackmatt! Snyggt.": [
+  "Checkmate! Nicely done.",
+  "Schachmatt! Schön gemacht.",
+  "¡Jaque mate! Bien hecho.",
+  "Échec et mat ! Bien joué."
+ ],
+ "‹ Alla lektioner": [
+  "‹ All lessons",
+  "‹ Alle Lektionen",
+  "‹ Todas las lecciones",
+  "‹ Toutes les leçons"
+ ],
+ "Uppgift {1}": [
+  "Task {1}",
+  "Aufgabe {1}",
+  "Tarea {1}",
+  "Exercice {1}"
+ ],
+ "Nästa uppgift": [
+  "Next task",
+  "Nächste Aufgabe",
+  "Siguiente tarea",
+  "Exercice suivant"
+ ],
+ "Nästa lektion: {1}": [
+  "Next lesson: {1}",
+  "Nächste Lektion: {1}",
+  "Siguiente lección: {1}",
+  "Leçon suivante : {1}"
+ ],
+ "Fortsätt med schackproblem": [
+  "Continue with puzzles",
+  "Weiter mit Schachaufgaben",
+  "Continuar con problemas",
+  "Continuer avec les problèmes"
+ ],
+ "Börja om uppgiften": [
+  "Restart the task",
+  "Aufgabe neu starten",
+  "Reiniciar la tarea",
+  "Recommencer l'exercice"
+ ],
+ "Visa tips": [
+  "Show hint",
+  "Tipp zeigen",
+  "Ver pista",
+  "Voir un indice"
+ ],
+ "Tips: {1}": [
+  "Hint: {1}",
+  "Tipp: {1}",
+  "Pista: {1}",
+  "Indice : {1}"
+ ],
+ "Hitta rutan": [
+  "Find the square",
+  "Finde das Feld",
+  "Encuentra la casilla",
+  "Trouvez la case"
+ ],
+ "Namnge rutan": [
+  "Name the square",
+  "Benenne das Feld",
+  "Nombra la casilla",
+  "Nommez la case"
+ ],
+ "En ruta visas. Klicka på den på brädet så snabbt du kan. Du har 30 sekunder.": [
+  "A square is shown. Click it on the board as fast as you can. You have 30 seconds.",
+  "Ein Feld wird angezeigt. Klicke es so schnell wie möglich auf dem Brett an. Du hast 30 Sekunden.",
+  "Se muestra una casilla. Haz clic en ella en el tablero lo más rápido que puedas. Tienes 30 segundos.",
+  "Une case s'affiche. Cliquez dessus sur l'échiquier le plus vite possible. Vous avez 30 secondes."
+ ],
+ "En ruta lyses upp. Välj rätt namn så snabbt du kan. Du har 30 sekunder.": [
+  "A square lights up. Pick the right name as fast as you can. You have 30 seconds.",
+  "Ein Feld leuchtet auf. Wähle so schnell wie möglich den richtigen Namen. Du hast 30 Sekunden.",
+  "Se ilumina una casilla. Elige el nombre correcto lo más rápido que puedas. Tienes 30 segundos.",
+  "Une case s'allume. Choisissez le bon nom le plus vite possible. Vous avez 30 secondes."
+ ],
+ "Se brädet från svarts sida": [
+  "See the board from Black's side",
+  "Brett aus Sicht von Schwarz",
+  "Ver el tablero desde las negras",
+  "Voir l'échiquier côté Noirs"
+ ],
+ "{1} rätt": [
+  "{1} correct",
+  "{1} richtig",
+  "{1} aciertos",
+  "{1} bonnes réponses"
+ ],
+ "· {1} fel": [
+  "· {1} wrong",
+  "· {1} falsch",
+  "· {1} fallos",
+  "· {1} erreurs"
+ ],
+ "och {1} fel.": [
+  "and {1} wrong.",
+  "und {1} falsch.",
+  "y {1} fallos.",
+  "et {1} erreurs."
+ ],
+ "Spela igen": [
+  "Play again",
+  "Nochmal spielen",
+  "Jugar de nuevo",
+  "Rejouer"
+ ],
+ "Starta": [
+  "Start",
+  "Starten",
+  "Empezar",
+  "Démarrer"
+ ],
+ "Ditt rekord: {1}": [
+  "Your record: {1}",
+  "Dein Rekord: {1}",
+  "Tu récord: {1}",
+  "Votre record : {1}"
+ ],
+ "Blindschack": [
+  "Blindfold chess",
+  "Blindschach",
+  "Ajedrez a ciegas",
+  "Échecs à l'aveugle"
+ ],
+ "Spela utan att se pjäserna. Slå på \"Dölj pjäserna\" under brädet i ett parti, eller börja här mot datorn.": [
+  "Play without seeing the pieces. Turn on \"Hide the pieces\" below the board in a game, or start here against the computer.",
+  "Spiele, ohne die Figuren zu sehen. Schalte in einer Partie unter dem Brett \"Figuren ausblenden\" ein oder beginne hier gegen den Computer.",
+  "Juega sin ver las piezas. Activa \"Ocultar las piezas\" bajo el tablero en una partida, o empieza aquí contra el ordenador.",
+  "Jouez sans voir les pièces. Activez « Masquer les pièces » sous l'échiquier pendant une partie, ou commencez ici contre l'ordinateur."
+ ],
+ "Blindschack mot datorn": [
+  "Blindfold chess against the computer",
+  "Blindschach gegen den Computer",
+  "A ciegas contra el ordenador",
+  "À l'aveugle contre l'ordinateur"
+ ],
+ "Dölj pjäserna (blindschack)": [
+  "Hide the pieces (blindfold)",
+  "Figuren ausblenden (Blindschach)",
+  "Ocultar las piezas (a ciegas)",
+  "Masquer les pièces (à l'aveugle)"
+ ],
+ "Blindschack: dölj pjäserna i mina partier": [
+  "Blindfold: hide the pieces in my games",
+  "Blindschach: Figuren in meinen Partien ausblenden",
+  "A ciegas: ocultar las piezas en mis partidas",
+  "À l'aveugle : masquer les pièces dans mes parties"
+ ],
+ "Studier": [
+  "Studies",
+  "Studien",
+  "Estudios",
+  "Études"
+ ],
+ "Skriv egna anteckningar: spela in varianter, kommentera drag och rita pilar. Dela studien med en länk eller håll den privat.": [
+  "Write your own notes: record variations, comment on moves and draw arrows. Share the study with a link or keep it private.",
+  "Schreibe eigene Notizen: Varianten aufnehmen, Züge kommentieren und Pfeile zeichnen. Teile die Studie per Link oder halte sie privat.",
+  "Escribe tus propias notas: graba variantes, comenta jugadas y dibuja flechas. Comparte el estudio con un enlace o mantenlo privado.",
+  "Prenez vos propres notes : enregistrez des variantes, commentez les coups et dessinez des flèches. Partagez l'étude par lien ou gardez-la privée."
+ ],
+ "Ny studie": [
+  "New study",
+  "Neue Studie",
+  "Nuevo estudio",
+  "Nouvelle étude"
+ ],
+ "för att skapa egna studier.": [
+  "to create your own studies.",
+  "um eigene Studien zu erstellen.",
+  "para crear tus propios estudios.",
+  "pour créer vos propres études."
+ ],
+ "Mina studier": [
+  "My studies",
+  "Meine Studien",
+  "Mis estudios",
+  "Mes études"
+ ],
+ "Delade studier": [
+  "Shared studies",
+  "Geteilte Studien",
+  "Estudios compartidos",
+  "Études partagées"
+ ],
+ "Du har inga studier ännu.": [
+  "You have no studies yet.",
+  "Du hast noch keine Studien.",
+  "Aún no tienes estudios.",
+  "Vous n'avez pas encore d'études."
+ ],
+ "Ingen har delat en studie ännu.": [
+  "No one has shared a study yet.",
+  "Noch niemand hat eine Studie geteilt.",
+  "Nadie ha compartido un estudio todavía.",
+  "Personne n'a encore partagé d'étude."
+ ],
+ "delad": [
+  "shared",
+  "geteilt",
+  "compartido",
+  "partagée"
+ ],
+ "Laddar studien…": [
+  "Loading the study…",
+  "Studie wird geladen…",
+  "Cargando el estudio…",
+  "Chargement de l'étude…"
+ ],
+ "Studien finns inte": [
+  "The study does not exist",
+  "Die Studie gibt es nicht",
+  "El estudio no existe",
+  "L'étude n'existe pas"
+ ],
+ "Till studierna": [
+  "To the studies",
+  "Zu den Studien",
+  "A los estudios",
+  "Vers les études"
+ ],
+ "Gör ett drag på brädet för att börja.": [
+  "Make a move on the board to begin.",
+  "Mach einen Zug auf dem Brett, um zu beginnen.",
+  "Haz una jugada en el tablero para empezar.",
+  "Jouez un coup sur l'échiquier pour commencer."
+ ],
+ "Kapitlets namn": [
+  "Chapter name",
+  "Name des Kapitels",
+  "Nombre del capítulo",
+  "Nom du chapitre"
+ ],
+ "Startställning (FEN), valfritt": [
+  "Starting position (FEN), optional",
+  "Startstellung (FEN), optional",
+  "Posición inicial (FEN), opcional",
+  "Position de départ (FEN), facultatif"
+ ],
+ "Drag eller PGN att börja med, valfritt (t.ex. 1. e4 e5 2. Nf3)": [
+  "Moves or PGN to start with, optional (e.g. 1. e4 e5 2. Nf3)",
+  "Züge oder PGN zum Start, optional (z. B. 1. e4 e5 2. Nf3)",
+  "Jugadas o PGN para empezar, opcional (p. ej. 1. e4 e5 2. Nf3)",
+  "Coups ou PGN de départ, facultatif (p. ex. 1. e4 e5 2. Nf3)"
+ ],
+ "Ogiltig FEN.": [
+  "Invalid FEN.",
+  "Ungültiger FEN.",
+  "FEN no válido.",
+  "FEN invalide."
+ ],
+ "Kunde inte läsa dragen.": [
+  "Could not read the moves.",
+  "Die Züge konnten nicht gelesen werden.",
+  "No se pudieron leer las jugadas.",
+  "Impossible de lire les coups."
+ ],
+ "En studie kan ha högst 64 kapitel.": [
+  "A study can have at most 64 chapters.",
+  "Eine Studie kann höchstens 64 Kapitel haben.",
+  "Un estudio puede tener como máximo 64 capítulos.",
+  "Une étude peut avoir au plus 64 chapitres."
+ ],
+ "Lägg till kapitel": [
+  "Add chapter",
+  "Kapitel hinzufügen",
+  "Añadir capítulo",
+  "Ajouter un chapitre"
+ ],
+ "Kapitel {1}": [
+  "Chapter {1}",
+  "Kapitel {1}",
+  "Capítulo {1}",
+  "Chapitre {1}"
+ ],
+ "Nytt kapitel": [
+  "New chapter",
+  "Neues Kapitel",
+  "Nuevo capítulo",
+  "Nouveau chapitre"
+ ],
+ "Motorn tänker…": [
+  "The engine is thinking…",
+  "Die Engine rechnet…",
+  "El motor está pensando…",
+  "Le moteur réfléchit…"
+ ],
+ "Schackmatt": [
+  "Checkmate",
+  "Schachmatt",
+  "Jaque mate",
+  "Échec et mat"
+ ],
+ "Kommentar till draget…": [
+  "Comment on the move…",
+  "Kommentar zum Zug…",
+  "Comentario a la jugada…",
+  "Commentaire sur le coup…"
+ ],
+ "‹ Alla studier": [
+  "‹ All studies",
+  "‹ Alle Studien",
+  "‹ Todos los estudios",
+  "‹ Toutes les études"
+ ],
+ "Av": [
+  "By",
+  "Von",
+  "Por",
+  "Par"
+ ],
+ "Sparar…": [
+  "Saving…",
+  "Speichert…",
+  "Guardando…",
+  "Enregistrement…"
+ ],
+ "Sparad": [
+  "Saved",
+  "Gespeichert",
+  "Guardado",
+  "Enregistrée"
+ ],
+ "Början": [
+  "Start",
+  "Anfang",
+  "Inicio",
+  "Début"
+ ],
+ "Framåt": [
+  "Forward",
+  "Vorwärts",
+  "Adelante",
+  "Avancer"
+ ],
+ "Motor på": [
+  "Engine on",
+  "Engine an",
+  "Motor activado",
+  "Moteur activé"
+ ],
+ "Motor av": [
+  "Engine off",
+  "Engine aus",
+  "Motor desactivado",
+  "Moteur désactivé"
+ ],
+ "Högerklicka och dra för att rita pilar, högerklicka på en ruta för att markera den.": [
+  "Right-click and drag to draw arrows, right-click a square to mark it.",
+  "Rechtsklick und ziehen, um Pfeile zu zeichnen; Rechtsklick auf ein Feld markiert es.",
+  "Haz clic derecho y arrastra para dibujar flechas; clic derecho en una casilla para marcarla.",
+  "Clic droit et glisser pour dessiner des flèches, clic droit sur une case pour la marquer."
+ ],
+ "Ta bort draget och resten": [
+  "Delete this move and the rest",
+  "Zug und Rest löschen",
+  "Borrar la jugada y el resto",
+  "Supprimer ce coup et la suite"
+ ],
+ "Gör till huvudvariant": [
+  "Make main line",
+  "Zur Hauptvariante machen",
+  "Convertir en línea principal",
+  "En faire la ligne principale"
+ ],
+ "Ta bort kapitlet": [
+  "Delete chapter",
+  "Kapitel löschen",
+  "Borrar capítulo",
+  "Supprimer le chapitre"
+ ],
+ "Ta bort kapitlet?": [
+  "Delete the chapter?",
+  "Kapitel löschen?",
+  "¿Borrar el capítulo?",
+  "Supprimer le chapitre ?"
+ ],
+ "Dela studien (alla med länken kan se den)": [
+  "Share the study (anyone with the link can see it)",
+  "Studie teilen (alle mit dem Link können sie sehen)",
+  "Compartir el estudio (cualquiera con el enlace puede verlo)",
+  "Partager l'étude (toute personne ayant le lien peut la voir)"
+ ],
+ "Länken är kopierad": [
+  "Link copied",
+  "Link kopiert",
+  "Enlace copiado",
+  "Lien copié"
+ ],
+ "Ta bort studien": [
+  "Delete the study",
+  "Studie löschen",
+  "Borrar el estudio",
+  "Supprimer l'étude"
+ ],
+ "Ta bort hela studien? Det går inte att ångra.": [
+  "Delete the whole study? This cannot be undone.",
+  "Die ganze Studie löschen? Das lässt sich nicht rückgängig machen.",
+  "¿Borrar todo el estudio? No se puede deshacer.",
+  "Supprimer toute l'étude ? C'est irréversible."
+ ],
+ "Senaste i forumet": [
+  "Latest in the forum",
+  "Neu im Forum",
+  "Lo último en el foro",
+  "Derniers messages du forum"
+ ],
+ "Inga trådar ännu. Starta den första!": [
+  "No threads yet. Start the first!",
+  "Noch keine Themen. Starte das erste!",
+  "Aún no hay hilos. ¡Empieza el primero!",
+  "Aucun sujet pour l'instant. Lancez le premier !"
+ ],
+ "Forum": [
+  "Forum",
+  "Forum",
+  "Foro",
+  "Forum"
+ ],
+ "Diskutera öppningar, visa dina partier och ställ frågor.": [
+  "Discuss openings, show your games and ask questions.",
+  "Diskutiere Eröffnungen, zeige deine Partien und stelle Fragen.",
+  "Habla de aperturas, enseña tus partidas y haz preguntas.",
+  "Discutez des ouvertures, montrez vos parties et posez vos questions."
+ ],
+ "Till forumet": [
+  "To the forum",
+  "Zum Forum",
+  "Al foro",
+  "Vers le forum"
+ ],
+ "Bloggar": [
+  "Blogs",
+  "Blogs",
+  "Blogs",
+  "Blogs"
+ ],
+ "Läs vad andra skriver om sina partier, eller skriv själv.": [
+  "Read what others write about their games, or write yourself.",
+  "Lies, was andere über ihre Partien schreiben, oder schreib selbst.",
+  "Lee lo que otros escriben sobre sus partidas, o escribe tú.",
+  "Lisez ce que les autres écrivent sur leurs parties, ou écrivez vous-même."
+ ],
+ "Läs bloggarna": [
+  "Read the blogs",
+  "Blogs lesen",
+  "Leer los blogs",
+  "Lire les blogs"
+ ],
+ "Veckoligan": [
+  "Weekly league",
+  "Wochenliga",
+  "Liga semanal",
+  "Ligue hebdomadaire"
+ ],
+ "Spela rankade partier, samla poäng och flytta upp en division varje vecka.": [
+  "Play rated games, collect points and move up a division every week.",
+  "Spiele gewertete Partien, sammle Punkte und steige jede Woche eine Division auf.",
+  "Juega partidas puntuables, suma puntos y sube de división cada semana.",
+  "Jouez des parties classées, marquez des points et montez d'une division chaque semaine."
+ ],
+ "Se din grupp": [
+  "See your group",
+  "Deine Gruppe",
+  "Ver tu grupo",
+  "Voir votre groupe"
+ ],
+ "Utmaningar": [
+  "Challenges",
+  "Herausforderungen",
+  "Desafíos",
+  "Défis"
+ ],
+ "Dagliga och månatliga uppdrag som ger stjärnor.": [
+  "Daily and monthly tasks that give stars.",
+  "Tägliche und monatliche Aufgaben, die Sterne bringen.",
+  "Misiones diarias y mensuales que dan estrellas.",
+  "Missions quotidiennes et mensuelles qui rapportent des étoiles."
+ ],
+ "Se utmaningarna": [
+  "See the challenges",
+  "Herausforderungen ansehen",
+  "Ver los desafíos",
+  "Voir les défis"
+ ],
+ "Klubbligan": [
+  "Club league",
+  "Vereinsliga",
+  "Liga de clubes",
+  "Ligue des clubs"
+ ],
+ "Klubbarnas tabell: lagmatcher under månaden ger poäng.": [
+  "The clubs' table: team matches during the month give points.",
+  "Die Tabelle der Vereine: Mannschaftskämpfe im Monat bringen Punkte.",
+  "La tabla de clubes: los partidos por equipos del mes dan puntos.",
+  "Le classement des clubs : les matchs par équipes du mois rapportent des points."
+ ],
+ "Se tabellen": [
+  "See the table",
+  "Tabelle ansehen",
+  "Ver la tabla",
+  "Voir le classement"
+ ],
+ "Simultaner": [
+  "Simuls",
+  "Simultanvorstellungen",
+  "Simultáneas",
+  "Simultanées"
+ ],
+ "En spelare möter många samtidigt. Håll en egen eller utmana en starkare spelare.": [
+  "One player faces many at once. Host your own or take on a stronger player.",
+  "Ein Spieler gegen viele gleichzeitig. Veranstalte eine eigene oder fordere einen stärkeren Spieler heraus.",
+  "Un jugador contra muchos a la vez. Organiza la tuya o enfréntate a alguien más fuerte.",
+  "Un joueur affronte plusieurs adversaires à la fois. Organisez la vôtre ou défiez un joueur plus fort."
+ ],
+ "Till simultanerna": [
+  "To the simuls",
+  "Zu den Simultanvorstellungen",
+  "A las simultáneas",
+  "Vers les simultanées"
+ ],
+ "Delade anteckningar med varianter, kommentarer och pilar.": [
+  "Shared notes with variations, comments and arrows.",
+  "Geteilte Notizen mit Varianten, Kommentaren und Pfeilen.",
+  "Notas compartidas con variantes, comentarios y flechas.",
+  "Notes partagées avec variantes, commentaires et flèches."
+ ],
+ "Se studierna": [
+  "See the studies",
+  "Studien ansehen",
+  "Ver los estudios",
+  "Voir les études"
+ ],
+ "Spelare du följer": [
+  "Players you follow",
+  "Spieler, denen du folgst",
+  "Jugadores que sigues",
+  "Joueurs suivis"
+ ],
+ "Se vilka som spelar just nu och titta direkt.": [
+  "See who is playing right now and watch straight away.",
+  "Sieh, wer gerade spielt, und schau direkt zu.",
+  "Mira quién está jugando ahora y míralo al instante.",
+  "Voyez qui joue en ce moment et regardez directement."
+ ],
+ "Visa listan": [
+  "Show the list",
+  "Liste zeigen",
+  "Ver la lista",
+  "Voir la liste"
+ ],
+ "Fäst": [
+  "Pinned",
+  "Angeheftet",
+  "Fijado",
+  "Épinglé"
+ ],
+ "Låst": [
+  "Locked",
+  "Gesperrt",
+  "Cerrado",
+  "Verrouillé"
+ ],
+ "{1} trådar · {2} inlägg": [
+  "{1} threads · {2} posts",
+  "{1} Themen · {2} Beiträge",
+  "{1} hilos · {2} mensajes",
+  "{1} sujets · {2} messages"
+ ],
+ "inlägg": [
+  "posts",
+  "Beiträge",
+  "mensajes",
+  "messages"
+ ],
+ "Var schysst mot varandra. Inlägg som bryter mot reglerna tas bort.": [
+  "Be kind to each other. Posts that break the rules are removed.",
+  "Seid nett zueinander. Beiträge, die gegen die Regeln verstoßen, werden gelöscht.",
+  "Sé amable con los demás. Los mensajes que incumplan las normas se borrarán.",
+  "Soyez bienveillants. Les messages qui enfreignent les règles sont supprimés."
+ ],
+ "Rubrik": [
+  "Title",
+  "Titel",
+  "Título",
+  "Titre"
+ ],
+ "Skriv ditt inlägg… Klistra in en länk till ett parti för att visa det.": [
+  "Write your post… Paste a link to a game to show it.",
+  "Schreib deinen Beitrag… Füge einen Link zu einer Partie ein, um sie zu zeigen.",
+  "Escribe tu mensaje… Pega un enlace a una partida para mostrarla.",
+  "Écrivez votre message… Collez le lien d'une partie pour la montrer."
+ ],
+ "Publicera": [
+  "Publish",
+  "Veröffentlichen",
+  "Publicar",
+  "Publier"
+ ],
+ "Ny tråd": [
+  "New thread",
+  "Neues Thema",
+  "Nuevo hilo",
+  "Nouveau sujet"
+ ],
+ "Logga in för att skriva.": [
+  "Log in to write.",
+  "Melde dich an, um zu schreiben.",
+  "Inicia sesión para escribir.",
+  "Connectez-vous pour écrire."
+ ],
+ "Inga trådar här ännu.": [
+  "No threads here yet.",
+  "Hier gibt es noch keine Themen.",
+  "Aún no hay hilos aquí.",
+  "Aucun sujet ici pour l'instant."
+ ],
+ "Skriv ett svar…": [
+  "Write a reply…",
+  "Schreib eine Antwort…",
+  "Escribe una respuesta…",
+  "Écrivez une réponse…"
+ ],
+ "Lossa": [
+  "Unpin",
+  "Lösen",
+  "Desfijar",
+  "Désépingler"
+ ],
+ "Lås upp": [
+  "Unlock",
+  "Entsperren",
+  "Abrir",
+  "Déverrouiller"
+ ],
+ "Lås": [
+  "Lock",
+  "Sperren",
+  "Cerrar",
+  "Verrouiller"
+ ],
+ "Ta bort hela tråden?": [
+  "Delete the whole thread?",
+  "Das ganze Thema löschen?",
+  "¿Borrar todo el hilo?",
+  "Supprimer tout le sujet ?"
+ ],
+ "Ta bort tråden": [
+  "Delete thread",
+  "Thema löschen",
+  "Borrar hilo",
+  "Supprimer le sujet"
+ ],
+ "Ta bort inlägget?": [
+  "Delete the post?",
+  "Beitrag löschen?",
+  "¿Borrar el mensaje?",
+  "Supprimer le message ?"
+ ],
+ "Tråden är låst.": [
+  "The thread is locked.",
+  "Das Thema ist gesperrt.",
+  "El hilo está cerrado.",
+  "Le sujet est verrouillé."
+ ],
+ "Svara": [
+  "Reply",
+  "Antworten",
+  "Responder",
+  "Répondre"
+ ],
+ "Logga in för att svara.": [
+  "Log in to reply.",
+  "Melde dich an, um zu antworten.",
+  "Inicia sesión para responder.",
+  "Connectez-vous pour répondre."
+ ],
+ "Tråden finns inte": [
+  "The thread does not exist",
+  "Das Thema gibt es nicht",
+  "El hilo no existe",
+  "Le sujet n'existe pas"
+ ],
+ "Spelare skriver om sina partier, öppningar och sin utveckling.": [
+  "Players write about their games, openings and progress.",
+  "Spieler schreiben über ihre Partien, Eröffnungen und Fortschritte.",
+  "Los jugadores escriben sobre sus partidas, aperturas y progresos.",
+  "Les joueurs écrivent sur leurs parties, leurs ouvertures et leur progression."
+ ],
+ "Skriv ett inlägg": [
+  "Write a post",
+  "Beitrag schreiben",
+  "Escribir una entrada",
+  "Écrire un article"
+ ],
+ "Inga inlägg ännu. Bli först!": [
+  "No posts yet. Be the first!",
+  "Noch keine Beiträge. Sei der Erste!",
+  "Aún no hay entradas. ¡Sé el primero!",
+  "Aucun article pour l'instant. Soyez le premier !"
+ ],
+ "{1} · {2} · {3} gillar · {4} kommentarer{5}": [
+  "{1} · {2} · {3} likes · {4} comments{5}",
+  "{1} · {2} · {3} Likes · {4} Kommentare{5}",
+  "{1} · {2} · {3} me gusta · {4} comentarios{5}",
+  "{1} · {2} · {3} j'aime · {4} commentaires{5}"
+ ],
+ "· med parti": [
+  "· with game",
+  "· mit Partie",
+  "· con partida",
+  "· avec partie"
+ ],
+ "Länk till ett parti (valfritt), t.ex. från Mina partier": [
+  "Link to a game (optional), e.g. from My games",
+  "Link zu einer Partie (optional), z. B. aus Meine Partien",
+  "Enlace a una partida (opcional), p. ej. de Mis partidas",
+  "Lien vers une partie (facultatif), p. ex. depuis Mes parties"
+ ],
+ "Skriv om partiet: vad hände, vad tänkte du, vad lärde du dig?": [
+  "Write about the game: what happened, what were you thinking, what did you learn?",
+  "Schreib über die Partie: Was ist passiert, was hast du gedacht, was hast du gelernt?",
+  "Escribe sobre la partida: ¿qué pasó, qué pensabas, qué aprendiste?",
+  "Racontez la partie : que s'est-il passé, à quoi pensiez-vous, qu'avez-vous appris ?"
+ ],
+ "Nytt blogginlägg": [
+  "New blog post",
+  "Neuer Blogbeitrag",
+  "Nueva entrada",
+  "Nouvel article"
+ ],
+ "‹ Bloggar": [
+  "‹ Blogs",
+  "‹ Blogs",
+  "‹ Blogs",
+  "‹ Blogs"
+ ],
+ "‹ Forum": [
+  "‹ Forum",
+  "‹ Forum",
+  "‹ Foro",
+  "‹ Forum"
+ ],
+ "Gilla": [
+  "Like",
+  "Gefällt mir",
+  "Me gusta",
+  "J'aime"
+ ],
+ "Gillad": [
+  "Liked",
+  "Gefällt dir",
+  "Te gusta",
+  "Aimé"
+ ],
+ "Kommentarer ({1})": [
+  "Comments ({1})",
+  "Kommentare ({1})",
+  "Comentarios ({1})",
+  "Commentaires ({1})"
+ ],
+ "Skriv en kommentar…": [
+  "Write a comment…",
+  "Schreib einen Kommentar…",
+  "Escribe un comentario…",
+  "Écrivez un commentaire…"
+ ],
+ "Kommentera": [
+  "Comment",
+  "Kommentieren",
+  "Comentar",
+  "Commenter"
+ ],
+ "Logga in för att kommentera.": [
+  "Log in to comment.",
+  "Melde dich an, um zu kommentieren.",
+  "Inicia sesión para comentar.",
+  "Connectez-vous pour commenter."
+ ],
+ "Inlägget finns inte": [
+  "The post does not exist",
+  "Der Beitrag existiert nicht",
+  "La entrada no existe",
+  "L'article n'existe pas"
+ ],
+ "för att vara med.": [
+  "to take part.",
+  "um mitzumachen.",
+  "para participar.",
+  "pour participer."
+ ],
+ "Rankade partier ger 2 poäng för vinst och 1 för remi. När veckan är slut flyttas de {1} bästa i varje grupp upp och de {2} sämsta ned. Veckan slutar om {3}.": [
+  "Rated games give 2 points for a win and 1 for a draw. When the week ends, the best {1} in each group move up and the bottom {2} move down. The week ends in {3}.",
+  "Gewertete Partien bringen 2 Punkte für einen Sieg und 1 für Remis. Am Wochenende steigen die besten {1} jeder Gruppe auf und die letzten {2} ab. Die Woche endet in {3}.",
+  "Las partidas puntuables dan 2 puntos por victoria y 1 por tablas. Al acabar la semana, los {1} mejores de cada grupo suben y los {2} últimos bajan. La semana termina en {3}.",
+  "Les parties classées rapportent 2 points pour une victoire et 1 pour une nulle. En fin de semaine, les {1} meilleurs de chaque groupe montent et les {2} derniers descendent. La semaine se termine dans {3}."
+ ],
+ "{1}ligan": [
+  "{1} league",
+  "{1}-Liga",
+  "Liga {1}",
+  "Ligue {1}"
+ ],
+ "Du är inte med i någon grupp den här veckan än. Spela ett rankat parti så placeras du i en grupp i": [
+  "You are not in a group this week yet. Play a rated game and you will be placed in a group in the",
+  "Du bist diese Woche noch in keiner Gruppe. Spiele eine gewertete Partie, dann wirst du einer Gruppe zugeteilt in der",
+  "Aún no estás en ningún grupo esta semana. Juega una partida puntuable y te asignaremos un grupo en la liga",
+  "Vous n'êtes dans aucun groupe cette semaine. Jouez une partie classée pour être placé dans un groupe de la ligue"
+ ],
+ "ligan.": [
+  "league.",
+  "Liga.",
+  ".",
+  "."
+ ],
+ "Spela ett rankat parti": [
+  "Play a rated game",
+  "Gewertete Partie spielen",
+  "Jugar una partida puntuable",
+  "Jouer une partie classée"
+ ],
+ "Brons": [
+  "Bronze",
+  "Bronze",
+  "Bronce",
+  "Bronze"
+ ],
+ "Silver": [
+  "Silver",
+  "Silber",
+  "Plata",
+  "Argent"
+ ],
+ "Platina": [
+  "Platinum",
+  "Platin",
+  "Platino",
+  "Platine"
+ ],
+ "Diamant": [
+  "Diamond",
+  "Diamant",
+  "Diamante",
+  "Diamant"
+ ],
+ "Logga in för att se dina utmaningar.": [
+  "Log in to see your challenges.",
+  "Melde dich an, um deine Herausforderungen zu sehen.",
+  "Inicia sesión para ver tus desafíos.",
+  "Connectez-vous pour voir vos défis."
+ ],
+ "{1} Nya om {2}.": [
+  "{1} New ones in {2}.",
+  "{1} Neue in {2}.",
+  "{1} Nuevos en {2}.",
+  "{1} Nouveaux dans {2}."
+ ],
+ "{1} av {2} · belöning {3} {4}": [
+  "{1} of {2} · reward {3} {4}",
+  "{1} von {2} · Belohnung {3} {4}",
+  "{1} de {2} · recompensa {3} {4}",
+  "{1} sur {2} · récompense {3} {4}"
+ ],
+ "stjärna": [
+  "star",
+  "Stern",
+  "estrella",
+  "étoile"
+ ],
+ "stjärnor": [
+  "stars",
+  "Sterne",
+  "estrellas",
+  "étoiles"
+ ],
+ "Klar": [
+  "Done",
+  "Erledigt",
+  "Hecho",
+  "Fait"
+ ],
+ "{1} stjärnor": [
+  "{1} stars",
+  "{1} Sterne",
+  "{1} estrellas",
+  "{1} étoiles"
+ ],
+ "Dagens utmaningar": [
+  "Today's challenges",
+  "Heutige Herausforderungen",
+  "Desafíos de hoy",
+  "Défis du jour"
+ ],
+ "Tre nya uppdrag varje dag.": [
+  "Three new tasks every day.",
+  "Drei neue Aufgaben jeden Tag.",
+  "Tres misiones nuevas cada día.",
+  "Trois nouvelles missions chaque jour."
+ ],
+ "Månadens utmaningar": [
+  "This month's challenges",
+  "Herausforderungen des Monats",
+  "Desafíos del mes",
+  "Défis du mois"
+ ],
+ "Större uppdrag som gäller hela månaden. Den som klarar ett får prestationen Månadens utmanare.": [
+  "Bigger tasks that last the whole month. Complete one to earn the achievement Challenger of the month.",
+  "Größere Aufgaben für den ganzen Monat. Wer eine schafft, erhält den Erfolg Herausforderer des Monats.",
+  "Misiones más grandes para todo el mes. Quien complete una gana el logro Retador del mes.",
+  "Des missions plus longues valables tout le mois. En réussir une rapporte le succès Défieur du mois."
+ ],
+ "Spela {1} rankade partier": [
+  "Play {1} rated games",
+  "Spiele {1} gewertete Partien",
+  "Juega {1} partidas puntuables",
+  "Jouez {1} parties classées"
+ ],
+ "Vinn {1} rankade partier": [
+  "Win {1} rated games",
+  "Gewinne {1} gewertete Partien",
+  "Gana {1} partidas puntuables",
+  "Gagnez {1} parties classées"
+ ],
+ "Lös {1} schackproblem": [
+  "Solve {1} puzzles",
+  "Löse {1} Schachaufgaben",
+  "Resuelve {1} problemas",
+  "Résolvez {1} problèmes"
+ ],
+ "Vinn ett parti med svart": [
+  "Win a game with Black",
+  "Gewinne eine Partie mit Schwarz",
+  "Gana una partida con negras",
+  "Gagnez une partie avec les Noirs"
+ ],
+ "Vinn ett parti på schackmatt": [
+  "Win a game by checkmate",
+  "Gewinne eine Partie durch Schachmatt",
+  "Gana una partida por jaque mate",
+  "Gagnez une partie par échec et mat"
+ ],
+ "Vinn ett blixtparti": [
+  "Win a blitz game",
+  "Gewinne eine Blitzpartie",
+  "Gana una partida blitz",
+  "Gagnez une partie blitz"
+ ],
+ "Spela ett parti i en schackvariant": [
+  "Play a game in a chess variant",
+  "Spiele eine Partie in einer Schachvariante",
+  "Juega una partida de una variante",
+  "Jouez une partie dans une variante"
+ ],
+ "Spela ett parti med minst 80 i träffsäkerhet": [
+  "Play a game with at least 80 accuracy",
+  "Spiele eine Partie mit mindestens 80 Genauigkeit",
+  "Juega una partida con al menos 80 de precisión",
+  "Jouez une partie avec au moins 80 de précision"
+ ],
+ "Spela {1} turneringspartier": [
+  "Play {1} tournament games",
+  "Spiele {1} Turnierpartien",
+  "Juega {1} partidas de torneo",
+  "Jouez {1} parties de tournoi"
+ ],
+ "Vinn {1} partier med svart": [
+  "Win {1} games with Black",
+  "Gewinne {1} Partien mit Schwarz",
+  "Gana {1} partidas con negras",
+  "Gagnez {1} parties avec les Noirs"
+ ],
+ "Vinn {1} partier på schackmatt": [
+  "Win {1} games by checkmate",
+  "Gewinne {1} Partien durch Schachmatt",
+  "Gana {1} partidas por jaque mate",
+  "Gagnez {1} parties par échec et mat"
+ ],
+ "Spela {1} partier i schackvarianter": [
+  "Play {1} games in chess variants",
+  "Spiele {1} Partien in Schachvarianten",
+  "Juega {1} partidas de variantes",
+  "Jouez {1} parties dans des variantes"
+ ],
+ "Spela {1} partier med minst 80 i träffsäkerhet": [
+  "Play {1} games with at least 80 accuracy",
+  "Spiele {1} Partien mit mindestens 80 Genauigkeit",
+  "Juega {1} partidas con al menos 80 de precisión",
+  "Jouez {1} parties avec au moins 80 de précision"
+ ],
+ "Utmaning klarad: {1} (+{2} stjärnor)": [
+  "Challenge completed: {1} (+{2} stars)",
+  "Herausforderung geschafft: {1} (+{2} Sterne)",
+  "Desafío completado: {1} (+{2} estrellas)",
+  "Défi réussi : {1} (+{2} étoiles)"
+ ],
+ "Klubbligan {1}": [
+  "Club league {1}",
+  "Vereinsliga {1}",
+  "Liga de clubes {1}",
+  "Ligue des clubs {1}"
+ ],
+ "Varje lagmatch mellan två klubbar ger 2 poäng till vinnaren och 1 var vid oavgjort. Klubben som leder när månaden är slut blir ligamästare, och alla dess medlemmar får prestationen Ligamästare. Månaden slutar om {1}.": [
+  "Every team match between two clubs gives 2 points to the winner and 1 each for a tie. The club leading at the end of the month becomes league champion, and all its members earn the League champion achievement. The month ends in {1}.",
+  "Jeder Mannschaftskampf zwischen zwei Vereinen bringt dem Sieger 2 Punkte und bei Unentschieden je 1. Der Verein, der am Monatsende führt, wird Ligameister, und alle Mitglieder erhalten den Erfolg Ligameister. Der Monat endet in {1}.",
+  "Cada partido por equipos entre dos clubes da 2 puntos al ganador y 1 a cada uno en caso de empate. El club que lidere al final del mes es campeón de liga y todos sus miembros ganan el logro Campeón de liga. El mes termina en {1}.",
+  "Chaque match par équipes entre deux clubs rapporte 2 points au vainqueur et 1 à chacun en cas d'égalité. Le club en tête à la fin du mois devient champion, et tous ses membres obtiennent le succès Champion de ligue. Le mois se termine dans {1}."
+ ],
+ "Klubb": [
+  "Club",
+  "Verein",
+  "Club",
+  "Club"
+ ],
+ "Matcher": [
+  "Matches",
+  "Spiele",
+  "Partidos",
+  "Matchs"
+ ],
+ "Brädpoäng": [
+  "Board points",
+  "Brettpunkte",
+  "Puntos de tablero",
+  "Points d'échiquier"
+ ],
+ "Inga lagmatcher har spelats den här månaden. Klubbarnas ledare utmanar andra klubbar från klubbsidan.": [
+  "No team matches have been played this month. Club leaders challenge other clubs from the club page.",
+  "Diesen Monat wurden noch keine Mannschaftskämpfe gespielt. Vereinsleiter fordern andere Vereine auf der Vereinsseite heraus.",
+  "Este mes no se han jugado partidos por equipos. Los líderes de los clubes desafían a otros clubes desde la página del club.",
+  "Aucun match par équipes ce mois-ci. Les responsables des clubs défient d'autres clubs depuis la page du club."
+ ],
+ "Senaste lagmatcherna": [
+  "Latest team matches",
+  "Letzte Mannschaftskämpfe",
+  "Últimos partidos por equipos",
+  "Derniers matchs par équipes"
+ ],
+ "Tidigare ligamästare": [
+  "Previous league champions",
+  "Frühere Ligameister",
+  "Campeones anteriores",
+  "Anciens champions"
+ ],
+ "Till klubbarna": [
+  "To the clubs",
+  "Zu den Vereinen",
+  "A los clubes",
+  "Vers les clubs"
+ ],
+ "{1} vann klubbligan {2}!": [
+  "{1} won the club league {2}!",
+  "{1} hat die Vereinsliga {2} gewonnen!",
+  "¡{1} ganó la liga de clubes {2}!",
+  "{1} a remporté la ligue des clubs {2} !"
+ ],
+ "Namn på simultanen": [
+  "Name of the simul",
+  "Name der Simultanvorstellung",
+  "Nombre de la simultánea",
+  "Nom de la simultanée"
+ ],
+ "I en simultan spelar en person mot många samtidigt och har alltid vit. Partierna är orankade. Den som håller i simultanen startar den när alla har anmält sig.": [
+  "In a simul one person plays many opponents at once and always has White. The games are unrated. The host starts it once everyone has joined.",
+  "In einer Simultanvorstellung spielt eine Person gegen viele gleichzeitig und hat immer Weiß. Die Partien sind ungewertet. Der Gastgeber startet, wenn alle angemeldet sind.",
+  "En una simultánea una persona juega contra muchos a la vez y siempre lleva blancas. Las partidas no puntúan. El anfitrión la inicia cuando todos se han apuntado.",
+  "Dans une simultanée, une personne joue contre plusieurs adversaires à la fois et a toujours les Blancs. Les parties ne sont pas classées. L'hôte la lance quand tout le monde est inscrit."
+ ],
+ "Inga simultaner just nu.": [
+  "No simuls right now.",
+  "Gerade keine Simultanvorstellungen.",
+  "No hay simultáneas ahora.",
+  "Aucune simultanée en ce moment."
+ ],
+ "Håll en egen simultan": [
+  "Host your own simul",
+  "Eigene Simultanvorstellung veranstalten",
+  "Organiza tu propia simultánea",
+  "Organisez votre simultanée"
+ ],
+ "Skapa simultan": [
+  "Create simul",
+  "Simultanvorstellung erstellen",
+  "Crear simultánea",
+  "Créer une simultanée"
+ ],
+ "{1}s simultan": [
+  "{1}'s simul",
+  "{1}s Simultanvorstellung",
+  "Simultánea de {1}",
+  "Simultanée de {1}"
+ ],
+ "Anmälan öppen": [
+  "Open for entries",
+  "Anmeldung offen",
+  "Inscripción abierta",
+  "Inscriptions ouvertes"
+ ],
+ "‹ Simultaner": [
+  "‹ Simuls",
+  "‹ Simultanvorstellungen",
+  "‹ Simultáneas",
+  "‹ Simultanées"
+ ],
+ "Värd:": [
+  "Host:",
+  "Gastgeber:",
+  "Anfitrión:",
+  "Hôte :"
+ ],
+ "Anmäl dig": [
+  "Join",
+  "Anmelden",
+  "Apuntarse",
+  "S'inscrire"
+ ],
+ "Lämna": [
+  "Leave",
+  "Verlassen",
+  "Salir",
+  "Quitter"
+ ],
+ "Starta ({1} spelare)": [
+  "Start ({1} players)",
+  "Starten ({1} Spieler)",
+  "Empezar ({1} jugadores)",
+  "Démarrer ({1} joueurs)"
+ ],
+ "Ställ in": [
+  "Cancel",
+  "Absagen",
+  "Cancelar",
+  "Annuler"
+ ],
+ "Resultat {1}": [
+  "Result {1}",
+  "Ergebnis {1}",
+  "Resultado {1}",
+  "Résultat {1}"
+ ],
+ "Värdens tur": [
+  "Host's turn",
+  "Gastgeber am Zug",
+  "Turno del anfitrión",
+  "Au tour de l'hôte"
+ ],
+ "Spelarens tur": [
+  "Player's turn",
+  "Spieler am Zug",
+  "Turno del jugador",
+  "Au tour du joueur"
+ ],
+ "Väntar": [
+  "Waiting",
+  "Wartet",
+  "Esperando",
+  "En attente"
+ ],
+ "Inga anmälda ännu.": [
+  "No one has joined yet.",
+  "Noch niemand angemeldet.",
+  "Aún no hay nadie apuntado.",
+  "Personne n'est encore inscrit."
+ ],
+ "Klicka på ett bräde för att spela där. Du hittar också alla dina partier under \"Pågående partier\".": [
+  "Click a board to play there. You can also find all your games under \"Ongoing games\".",
+  "Klicke auf ein Brett, um dort zu spielen. Alle deine Partien findest du auch unter \"Laufende Partien\".",
+  "Haz clic en un tablero para jugar allí. También encontrarás todas tus partidas en \"Partidas en curso\".",
+  "Cliquez sur un échiquier pour y jouer. Vous trouverez aussi toutes vos parties sous « Parties en cours »."
+ ],
+ "Simultanen finns inte": [
+  "The simul does not exist",
+  "Die Simultanvorstellung gibt es nicht",
+  "La simultánea no existe",
+  "La simultanée n'existe pas"
+ ],
+ "Simultanen finns inte.": [
+  "The simul does not exist.",
+  "Die Simultanvorstellung gibt es nicht.",
+  "La simultánea no existe.",
+  "La simultanée n'existe pas."
+ ],
+ "Du har redan en simultan igång.": [
+  "You already have a simul running.",
+  "Du hast bereits eine laufende Simultanvorstellung.",
+  "Ya tienes una simultánea en marcha.",
+  "Vous avez déjà une simultanée en cours."
+ ],
+ "{1} håller en simultan: {2}": [
+  "{1} is hosting a simul: {2}",
+  "{1} veranstaltet eine Simultanvorstellung: {2}",
+  "{1} organiza una simultánea: {2}",
+  "{1} organise une simultanée : {2}"
+ ],
+ "Simultanen har redan börjat.": [
+  "The simul has already started.",
+  "Die Simultanvorstellung hat schon begonnen.",
+  "La simultánea ya ha empezado.",
+  "La simultanée a déjà commencé."
+ ],
+ "Du håller själv i simultanen.": [
+  "You are hosting the simul yourself.",
+  "Du veranstaltest die Simultanvorstellung selbst.",
+  "Tú organizas la simultánea.",
+  "C'est vous qui organisez la simultanée."
+ ],
+ "Simultanen är full (30 spelare).": [
+  "The simul is full (30 players).",
+  "Die Simultanvorstellung ist voll (30 Spieler).",
+  "La simultánea está llena (30 jugadores).",
+  "La simultanée est complète (30 joueurs)."
+ ],
+ "Bara den som håller simultanen kan göra det.": [
+  "Only the host can do that.",
+  "Nur der Gastgeber kann das tun.",
+  "Solo el anfitrión puede hacerlo.",
+  "Seul l'hôte peut faire cela."
+ ],
+ "Ingen av deltagarna är uppkopplad just nu.": [
+  "None of the participants is online right now.",
+  "Keiner der Teilnehmer ist gerade online.",
+  "Ninguno de los participantes está conectado ahora.",
+  "Aucun participant n'est connecté pour le moment."
+ ],
+ "Du måste vara uppkopplad.": [
+  "You must be online.",
+  "Du musst online sein.",
+  "Debes estar conectado.",
+  "Vous devez être connecté."
+ ],
+ "Simultanen är slut: {1} av {2} poäng.": [
+  "The simul is over: {1} of {2} points.",
+  "Die Simultanvorstellung ist vorbei: {1} von {2} Punkten.",
+  "La simultánea ha terminado: {1} de {2} puntos.",
+  "La simultanée est terminée : {1} sur {2} points."
+ ],
+ "Titta": [
+  "Watch",
+  "Zuschauen",
+  "Ver",
+  "Regarder"
+ ],
+ "· spelar nu": [
+  "· playing now",
+  "· spielt gerade",
+  "· jugando ahora",
+  "· joue en ce moment"
+ ],
+ "· inloggad": [
+  "· online",
+  "· online",
+  "· conectado",
+  "· en ligne"
+ ],
+ "Logga in för att följa spelare.": [
+  "Log in to follow players.",
+  "Melde dich an, um Spielern zu folgen.",
+  "Inicia sesión para seguir a jugadores.",
+  "Connectez-vous pour suivre des joueurs."
+ ],
+ "Du får en avisering när någon du följer börjar ett parti. Följ en spelare från deras profil.": [
+  "You get a notification when someone you follow starts a game. Follow a player from their profile.",
+  "Du bekommst eine Benachrichtigung, wenn jemand, dem du folgst, eine Partie beginnt. Folge einem Spieler über sein Profil.",
+  "Recibirás un aviso cuando alguien a quien sigues empiece una partida. Sigue a un jugador desde su perfil.",
+  "Vous êtes averti quand un joueur suivi commence une partie. Suivez un joueur depuis son profil."
+ ],
+ "Du följer ingen ännu.": [
+  "You are not following anyone yet.",
+  "Du folgst noch niemandem.",
+  "Aún no sigues a nadie.",
+  "Vous ne suivez personne pour l'instant."
+ ],
+ "Följ": [
+  "Follow",
+  "Folgen",
+  "Seguir",
+  "Suivre"
+ ],
+ "Följer": [
+  "Following",
+  "Folgst du",
+  "Siguiendo",
+  "Suivi"
+ ],
+ "{1} följer dig nu.": [
+  "{1} is now following you.",
+  "{1} folgt dir jetzt.",
+  "{1} ahora te sigue.",
+  "{1} vous suit désormais."
+ ],
+ "{1} spelar nu mot {2} ({3}).": [
+  "{1} is now playing {2} ({3}).",
+  "{1} spielt jetzt gegen {2} ({3}).",
+  "{1} juega ahora contra {2} ({3}).",
+  "{1} joue maintenant contre {2} ({3})."
+ ],
+ "Du kan inte följa den spelaren.": [
+  "You cannot follow that player.",
+  "Du kannst diesem Spieler nicht folgen.",
+  "No puedes seguir a ese jugador.",
+  "Vous ne pouvez pas suivre ce joueur."
+ ],
+ "Blogg": [
+  "Blog",
+  "Blog",
+  "Blog",
+  "Blog"
+ ],
+ "Veckoliga": [
+  "Weekly league",
+  "Wochenliga",
+  "Liga semanal",
+  "Ligue hebdo"
+ ],
+ "{1} stjärnor · {2} följare": [
+  "{1} stars · {2} followers",
+  "{1} Sterne · {2} Follower",
+  "{1} estrellas · {2} seguidores",
+  "{1} étoiles · {2} abonnés"
+ ],
+ "De åtta bästa från veckoturneringen möts i en schweizerturnering på tre ronder. Start {1}.": [
+  "The top eight from the weekly tournament meet in a three-round Swiss. Starts {1}.",
+  "Die besten acht aus dem Wochenturnier treffen sich in einem Schweizer System über drei Runden. Beginn {1}.",
+  "Los ocho mejores del torneo semanal se enfrentan en un suizo a tres rondas. Comienza {1}.",
+  "Les huit meilleurs du tournoi hebdomadaire s'affrontent dans un suisse en trois rondes. Début {1}."
+ ],
+ "Till finalen": [
+  "To the final",
+  "Zum Finale",
+  "A la final",
+  "Vers la finale"
+ ],
+ "Veckofinal: {1}": [
+  "Weekly final: {1}",
+  "Wochenfinale: {1}",
+  "Final semanal: {1}",
+  "Finale hebdomadaire : {1}"
+ ],
+ "Du har kvalificerat dig till veckofinalen i morgon!": [
+  "You have qualified for tomorrow's weekly final!",
+  "Du hast dich für das Wochenfinale morgen qualifiziert!",
+  "¡Te has clasificado para la final semanal de mañana!",
+  "Vous êtes qualifié pour la finale hebdomadaire de demain !"
+ ],
+ "Rankade partier ger poäng. Varje vecka flyttas de bästa upp en division, från Brons till Mästare.": [
+  "Rated games give points. Every week the best move up a division, from Bronze to Master.",
+  "Gewertete Partien bringen Punkte. Jede Woche steigen die Besten eine Division auf, von Bronze bis Meister.",
+  "Las partidas puntuables dan puntos. Cada semana los mejores suben de división, de Bronce a Maestro.",
+  "Les parties classées rapportent des points. Chaque semaine, les meilleurs montent d'une division, de Bronze à Maître."
+ ],
+ "Min grupp": [
+  "My group",
+  "Meine Gruppe",
+  "Mi grupo",
+  "Mon groupe"
+ ],
+ "Ny i schack? Korta lektioner med uppgifter på brädet tar dig från pjäsernas drag till taktik och slutspel.": [
+  "New to chess? Short lessons with tasks on the board take you from how the pieces move to tactics and endgames.",
+  "Neu im Schach? Kurze Lektionen mit Aufgaben am Brett führen dich von den Gangarten bis zu Taktik und Endspiel.",
+  "¿Nuevo en el ajedrez? Lecciones cortas con tareas en el tablero te llevan desde los movimientos hasta la táctica y los finales.",
+  "Débutant ? De courtes leçons avec des exercices vous mènent du déplacement des pièces à la tactique et aux finales."
+ ],
+ "Börja lära dig": [
+  "Start learning",
+  "Jetzt lernen",
+  "Empieza a aprender",
+  "Commencer à apprendre"
+ ],
+ "Partiöversikt: motorn går igenom partiet…": [
+  "Game summary: the engine is going through the game…",
+  "Partieübersicht: Die Engine geht die Partie durch…",
+  "Resumen: el motor está revisando la partida…",
+  "Résumé : le moteur analyse la partie…"
+ ],
+ "Ingen snabböversikt för det här partiet. Analysera det för att se alla drag.": [
+  "No quick summary for this game. Analyse it to see every move.",
+  "Keine Kurzübersicht für diese Partie. Analysiere sie, um alle Züge zu sehen.",
+  "No hay resumen rápido para esta partida. Analízala para ver todas las jugadas.",
+  "Pas de résumé rapide pour cette partie. Analysez-la pour voir tous les coups."
+ ],
+ "Partiöversikt": [
+  "Game summary",
+  "Partieübersicht",
+  "Resumen de la partida",
+  "Résumé de la partie"
+ ],
+ "Din träffsäkerhet": [
+  "Your accuracy",
+  "Deine Genauigkeit",
+  "Tu precisión",
+  "Votre précision"
+ ],
+ "Motståndarens": [
+  "Opponent's",
+  "Gegner",
+  "Del rival",
+  "Adversaire"
+ ],
+ "Ditt bästa drag:": [
+  "Your best move:",
+  "Dein bester Zug:",
+  "Tu mejor jugada:",
+  "Votre meilleur coup :"
+ ],
+ "Ditt största misstag:": [
+  "Your biggest mistake:",
+  "Dein größter Fehler:",
+  "Tu mayor error:",
+  "Votre plus grosse erreur :"
+ ],
+ "– bättre var {1}": [
+  "– {1} was better",
+  "– besser war {1}",
+  "– era mejor {1}",
+  "– mieux valait {1}"
+ ],
+ "Inga stora misstag. Bra spelat!": [
+  "No big mistakes. Well played!",
+  "Keine großen Fehler. Gut gespielt!",
+  "Sin grandes errores. ¡Bien jugado!",
+  "Aucune grosse erreur. Bien joué !"
+ ],
+ "Pjäser": [
+  "Pieces",
+  "Figuren",
+  "Piezas",
+  "Pièces"
+ ],
+ "Klassisk": [
+  "Classic",
+  "Klassisch",
+  "Clásico",
+  "Classique"
+ ],
+ "Elfenben och ebenholts": [
+  "Ivory and ebony",
+  "Elfenbein und Ebenholz",
+  "Marfil y ébano",
+  "Ivoire et ébène"
+ ],
+ "Rött och guld": [
+  "Red and gold",
+  "Rot und Gold",
+  "Rojo y oro",
+  "Rouge et or"
+ ],
+ "Silver och skiffer": [
+  "Silver and slate",
+  "Silber und Schiefer",
+  "Plata y pizarra",
+  "Argent et ardoise"
+ ],
+ "Trä": [
+  "Wood",
+  "Holz",
+  "Madera",
+  "Bois"
+ ],
+ "Ebenholts": [
+  "Ebony",
+  "Ebenholz",
+  "Ébano",
+  "Ébène"
+ ],
+ "Rosenträ": [
+  "Rosewood",
+  "Rosenholz",
+  "Palisandro",
+  "Palissandre"
+ ],
+ "Vit marmor": [
+  "White marble",
+  "Weißer Marmor",
+  "Mármol blanco",
+  "Marbre blanc"
+ ],
+ "Skiffer": [
+  "Slate",
+  "Schiefer",
+  "Pizarra",
+  "Ardoise"
+ ],
+ "Is": [
+  "Ice",
+  "Eis",
+  "Hielo",
+  "Glace"
+ ],
+ "Vinröd": [
+  "Burgundy",
+  "Weinrot",
+  "Burdeos",
+  "Bordeaux"
+ ],
+ "Fuskanalys": [
+  "Cheat analysis",
+  "Betrugsanalyse",
+  "Análisis de trampas",
+  "Analyse anti-triche"
+ ],
+ "Spelarnas drag jämförs med motorn i analyserade rankade partier (de 25 senaste). Poängen väger ihop träffsäkerhet, andel motordrag och skrällar mot högre rankade. Över 60 flaggas automatiskt. Det är en signal att granska, inte ett bevis.": [
+  "Players' moves are compared with the engine in analysed rated games (the latest 25). The score combines accuracy, share of engine moves and upsets against higher-rated players. Above 60 is flagged automatically. It is a signal to review, not proof.",
+  "Die Züge der Spieler werden in analysierten gewerteten Partien (den letzten 25) mit der Engine verglichen. Die Punktzahl kombiniert Genauigkeit, Anteil an Engine-Zügen und Überraschungssiege gegen Stärkere. Über 60 wird automatisch markiert. Es ist ein Hinweis zur Prüfung, kein Beweis.",
+  "Las jugadas se comparan con el motor en partidas puntuables analizadas (las 25 últimas). La puntuación combina precisión, porcentaje de jugadas de motor y sorpresas contra rivales más fuertes. Por encima de 60 se marca automáticamente. Es una señal para revisar, no una prueba.",
+  "Les coups des joueurs sont comparés au moteur dans les parties classées analysées (les 25 dernières). Le score combine précision, part de coups du moteur et victoires surprises contre plus forts. Au-delà de 60, le compte est signalé automatiquement. C'est un signal à examiner, pas une preuve."
+ ],
+ "Poäng": [
+  "Score",
+  "Punkte",
+  "Puntos",
+  "Score"
+ ],
+ "Motordrag": [
+  "Engine moves",
+  "Engine-Züge",
+  "Jugadas de motor",
+  "Coups du moteur"
+ ],
+ "Över 92": [
+  "Above 92",
+  "Über 92",
+  "Más de 92",
+  "Au-dessus de 92"
+ ],
+ "Skrällar": [
+  "Upsets",
+  "Überraschungen",
+  "Sorpresas",
+  "Surprises"
+ ],
+ "Konto": [
+  "Account",
+  "Konto",
+  "Cuenta",
+  "Compte"
+ ],
+ "Inga analyserade partier de senaste 30 dagarna.": [
+  "No analysed games in the last 30 days.",
+  "Keine analysierten Partien in den letzten 30 Tagen.",
+  "No hay partidas analizadas en los últimos 30 días.",
+  "Aucune partie analysée au cours des 30 derniers jours."
+ ],
+ "Fuskanalys {1}/100: träffsäkerhet {2}, motordrag {3}, {4} skrällar i {5} partier": [
+  "Cheat analysis {1}/100: accuracy {2}, engine moves {3}, {4} upsets in {5} games",
+  "Betrugsanalyse {1}/100: Genauigkeit {2}, Engine-Züge {3}, {4} Überraschungen in {5} Partien",
+  "Análisis de trampas {1}/100: precisión {2}, jugadas de motor {3}, {4} sorpresas en {5} partidas",
+  "Analyse anti-triche {1}/100 : précision {2}, coups du moteur {3}, {4} surprises en {5} parties"
+ ],
+ "Säkerhetskopior": [
+  "Backups",
+  "Sicherungskopien",
+  "Copias de seguridad",
+  "Sauvegardes"
+ ],
+ "En kopia av hela databasen sparas automatiskt en gång per dygn i {1}. De sju senaste sparas. Ladda gärna ner en kopia ibland och spara den på din egen dator.": [
+  "A copy of the whole database is saved automatically once a day in {1}. The seven most recent are kept. Download a copy now and then and keep it on your own computer.",
+  "Eine Kopie der gesamten Datenbank wird einmal täglich automatisch in {1} gespeichert. Die sieben neuesten werden behalten. Lade ab und zu eine Kopie herunter und bewahre sie auf deinem eigenen Computer auf.",
+  "Cada día se guarda automáticamente una copia de toda la base de datos en {1}. Se conservan las siete más recientes. Descarga una copia de vez en cuando y guárdala en tu ordenador.",
+  "Une copie de toute la base de données est enregistrée automatiquement une fois par jour dans {1}. Les sept plus récentes sont conservées. Téléchargez une copie de temps en temps et gardez-la sur votre ordinateur."
+ ],
+ "Turso (tabellen backups)": [
+  "Turso (the backups table)",
+  "Turso (Tabelle backups)",
+  "Turso (tabla backups)",
+  "Turso (table backups)"
+ ],
+ "mappen data/backups": [
+  "the data/backups folder",
+  "dem Ordner data/backups",
+  "la carpeta data/backups",
+  "le dossier data/backups"
+ ],
+ "Inga kopior ännu.": [
+  "No backups yet.",
+  "Noch keine Kopien.",
+  "Aún no hay copias.",
+  "Aucune sauvegarde pour l'instant."
+ ],
+ "Ladda ner": [
+  "Download",
+  "Herunterladen",
+  "Descargar",
+  "Télécharger"
+ ],
+ "Gör en kopia nu": [
+  "Make a backup now",
+  "Jetzt sichern",
+  "Hacer una copia ahora",
+  "Sauvegarder maintenant"
+ ],
+ "Ladda ner databasen just nu": [
+  "Download the database now",
+  "Datenbank jetzt herunterladen",
+  "Descargar la base de datos ahora",
+  "Télécharger la base maintenant"
+ ],
+ "Säkerhetskopian finns inte.": [
+  "The backup does not exist.",
+  "Die Sicherungskopie gibt es nicht.",
+  "La copia no existe.",
+  "La sauvegarde n'existe pas."
+ ],
+ "Bara administratörer.": [
+  "Administrators only.",
+  "Nur für Administratoren.",
+  "Solo administradores.",
+  "Réservé aux administrateurs."
+ ],
+ "Studien finns inte eller är privat.": [
+  "The study does not exist or is private.",
+  "Die Studie gibt es nicht oder sie ist privat.",
+  "El estudio no existe o es privado.",
+  "L'étude n'existe pas ou est privée."
+ ],
+ "Du har redan 200 studier.": [
+  "You already have 200 studies.",
+  "Du hast bereits 200 Studien.",
+  "Ya tienes 200 estudios.",
+  "Vous avez déjà 200 études."
+ ],
+ "Studien kunde inte sparas.": [
+  "The study could not be saved.",
+  "Die Studie konnte nicht gespeichert werden.",
+  "No se pudo guardar el estudio.",
+  "L'étude n'a pas pu être enregistrée."
+ ],
+ "Studien finns inte.": [
+  "The study does not exist.",
+  "Die Studie gibt es nicht.",
+  "El estudio no existe.",
+  "L'étude n'existe pas."
+ ],
+ "Studien är för stor eller felaktig.": [
+  "The study is too large or invalid.",
+  "Die Studie ist zu groß oder fehlerhaft.",
+  "El estudio es demasiado grande o no es válido.",
+  "L'étude est trop volumineuse ou invalide."
+ ],
+ "Du flyttas upp till {1}ligan!": [
+  "You move up to the {1} league!",
+  "Du steigst in die {1}-Liga auf!",
+  "¡Subes a la liga {1}!",
+  "Vous montez en ligue {1} !"
+ ],
+ "Du flyttas ned till {1}ligan.": [
+  "You move down to the {1} league.",
+  "Du steigst in die {1}-Liga ab.",
+  "Bajas a la liga {1}.",
+  "Vous descendez en ligue {1}."
+ ],
+ "Allmänt": [
+  "General",
+  "Allgemein",
+  "General",
+  "Général"
+ ],
+ "Prata om allt som har med schack att göra.": [
+  "Talk about anything to do with chess.",
+  "Sprich über alles, was mit Schach zu tun hat.",
+  "Habla de todo lo relacionado con el ajedrez.",
+  "Parlez de tout ce qui touche aux échecs."
+ ],
+ "Teori, fällor och favoritvarianter.": [
+  "Theory, traps and favourite lines.",
+  "Theorie, Fallen und Lieblingsvarianten.",
+  "Teoría, trampas y variantes favoritas.",
+  "Théorie, pièges et variantes préférées."
+ ],
+ "Visa ditt parti": [
+  "Show your game",
+  "Zeig deine Partie",
+  "Enseña tu partida",
+  "Montrez votre partie"
+ ],
+ "Dela ett parti och få kommentarer.": [
+  "Share a game and get comments.",
+  "Teile eine Partie und bekomme Kommentare.",
+  "Comparte una partida y recibe comentarios.",
+  "Partagez une partie et recevez des commentaires."
+ ],
+ "Hjälp och frågor": [
+  "Help and questions",
+  "Hilfe und Fragen",
+  "Ayuda y preguntas",
+  "Aide et questions"
+ ],
+ "Nybörjarfrågor och regler.": [
+  "Beginner questions and rules.",
+  "Anfängerfragen und Regeln.",
+  "Preguntas de principiantes y reglas.",
+  "Questions de débutants et règles."
+ ],
+ "Klubbar och lag": [
+  "Clubs and teams",
+  "Vereine und Teams",
+  "Clubes y equipos",
+  "Clubs et équipes"
+ ],
+ "Hitta en klubb eller utmana andra lag.": [
+  "Find a club or challenge other teams.",
+  "Finde einen Verein oder fordere andere Teams heraus.",
+  "Encuentra un club o desafía a otros equipos.",
+  "Trouvez un club ou défiez d'autres équipes."
+ ],
+ "Om sajten": [
+  "About the site",
+  "Über die Seite",
+  "Sobre el sitio",
+  "À propos du site"
+ ],
+ "Förslag, buggar och nyheter.": [
+  "Suggestions, bugs and news.",
+  "Vorschläge, Fehler und Neuigkeiten.",
+  "Sugerencias, errores y novedades.",
+  "Suggestions, bugs et nouveautés."
+ ],
+ "Kategorin finns inte.": [
+  "The category does not exist.",
+  "Die Kategorie gibt es nicht.",
+  "La categoría no existe.",
+  "La catégorie n'existe pas."
+ ],
+ "Rubriken måste vara minst fyra tecken.": [
+  "The title must be at least four characters.",
+  "Der Titel muss mindestens vier Zeichen haben.",
+  "El título debe tener al menos cuatro caracteres.",
+  "Le titre doit faire au moins quatre caractères."
+ ],
+ "Skriv något i inlägget.": [
+  "Write something in the post.",
+  "Schreib etwas in den Beitrag.",
+  "Escribe algo en el mensaje.",
+  "Écrivez quelque chose dans le message."
+ ],
+ "Vänta en stund innan du startar en ny tråd.": [
+  "Wait a moment before starting a new thread.",
+  "Warte einen Moment, bevor du ein neues Thema startest.",
+  "Espera un momento antes de abrir otro hilo.",
+  "Patientez un peu avant de lancer un nouveau sujet."
+ ],
+ "Tråden finns inte.": [
+  "The thread does not exist.",
+  "Das Thema gibt es nicht.",
+  "El hilo no existe.",
+  "Le sujet n'existe pas."
+ ],
+ "Du skriver väldigt snabbt. Vänta en stund.": [
+  "You are writing very fast. Wait a moment.",
+  "Du schreibst sehr schnell. Warte einen Moment.",
+  "Escribes muy rápido. Espera un momento.",
+  "Vous écrivez très vite. Patientez un peu."
+ ],
+ "{1} svarade i tråden \"{2}\"": [
+  "{1} replied in the thread \"{2}\"",
+  "{1} hat im Thema \"{2}\" geantwortet",
+  "{1} respondió en el hilo \"{2}\"",
+  "{1} a répondu dans le sujet « {2} »"
+ ],
+ "Inlägget finns inte.": [
+  "The post does not exist.",
+  "Der Beitrag existiert nicht.",
+  "El mensaje no existe.",
+  "Le message n'existe pas."
+ ],
+ "Du kan bara ta bort dina egna inlägg.": [
+  "You can only delete your own posts.",
+  "Du kannst nur deine eigenen Beiträge löschen.",
+  "Solo puedes borrar tus propios mensajes.",
+  "Vous ne pouvez supprimer que vos propres messages."
+ ],
+ "Du kan bara ta bort dina egna trådar.": [
+  "You can only delete your own threads.",
+  "Du kannst nur deine eigenen Themen löschen.",
+  "Solo puedes borrar tus propios hilos.",
+  "Vous ne pouvez supprimer que vos propres sujets."
+ ],
+ "Skriv minst ett par meningar.": [
+  "Write at least a couple of sentences.",
+  "Schreib mindestens ein paar Sätze.",
+  "Escribe al menos un par de frases.",
+  "Écrivez au moins quelques phrases."
+ ],
+ "Partiet finns inte. Klistra in länken till partiets analyssida.": [
+  "The game does not exist. Paste the link to the game's analysis page.",
+  "Die Partie gibt es nicht. Füge den Link zur Analyseseite der Partie ein.",
+  "La partida no existe. Pega el enlace a la página de análisis de la partida.",
+  "La partie n'existe pas. Collez le lien de la page d'analyse de la partie."
+ ],
+ "Vänta en stund innan du publicerar igen.": [
+  "Wait a moment before publishing again.",
+  "Warte einen Moment, bevor du erneut veröffentlichst.",
+  "Espera un momento antes de publicar de nuevo.",
+  "Patientez un peu avant de publier à nouveau."
+ ],
+ "{1} skrev ett nytt blogginlägg: {2}": [
+  "{1} wrote a new blog post: {2}",
+  "{1} hat einen neuen Blogbeitrag geschrieben: {2}",
+  "{1} escribió una nueva entrada: {2}",
+  "{1} a écrit un nouvel article : {2}"
+ ],
+ "{1} kommenterade \"{2}\"": [
+  "{1} commented on \"{2}\"",
+  "{1} hat \"{2}\" kommentiert",
+  "{1} comentó \"{2}\"",
+  "{1} a commenté « {2} »"
+ ],
+ "Skriv en kommentar.": [
+  "Write a comment.",
+  "Schreib einen Kommentar.",
+  "Escribe un comentario.",
+  "Écrivez un commentaire."
+ ],
+ "Vänta en stund.": [
+  "Wait a moment.",
+  "Warte einen Moment.",
+  "Espera un momento.",
+  "Patientez un peu."
+ ],
+ "Finalist": [
+  "Finalist",
+  "Finalist",
+  "Finalista",
+  "Finaliste"
+ ],
+ "Kvalificera dig till veckofinalen": [
+  "Qualify for the weekly final",
+  "Qualifiziere dich für das Wochenfinale",
+  "Clasifícate para la final semanal",
+  "Qualifiez-vous pour la finale hebdomadaire"
+ ],
+ "Veckofinalens segrare": [
+  "Weekly final winner",
+  "Sieger des Wochenfinales",
+  "Ganador de la final semanal",
+  "Vainqueur de la finale hebdo"
+ ],
+ "Vinn veckofinalen": [
+  "Win the weekly final",
+  "Gewinne das Wochenfinale",
+  "Gana la final semanal",
+  "Gagnez la finale hebdomadaire"
+ ],
+ "Gruppsegrare": [
+  "Group winner",
+  "Gruppensieger",
+  "Ganador de grupo",
+  "Vainqueur de groupe"
+ ],
+ "Vinn din grupp i veckoligan": [
+  "Win your group in the weekly league",
+  "Gewinne deine Gruppe in der Wochenliga",
+  "Gana tu grupo en la liga semanal",
+  "Gagnez votre groupe dans la ligue hebdo"
+ ],
+ "Uppflyttad": [
+  "Promoted",
+  "Aufgestiegen",
+  "Ascendido",
+  "Promu"
+ ],
+ "Flytta upp en division i veckoligan": [
+  "Move up a division in the weekly league",
+  "Steige in der Wochenliga eine Division auf",
+  "Sube de división en la liga semanal",
+  "Montez d'une division dans la ligue hebdo"
+ ],
+ "Mästarligan": [
+  "Master league",
+  "Meisterliga",
+  "Liga Maestro",
+  "Ligue des maîtres"
+ ],
+ "Nå den högsta divisionen i veckoligan": [
+  "Reach the top division in the weekly league",
+  "Erreiche die höchste Division der Wochenliga",
+  "Llega a la máxima división de la liga semanal",
+  "Atteignez la plus haute division de la ligue hebdo"
+ ],
+ "Stjärnsamlare": [
+  "Star collector",
+  "Sternensammler",
+  "Coleccionista de estrellas",
+  "Collectionneur d'étoiles"
+ ],
+ "Samla 10 stjärnor från utmaningar": [
+  "Collect 10 stars from challenges",
+  "Sammle 10 Sterne aus Herausforderungen",
+  "Consigue 10 estrellas en desafíos",
+  "Récoltez 10 étoiles grâce aux défis"
+ ],
+ "Stjärnhimmel": [
+  "Starry sky",
+  "Sternenhimmel",
+  "Cielo estrellado",
+  "Ciel étoilé"
+ ],
+ "Samla 100 stjärnor från utmaningar": [
+  "Collect 100 stars from challenges",
+  "Sammle 100 Sterne aus Herausforderungen",
+  "Consigue 100 estrellas en desafíos",
+  "Récoltez 100 étoiles grâce aux défis"
+ ],
+ "Månadens utmanare": [
+  "Challenger of the month",
+  "Herausforderer des Monats",
+  "Retador del mes",
+  "Défieur du mois"
+ ],
+ "Klara en månadsutmaning": [
+  "Complete a monthly challenge",
+  "Schaffe eine Monatsherausforderung",
+  "Completa un desafío mensual",
+  "Réussissez un défi mensuel"
+ ],
+ "Ligamästare": [
+  "League champion",
+  "Ligameister",
+  "Campeón de liga",
+  "Champion de ligue"
+ ],
+ "Vinn klubbligan med din klubb": [
+  "Win the club league with your club",
+  "Gewinne mit deinem Verein die Vereinsliga",
+  "Gana la liga de clubes con tu club",
+  "Gagnez la ligue des clubs avec votre club"
+ ],
+ "Lektioner": [
+  "Lessons",
+  "Lektionen",
+  "Lecciones",
+  "Leçons"
+ ],
+ "Lär dig grunderna steg för steg: pjäserna, matt, taktik, öppningen och slutspelet.": [
+  "Learn the basics step by step: the pieces, mate, tactics, the opening and the endgame.",
+  "Lerne die Grundlagen Schritt für Schritt: Figuren, Matt, Taktik, Eröffnung und Endspiel.",
+  "Aprende lo básico paso a paso: las piezas, el mate, la táctica, la apertura y el final.",
+  "Apprenez les bases pas à pas : les pièces, le mat, la tactique, l'ouverture et la finale."
+ ],
+ "Hitta rutorna snabbt och spela blindschack.": [
+  "Find squares quickly and play blindfold chess.",
+  "Finde Felder schnell und spiele Blindschach.",
+  "Encuentra casillas rápido y juega a ciegas.",
+  "Trouvez les cases rapidement et jouez à l'aveugle."
+ ],
+ "Spela in egna varianter med kommentarer och pilar, och dela dem.": [
+  "Record your own variations with comments and arrows, and share them.",
+  "Nimm eigene Varianten mit Kommentaren und Pfeilen auf und teile sie.",
+  "Graba tus propias variantes con comentarios y flechas, y compártelas.",
+  "Enregistrez vos propres variantes avec commentaires et flèches, et partagez-les."
+ ]
+}

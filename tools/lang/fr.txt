@@ -781,3 +781,440 @@
 858|{1} parties sur {2} jours au cours de l'année écoulée.
 859|Score
 860|En attente de l'acceptation de l'autre club.
+861|le pion
+862|le cavalier
+863|le fou
+864|la tour
+865|la dame
+866|le roi
+867|Le pion
+868|Le cavalier
+869|Le fou
+870|La tour
+871|La dame
+872|Le roi
+873|un pion
+874|un cavalier
+875|un fou
+876|une tour
+877|une dame
+878|une pièce
+879|deux pions
+880|beaucoup de matériel
+881|{1} en {2}
+882|{1} et {2}
+883|mat en {1}
+884|maté en {1}
+885|Échec et mat !
+886|Mène au mat en {1} : {2} {3}
+887|Mène au mat en {1}.
+888|Un sacrifice : {1} peut être pris, mais c'est payant pour {2}.
+889|Prend {1} en {2}, qui n'était pas défendu.
+890|Prend {1} avec une pièce moins chère et gagne du matériel.
+891|Gagne {1} : {2} {3}
+892|{1} fait une fourchette sur {2}.
+893|Sauve {1}, qui était attaqué.
+894|Défend {1}, qui était attaqué.
+895|Le roi est mis en sécurité et les tours sont reliées.
+896|Le pion est promu en {1}.
+897|Échec – {1} doit d'abord s'occuper du roi.
+898|Développe {1} sur une case active.
+899|Prend de l'espace au centre avec le pion.
+900|Le seul coup qui tient la position – les autres sont nettement moins bons.
+901|Maintenant {1} peut mater tout de suite avec {2}.
+902|Maintenant {1} a un mat en {2} : {3}
+903|Maintenant {1} a un mat en {2}.
+904|{1} en {2} n'est pas défendu et se fait prendre par {3}.
+905|{1} en {2} peut être pris par {3}, et vous perdez du matériel.
+906|Le coup ne fait rien contre la menace sur {1} en {2}, qui est pris par {3}.
+907|Le coup laisse {1} en {2} sans protection – {3} le gagne.
+908|Après {1}, {2} fait une fourchette sur {3}.
+909|{1} est échec, et après {2} vous perdez {3}.
+910|Après {1} vous perdez {2}.
+911|Vous avez manqué un mat en {1} : {2}
+912|Vous avez manqué un mat en {1}.
+913|{1} aurait pris {2}, qui n'était pas défendu.
+914|Avec {1} vous auriez gagné {2}.
+915|La position se dégrade de {1} à {2} (du point de vue des {3}).
+916|Le roi devient plus exposé et ne peut plus roquer.
+917|Les coups de pion sont définitifs et peuvent affaiblir les cases voisines.
+918|Sortir la dame tôt permet à l'adversaire de la chasser avec gain de temps.
+919|Il n'y avait pas d'autre coup légal.
+920|Un coup théorique connu, joué par les forts joueurs dans cette ouverture.
+921|Trois échecs
+922|Échecs atomiques
+923|Les pièces prises vont dans votre poche et peuvent être parachutées sur l'échiquier à la place d'un coup.
+924|Échecs normaux, mais vous gagnez aussi si votre roi atteint l'une des quatre cases centrales.
+925|Échecs normaux, mais le premier à donner trois échecs gagne.
+926|Chaque prise explose : toutes les pièces sauf les pions autour de la case disparaissent. Faites exploser le roi pour gagner.
+927|{1} Classement propre à la variante.
+928|· échecs : Blancs {1}/3, Noirs {2}/3
+929|Parachuter
+930|le roi a explosé
+931|trois échecs
+932|le roi a atteint le centre
+933|L'analyse moteur n'existe que pour les échecs classiques et Chess960. Parcourez la partie avec les flèches.
+934|Apprendre
+935|Communauté
+936|Apprendre les échecs
+937|Courtes leçons avec des exercices sur l'échiquier. Commencez au début si vous débutez, ou allez directement à ce que vous voulez travailler.
+938|Leçon {1}
+939|{1} sur {2} exercices réussis
+940|Revoir
+941|Continuer
+942|Commencer
+943|Vision de l'échiquier
+944|Apprenez le nom des cases et voyez l'échiquier sans le regarder.
+945|Travailler la vision
+946|La leçon n'existe pas
+947|Vers les leçons
+948|Comment bougent les pièces
+949|Chaque pièce se déplace à sa façon. Prenez la pièce noire dans chaque exercice.
+950|La tour se déplace tout droit, en avant, en arrière et sur les côtés, aussi loin qu'elle veut. Prenez le pion.
+951|Le fou se déplace en diagonale et reste toujours sur la même couleur. Prenez le pion.
+952|La dame est la plus forte : elle se déplace comme la tour et le fou. Prenez le pion.
+953|Le cavalier saute en L : deux cases dans une direction et une sur le côté. Il peut sauter par-dessus les autres pièces. Prenez le pion.
+954|Le roi se déplace d'une case dans n'importe quelle direction. Prenez le pion.
+955|Le pion avance tout droit mais prend en diagonale vers l'avant. Prenez le cavalier.
+956|Échec et mat
+957|Échec signifie que le roi est attaqué. S'il ne peut pas s'échapper, c'est mat et la partie est finie. Trouvez le mat en un coup.
+958|Le roi est enfermé derrière ses propres pions. Matez sur la dernière rangée.
+959|Le roi et la dame coopèrent. Matez.
+960|Le roi est entouré de ses propres pièces. Le cavalier peut donner le mat à l'étouffée.
+961|Le point faible f7 n'est défendu que par le roi. Matez.
+962|La tactique, ce sont de courtes séquences de coups qui gagnent du matériel. Voici les motifs les plus courants.
+963|Fourchette : une pièce attaque deux cibles à la fois. Donnez échec et attaquez la tour en même temps.
+964|Clouage : le cavalier ne peut pas bouger, sinon le roi serait en échec. Clouez-le avec le fou.
+965|Enfilade : attaquez le roi pour qu'il bouge, puis prenez la dame derrière.
+966|Échec à la découverte : déplacez le fou pour que la tour donne échec, et prenez quelque chose en même temps.
+967|Les bases de l'ouverture
+968|Dans l'ouverture, il faut prendre le centre, sortir ses pièces et mettre son roi à l'abri.
+969|Prenez le centre avec un pion.
+970|Développez un cavalier vers le centre.
+971|Développez le fou sur une case active.
+972|Roquez côté roi : le roi est à l'abri et la tour entre en jeu. Déplacez le roi de deux cases vers la tour.
+973|Avec peu de pièces, il s'agit de promouvoir un pion et de mater avec peu de matériel.
+974|Un pion qui atteint la dernière rangée est promu. Faites-en une dame.
+975|Dame et roi contre roi seul. Matez.
+976|Tour et roi contre roi seul : repoussez le roi au bord et matez.
+977|Pas tout à fait. Réessayez !
+978|Bien ! Continuez.
+979|Correct ! Bien joué.
+980|Échec et mat ! Bien joué.
+981|‹ Toutes les leçons
+982|Exercice {1}
+983|Exercice suivant
+984|Leçon suivante : {1}
+985|Continuer avec les problèmes
+986|Recommencer l'exercice
+987|Voir un indice
+988|Indice : {1}
+989|Trouvez la case
+990|Nommez la case
+991|Une case s'affiche. Cliquez dessus sur l'échiquier le plus vite possible. Vous avez 30 secondes.
+992|Une case s'allume. Choisissez le bon nom le plus vite possible. Vous avez 30 secondes.
+993|Voir l'échiquier côté Noirs
+994|{1} bonnes réponses
+995|· {1} erreurs
+996|et {1} erreurs.
+997|Rejouer
+998|Démarrer
+999|Votre record : {1}
+1000|Échecs à l'aveugle
+1001|Jouez sans voir les pièces. Activez « Masquer les pièces » sous l'échiquier pendant une partie, ou commencez ici contre l'ordinateur.
+1002|À l'aveugle contre l'ordinateur
+1003|Masquer les pièces (à l'aveugle)
+1004|À l'aveugle : masquer les pièces dans mes parties
+1005|Études
+1006|Prenez vos propres notes : enregistrez des variantes, commentez les coups et dessinez des flèches. Partagez l'étude par lien ou gardez-la privée.
+1007|Nouvelle étude
+1008|pour créer vos propres études.
+1009|Mes études
+1010|Études partagées
+1011|Vous n'avez pas encore d'études.
+1012|Personne n'a encore partagé d'étude.
+1013|partagée
+1014|Chargement de l'étude…
+1015|L'étude n'existe pas
+1016|Vers les études
+1017|Jouez un coup sur l'échiquier pour commencer.
+1018|Nom du chapitre
+1019|Position de départ (FEN), facultatif
+1020|Coups ou PGN de départ, facultatif (p. ex. 1. e4 e5 2. Nf3)
+1021|FEN invalide.
+1022|Impossible de lire les coups.
+1023|Une étude peut avoir au plus 64 chapitres.
+1024|Ajouter un chapitre
+1025|Chapitre {1}
+1026|Nouveau chapitre
+1027|Le moteur réfléchit…
+1028|Échec et mat
+1029|Commentaire sur le coup…
+1030|‹ Toutes les études
+1031|Par
+1032|Enregistrement…
+1033|Enregistrée
+1034|Début
+1035|Moteur activé
+1036|Moteur désactivé
+1037|Clic droit et glisser pour dessiner des flèches, clic droit sur une case pour la marquer.
+1038|Supprimer ce coup et la suite
+1039|En faire la ligne principale
+1040|Supprimer le chapitre
+1041|Supprimer le chapitre ?
+1042|Partager l'étude (toute personne ayant le lien peut la voir)
+1043|Lien copié
+1044|Supprimer l'étude
+1045|Supprimer toute l'étude ? C'est irréversible.
+1046|Derniers messages du forum
+1047|Aucun sujet pour l'instant. Lancez le premier !
+1048|Forum
+1049|Discutez des ouvertures, montrez vos parties et posez vos questions.
+1050|Vers le forum
+1051|Blogs
+1052|Lisez ce que les autres écrivent sur leurs parties, ou écrivez vous-même.
+1053|Lire les blogs
+1054|Ligue hebdomadaire
+1055|Jouez des parties classées, marquez des points et montez d'une division chaque semaine.
+1056|Voir votre groupe
+1057|Défis
+1058|Missions quotidiennes et mensuelles qui rapportent des étoiles.
+1059|Voir les défis
+1060|Ligue des clubs
+1061|Le classement des clubs : les matchs par équipes du mois rapportent des points.
+1062|Voir le classement
+1063|Simultanées
+1064|Un joueur affronte plusieurs adversaires à la fois. Organisez la vôtre ou défiez un joueur plus fort.
+1065|Vers les simultanées
+1066|Notes partagées avec variantes, commentaires et flèches.
+1067|Voir les études
+1068|Joueurs suivis
+1069|Voyez qui joue en ce moment et regardez directement.
+1070|Voir la liste
+1071|Épinglé
+1072|Verrouillé
+1073|{1} sujets · {2} messages
+1074|messages
+1075|Soyez bienveillants. Les messages qui enfreignent les règles sont supprimés.
+1076|Titre
+1077|Écrivez votre message… Collez le lien d'une partie pour la montrer.
+1078|Publier
+1079|Nouveau sujet
+1080|Connectez-vous pour écrire.
+1081|Aucun sujet ici pour l'instant.
+1082|Écrivez une réponse…
+1083|Désépingler
+1084|Déverrouiller
+1085|Verrouiller
+1086|Supprimer tout le sujet ?
+1087|Supprimer le sujet
+1088|Supprimer le message ?
+1089|Le sujet est verrouillé.
+1090|Répondre
+1091|Connectez-vous pour répondre.
+1092|Le sujet n'existe pas
+1093|Les joueurs écrivent sur leurs parties, leurs ouvertures et leur progression.
+1094|Écrire un article
+1095|Aucun article pour l'instant. Soyez le premier !
+1096|{1} · {2} · {3} j'aime · {4} commentaires{5}
+1097|· avec partie
+1098|Lien vers une partie (facultatif), p. ex. depuis Mes parties
+1099|Racontez la partie : que s'est-il passé, à quoi pensiez-vous, qu'avez-vous appris ?
+1100|Nouvel article
+1101|‹ Blogs
+1102|‹ Forum
+1103|J'aime
+1104|Aimé
+1105|Commentaires ({1})
+1106|Écrivez un commentaire…
+1107|Commenter
+1108|Connectez-vous pour commenter.
+1109|L'article n'existe pas
+1110|pour participer.
+1111|Les parties classées rapportent 2 points pour une victoire et 1 pour une nulle. En fin de semaine, les {1} meilleurs de chaque groupe montent et les {2} derniers descendent. La semaine se termine dans {3}.
+1112|Ligue {1}
+1113|Vous n'êtes dans aucun groupe cette semaine. Jouez une partie classée pour être placé dans un groupe de la ligue
+1114|.
+1115|Jouer une partie classée
+1116|Bronze
+1117|Argent
+1118|Platine
+1119|Diamant
+1120|Connectez-vous pour voir vos défis.
+1121|{1} Nouveaux dans {2}.
+1122|{1} sur {2} · récompense {3} {4}
+1123|étoile
+1124|étoiles
+1125|{1} étoiles
+1126|Défis du jour
+1127|Trois nouvelles missions chaque jour.
+1128|Défis du mois
+1129|Des missions plus longues valables tout le mois. En réussir une rapporte le succès Défieur du mois.
+1130|Jouez {1} parties classées
+1131|Gagnez {1} parties classées
+1132|Résolvez {1} problèmes
+1133|Gagnez une partie avec les Noirs
+1134|Gagnez une partie par échec et mat
+1135|Gagnez une partie blitz
+1136|Jouez une partie dans une variante
+1137|Jouez une partie avec au moins 80 de précision
+1138|Jouez {1} parties de tournoi
+1139|Gagnez {1} parties avec les Noirs
+1140|Gagnez {1} parties par échec et mat
+1141|Jouez {1} parties dans des variantes
+1142|Jouez {1} parties avec au moins 80 de précision
+1143|Défi réussi : {1} (+{2} étoiles)
+1144|Ligue des clubs {1}
+1145|Chaque match par équipes entre deux clubs rapporte 2 points au vainqueur et 1 à chacun en cas d'égalité. Le club en tête à la fin du mois devient champion, et tous ses membres obtiennent le succès Champion de ligue. Le mois se termine dans {1}.
+1146|Matchs
+1147|Points d'échiquier
+1148|Aucun match par équipes ce mois-ci. Les responsables des clubs défient d'autres clubs depuis la page du club.
+1149|Derniers matchs par équipes
+1150|Anciens champions
+1151|Vers les clubs
+1152|{1} a remporté la ligue des clubs {2} !
+1153|Nom de la simultanée
+1154|Dans une simultanée, une personne joue contre plusieurs adversaires à la fois et a toujours les Blancs. Les parties ne sont pas classées. L'hôte la lance quand tout le monde est inscrit.
+1155|Aucune simultanée en ce moment.
+1156|Organisez votre simultanée
+1157|Créer une simultanée
+1158|Simultanée de {1}
+1159|Inscriptions ouvertes
+1160|‹ Simultanées
+1161|Hôte :
+1162|Démarrer ({1} joueurs)
+1163|Annuler
+1164|Résultat {1}
+1165|Au tour de l'hôte
+1166|Au tour du joueur
+1167|En attente
+1168|Cliquez sur un échiquier pour y jouer. Vous trouverez aussi toutes vos parties sous « Parties en cours ».
+1169|La simultanée n'existe pas
+1170|La simultanée n'existe pas.
+1171|Vous avez déjà une simultanée en cours.
+1172|{1} organise une simultanée : {2}
+1173|La simultanée a déjà commencé.
+1174|C'est vous qui organisez la simultanée.
+1175|La simultanée est complète (30 joueurs).
+1176|Seul l'hôte peut faire cela.
+1177|Aucun participant n'est connecté pour le moment.
+1178|Vous devez être connecté.
+1179|La simultanée est terminée : {1} sur {2} points.
+1180|Regarder
+1181|· joue en ce moment
+1182|· en ligne
+1183|Connectez-vous pour suivre des joueurs.
+1184|Vous êtes averti quand un joueur suivi commence une partie. Suivez un joueur depuis son profil.
+1185|Vous ne suivez personne pour l'instant.
+1186|Suivre
+1187|Suivi
+1188|{1} vous suit désormais.
+1189|{1} joue maintenant contre {2} ({3}).
+1190|Vous ne pouvez pas suivre ce joueur.
+1191|Blog
+1192|Ligue hebdo
+1193|{1} étoiles · {2} abonnés
+1194|Les huit meilleurs du tournoi hebdomadaire s'affrontent dans un suisse en trois rondes. Début {1}.
+1195|Vers la finale
+1196|Finale hebdomadaire : {1}
+1197|Vous êtes qualifié pour la finale hebdomadaire de demain !
+1198|Les parties classées rapportent des points. Chaque semaine, les meilleurs montent d'une division, de Bronze à Maître.
+1199|Mon groupe
+1200|Débutant ? De courtes leçons avec des exercices vous mènent du déplacement des pièces à la tactique et aux finales.
+1201|Commencer à apprendre
+1202|Résumé : le moteur analyse la partie…
+1203|Pas de résumé rapide pour cette partie. Analysez-la pour voir tous les coups.
+1204|Résumé de la partie
+1205|Votre précision
+1206|Adversaire
+1207|Votre meilleur coup :
+1208|Votre plus grosse erreur :
+1209|– mieux valait {1}
+1210|Aucune grosse erreur. Bien joué !
+1211|Pièces
+1212|Classique
+1213|Ivoire et ébène
+1214|Rouge et or
+1215|Argent et ardoise
+1216|Bois
+1217|Ébène
+1218|Palissandre
+1219|Marbre blanc
+1220|Ardoise
+1221|Glace
+1222|Bordeaux
+1223|Analyse anti-triche
+1224|Les coups des joueurs sont comparés au moteur dans les parties classées analysées (les 25 dernières). Le score combine précision, part de coups du moteur et victoires surprises contre plus forts. Au-delà de 60, le compte est signalé automatiquement. C'est un signal à examiner, pas une preuve.
+1225|Coups du moteur
+1226|Au-dessus de 92
+1227|Surprises
+1228|Aucune partie analysée au cours des 30 derniers jours.
+1229|Analyse anti-triche {1}/100 : précision {2}, coups du moteur {3}, {4} surprises en {5} parties
+1230|Sauvegardes
+1231|Une copie de toute la base de données est enregistrée automatiquement une fois par jour dans {1}. Les sept plus récentes sont conservées. Téléchargez une copie de temps en temps et gardez-la sur votre ordinateur.
+1232|Turso (table backups)
+1233|le dossier data/backups
+1234|Aucune sauvegarde pour l'instant.
+1235|Télécharger
+1236|Sauvegarder maintenant
+1237|Télécharger la base maintenant
+1238|La sauvegarde n'existe pas.
+1239|Réservé aux administrateurs.
+1240|L'étude n'existe pas ou est privée.
+1241|Vous avez déjà 200 études.
+1242|L'étude n'a pas pu être enregistrée.
+1243|L'étude n'existe pas.
+1244|L'étude est trop volumineuse ou invalide.
+1245|Vous montez en ligue {1} !
+1246|Vous descendez en ligue {1}.
+1247|Général
+1248|Parlez de tout ce qui touche aux échecs.
+1249|Théorie, pièges et variantes préférées.
+1250|Montrez votre partie
+1251|Partagez une partie et recevez des commentaires.
+1252|Aide et questions
+1253|Questions de débutants et règles.
+1254|Clubs et équipes
+1255|Trouvez un club ou défiez d'autres équipes.
+1256|À propos du site
+1257|Suggestions, bugs et nouveautés.
+1258|La catégorie n'existe pas.
+1259|Le titre doit faire au moins quatre caractères.
+1260|Écrivez quelque chose dans le message.
+1261|Patientez un peu avant de lancer un nouveau sujet.
+1262|Le sujet n'existe pas.
+1263|Vous écrivez très vite. Patientez un peu.
+1264|{1} a répondu dans le sujet « {2} »
+1265|Le message n'existe pas.
+1266|Vous ne pouvez supprimer que vos propres messages.
+1267|Vous ne pouvez supprimer que vos propres sujets.
+1268|Écrivez au moins quelques phrases.
+1269|La partie n'existe pas. Collez le lien de la page d'analyse de la partie.
+1270|Patientez un peu avant de publier à nouveau.
+1271|{1} a écrit un nouvel article : {2}
+1272|{1} a commenté « {2} »
+1273|Écrivez un commentaire.
+1274|Patientez un peu.
+1275|Finaliste
+1276|Qualifiez-vous pour la finale hebdomadaire
+1277|Vainqueur de la finale hebdo
+1278|Gagnez la finale hebdomadaire
+1279|Vainqueur de groupe
+1280|Gagnez votre groupe dans la ligue hebdo
+1281|Promu
+1282|Montez d'une division dans la ligue hebdo
+1283|Ligue des maîtres
+1284|Atteignez la plus haute division de la ligue hebdo
+1285|Collectionneur d'étoiles
+1286|Récoltez 10 étoiles grâce aux défis
+1287|Ciel étoilé
+1288|Récoltez 100 étoiles grâce aux défis
+1289|Défieur du mois
+1290|Réussissez un défi mensuel
+1291|Champion de ligue
+1292|Gagnez la ligue des clubs avec votre club
+1293|Leçons
+1294|Apprenez les bases pas à pas : les pièces, le mat, la tactique, l'ouverture et la finale.
+1295|Trouvez les cases rapidement et jouez à l'aveugle.
+1296|Enregistrez vos propres variantes avec commentaires et flèches, et partagez-les.
+1297|Pare la menace de mat de l'adversaire.

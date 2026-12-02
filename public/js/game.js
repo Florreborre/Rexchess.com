@@ -1,13 +1,16 @@
 // Spelvyer: lobby, onlineparti och parti mot datorn.
 import { Chess } from '/vendor/chess.js';
-import { h, state, api, fmtClock, REASONS, playSound, moveSound, endSound, roman, go, flagOf, avatarImg, icon, pieceSvg } from './util.js';
+import { h, state, api, fmtClock, REASONS, playSound, moveSound, endSound, roman, go, flagOf, avatarImg, icon, pieceSvg, settings } from './util.js';
 import { gotwCard, topCard } from './social.js';
+import { finalCard } from './community.js';
 import { chatBox } from './chat.js';
 import { Board, parseFen } from './board.js';
 import { net, send, on } from './net.js';
 import { BOTS, botMove, botFromElo } from './engine.js';
 import { make960 } from './chess960.js';
+import { chessFor, VARIANTS } from './variants.js';
 const Chess960 = make960(Chess);
+export const variantName = (v) => (v === '960' ? 'Chess960' : VARIANTS[v]?.name || null);
 
 const TCS = [['1+0', 'Bullet'], ['2+1', 'Bullet'], ['3+0', 'Blixt'], ['3+2', 'Blixt'], ['5+0', 'Blixt'], ['5+3', 'Blixt'], ['10+0', 'Snabb'], ['10+5', 'Snabb'], ['15+10', 'Snabb']];
 
@@ -44,24 +47,33 @@ export class GameScreen {
     this.model = null;
     this.premoves = []; // förberedda drag, spelas i tur och ordning
     this.onMove = onMove;
+    this.blind = settings.blind || new URLSearchParams(location.search).has('blind');
     this.board = new Board({
       movableColor: () => (this.viewPly === this.moves.length ? this.model?.movable : null),
       premoveColor: () => (this.viewPly === this.moves.length ? this.model?.premovable : null),
       targets: (sq) => this.chess.moves({ square: sq, verbose: true }).map((m) => m.to),
       onMove,
+      dropPiece: () => this.dropSel,
+      dropTargets: () => (this.dropSel ? this.chess.moves({ verbose: true }).filter((m) => m.drop === this.dropSel).map((m) => m.to) : []),
+      onDrop: (piece, sq) => { this.dropSel = null; onMove(null, sq, undefined, piece); },
+      onDropCancel: () => { this.dropSel = null; this.render(); },
       onPremove: (from, to, promotion) => { if (this.premoves.length < 12) this.premoves.push({ from, to, promotion }); this.render(); },
       onCancelPremove: () => { this.premoves = []; this.render(); },
     });
     this.top = playerBar();
     this.bottom = playerBar();
+    this.topPocket = h('div.pocket');
+    this.bottomPocket = h('div.pocket');
+    this.dropSel = null;
     this.status = h('div.status');
     this.moveList = h('div.movelist');
     this.panel = h('div.panel');
     const nav = (name, title, fn) => h('button.icon', { title, onclick: () => { fn(); this.render(); } }, icon(name, 18));
     this.el = h('div.game-layout',
-      h('div.board-col', this.top.el, this.board.el, this.bottom.el),
+      h('div.board-col', this.top.el, this.topPocket, this.board.el, this.bottomPocket, this.bottom.el),
       this.side = h('div.side', this.status, this.moveList,
         h('div.navrow',
+          h('button.icon' + (this.blind ? '.active' : ''), { title: 'Dölj pjäserna (blindschack)', onclick: (e) => { this.blind = !this.blind; this.board.el.classList.toggle('blind', this.blind); e.currentTarget.classList.toggle('active', this.blind); } }, icon('compass', 18)),
           nav('first', 'Första', () => (this.viewPly = 0)),
           nav('prev', 'Föregående', () => (this.viewPly = Math.max(0, this.viewPly - 1))),
           nav('next', 'Nästa', () => (this.viewPly = Math.min(this.moves.length, this.viewPly + 1))),
@@ -76,6 +88,7 @@ export class GameScreen {
     };
     document.addEventListener('keydown', this.onKey);
     this.timer = setInterval(() => this.renderClocks(), 100);
+    this.board.el.classList.toggle('blind', this.blind);
   }
   destroy() {
     document.removeEventListener('keydown', this.onKey);
@@ -89,7 +102,7 @@ export class GameScreen {
       const grew = model.startFen === this.startFen && model.moves.length > this.moves.length;
       this.startFen = model.startFen;
       this.moves = [...model.moves];
-      this.chess = model.variant === '960' ? new Chess960(model.startFen) : new Chess(model.startFen);
+      this.chess = chessFor(Chess, Chess960, model.variant, model.startFen);
       this.fens = [this.chess.fen()];
       this.hist = [];
       for (const san of this.moves) {
@@ -123,9 +136,21 @@ export class GameScreen {
     this.board.set({ fen: this.fens[this.viewPly], lastMove: last && { from: last.from, to: last.to }, check, orientation: m.orientation, premoves: this.viewPly === this.moves.length ? this.premoves : [],
       animate: this.animateNext && this.viewPly === this.moves.length });
     this.animateNext = false;
+    // Crazyhouse: fickorna med slagna pjäser. Klicka på en egen pjäs och sedan på en tom ruta för att sätta in den.
+    const pocketOf = (bar, color) => {
+      const p = this.chess.pockets;
+      bar.hidden = !p;
+      if (!p) return;
+      const mine = m.movable === color && this.viewPly === this.moves.length;
+      bar.replaceChildren(...['q', 'r', 'b', 'n', 'p'].map((t) => h('button.pocketpc' + (this.dropSel === t && mine ? '.sel' : '') + (p[color][t] ? '' : '.empty'),
+        { disabled: !mine || !p[color][t], title: 'Sätt in', onclick: () => { this.dropSel = this.dropSel === t ? null : t; this.board.selected = null; this.render(); } },
+        pieceSvg(color + t), p[color][t] > 1 ? h('span', p[color][t]) : null)));
+    };
+    pocketOf(this.topPocket, m.top.color);
+    pocketOf(this.bottomPocket, m.bottom.color);
     this.top.set({ ...m.top, hasClock: !!m.clocks });
     this.bottom.set({ ...m.bottom, hasClock: !!m.clocks });
-    this.status.textContent = m.status || '';
+    this.status.textContent = (m.status || '') + (this.chess.checks ? ` · schackar: vit ${this.chess.checks.w}/3, svart ${this.chess.checks.b}/3` : '');
 
     const rows = [];
     for (let i = 0; i < this.moves.length; i += 2) {
@@ -181,12 +206,13 @@ export function lobbyView() {
   const online = h('div.card');
   const draw = () => {
     online.replaceChildren(h('h2', 'Spela online'),
-      h('div.tabs.small', [[null, 'Standard'], ['960', 'Chess960']].map(([v, label]) => h('button' + (lobbyVariant === v ? '.active' : ''), { onclick: () => { lobbyVariant = v; draw(); } }, label))),
-      h('p.muted', lobbyVariant === '960' ? 'Chess960: pjäserna på första raden ställs upp slumpvis (kungen alltid mellan tornen). Orankat.' : 'Rankade partier mot andra spelare. Välj betänketid: minuter + sekunder som läggs till per drag.'));
+      h('div.tabs.small.wrap', [[null, 'Standard'], ['960', 'Chess960'], ...Object.entries(VARIANTS).map(([k, v]) => [k, v.name])].map(([v, label]) => h('button' + (lobbyVariant === v ? '.active' : ''), { onclick: () => { lobbyVariant = v; draw(); } }, label))),
+      h('p.muted', lobbyVariant === '960' ? 'Chess960: pjäserna på första raden ställs upp slumpvis (kungen alltid mellan tornen). Orankat.'
+        : VARIANTS[lobbyVariant] ? `${VARIANTS[lobbyVariant].desc} Egen rating för varianten.` : 'Rankade partier mot andra spelare. Välj betänketid: minuter + sekunder som läggs till per drag.'));
     if (!state.user) {
       online.append(h('p', 'Du behöver ett konto för att spela online.'), h('a.btn.primary', { href: '/login' }, 'Logga in / skapa konto'));
     } else if (net.seeking) {
-      online.append(h('div.seeking', h('span.spinner'), `Söker motståndare (${net.seeking})…`, net.seekingVariant === '960' ? ' · Chess960' : ''),
+      online.append(h('div.seeking', h('span.spinner'), `Söker motståndare (${net.seeking})…`, net.seekingVariant ? ` · ${variantName(net.seekingVariant)}` : ''),
         h('button', { onclick: () => send({ t: 'cancel' }) }, 'Avbryt'));
     } else {
       online.append(h('div.tcgrid', TCS.map(([tc, label]) =>
@@ -207,7 +233,11 @@ export function lobbyView() {
       h('div.btnrow', h('a.btn.primary', { href: '/tournaments/new' }, 'Skapa en turnering'), h('a.btn', { href: '/tournaments' }, 'Visa alla'))),
     h('div.card', h('h2', 'Träna'), h('p.muted', 'Schackproblem, analysbräde, öppningar och slutspel.'),
       h('div.btnrow', h('a.btn.primary', { href: '/puzzles' }, 'Lös problem'), h('a.btn', { href: '/training' }, 'All träning'))),
-    liveCard(), inviteCard(),
+    h('div.card', h('h2', 'Veckoligan'), h('p.muted', 'Rankade partier ger poäng. Varje vecka flyttas de bästa upp en division, från Brons till Mästare.'),
+      h('div.btnrow', h('a.btn.primary', { href: '/league' }, 'Min grupp'), h('a.btn', { href: '/challenges' }, 'Dagens utmaningar'))),
+    h('div.card', h('h2', 'Lär dig schack'), h('p.muted', 'Ny i schack? Korta lektioner med uppgifter på brädet tar dig från pjäsernas drag till taktik och slutspel.'),
+      h('a.btn.primary', { href: '/learn' }, 'Börja lära dig')),
+    liveCard(), inviteCard(), finalCard(),
     gotwCard(), topCard(),
     h('div.card', h('h2', 'Klubbar'), h('p.muted', 'Gå med i en klubb eller starta en egen. Klubbar tävlar som lag i turneringar.'),
       h('a.btn', { href: '/clubs' }, 'Visa klubbar')),
@@ -344,8 +374,35 @@ export const liveGames = (except) => [...net.games.values()].filter((g) => !g.ov
 export function gameLinks(games) {
   return h('div.livelist', games.map((g) => {
     const opp = g.you === 'w' ? g.black : g.white, mine = g.turn === g.you;
-    return h('a', { href: `/game/${g.id}` }, `${opp.name} · ${g.tc}${g.variant === '960' ? ' · 960' : ''}`, h('span', mine ? 'Din tur' : 'Motståndarens tur'));
+    return h('a', { href: `/game/${g.id}` }, `${opp.name} · ${g.tc}${g.variant ? ' · ' + variantName(g.variant) : ''}`, h('span', mine ? 'Din tur' : 'Motståndarens tur'));
   }));
+}
+
+// Partiöversikt direkt efter partiet: träffsäkerhet, största misstaget och bästa draget. Servern analyserar
+// rankade partier i bakgrunden, så översikten fylls i efter en liten stund.
+const summaries = new Map();
+function summaryBox(g, me) {
+  if (summaries.has(g.id)) return summaries.get(g.id);
+  const box = h('div.gamesummary', h('p.muted', 'Partiöversikt: motorn går igenom partiet…'));
+  summaries.set(g.id, box);
+  let tries = 0;
+  const num = (ply) => `${Math.floor(ply / 2) + 1}${ply % 2 ? '…' : '.'}`;
+  const poll = async () => {
+    const r = await api(`/api/games/${g.id}/summary`).catch(() => null);
+    if (!r) return;
+    if (!r.ready) {
+      if (r.queued && tries++ < 40) return setTimeout(poll, 4000);
+      return box.replaceChildren(h('p.muted', 'Ingen snabböversikt för det här partiet. Analysera det för att se alla drag.'));
+    }
+    const mine = r[me], opp = r[me === 'w' ? 'b' : 'w'];
+    box.replaceChildren(h('h4', 'Partiöversikt'),
+      h('div.sumacc', h('div', h('strong', mine.acc != null ? mine.acc.toFixed(1) : '–'), h('small', 'Din träffsäkerhet')), h('div', h('strong', opp.acc != null ? opp.acc.toFixed(1) : '–'), h('small', 'Motståndarens'))),
+      mine.best && h('p', h('span.dot', { style: { background: '#4a90d9' } }, '!'), ' Ditt bästa drag: ', h('strong', `${num(mine.best.ply)} ${mine.best.san}`)),
+      mine.worst ? h('p', h('span.dot', { style: { background: '#d9362b' } }, '?'), ' Ditt största misstag: ', h('strong', `${num(mine.worst.ply)} ${mine.worst.san}`), mine.worst.best ? ` – bättre var ${mine.worst.best}` : '')
+        : h('p', h('span.dot', { style: { background: '#6aa84f' } }, '✓'), ' Inga stora misstag. Bra spelat!'));
+  };
+  setTimeout(poll, 1500);
+  return box;
 }
 
 export function onlineGameView(ctx, id) {
@@ -362,17 +419,17 @@ export function onlineGameView(ctx, id) {
   if (!cur().over && !cur().moves.length) playSound('start');
   const others = h('div.others');
   const screen = new GameScreen({
-    onMove(from, to, promotion) {
+    onMove(from, to, promotion, drop) {
       const g = cur();
       if (!g || g.over) return;
       let mv;
-      try { mv = screen.chess.move({ from, to, promotion }); } catch { return; }
+      try { mv = screen.chess.move(drop ? { drop, to } : { from, to, promotion }); } catch { return; }
       const now = performance.now();
       g.clocks[g.you] -= now - g.at;
       g.at = now;
       g.turn = g.you === 'w' ? 'b' : 'w';
       g.moves.push(mv.san);
-      send({ t: 'move', id: gameId, from, to, promotion });
+      send({ t: 'move', id: gameId, from, to, promotion, drop });
       refresh();
     },
   });
@@ -393,6 +450,7 @@ export function onlineGameView(ctx, id) {
         !r && g.over.result !== '*' && g.variant !== '960' && h('p.muted', 'Placeringsparti: din rating visas när du har spelat fem rankade partier.'),
         g.variant === '960' && g.over.result !== '*' && h('p.muted', 'Chess960 är orankat.'),
         r && h('p.ratingchange', 'Rating: ', h('strong', r[1]), ' ', h('span.' + (diff >= 0 ? 'up' : 'down'), `${diff >= 0 ? '+' : ''}${diff}`)),
+        g.over.result !== '*' && !g.variant && summaryBox(g, me),
         h('div.btnrow',
           g.over.result !== '*' && h('a.btn.primary', { href: `/review/${g.id}` }, 'Analysera partiet'),
           !g.tournament && g.over.result !== '*' && h('button', { onclick: () => send({ t: 'rematch', id: g.id }) }, 'Returmatch'),
@@ -416,7 +474,7 @@ export function onlineGameView(ctx, id) {
       premovable: !g.over && g.turn !== me ? me : null,
       top: P[opp], bottom: P[me],
       clocks: { w: g.clocks.w, b: g.clocks.b, running: g.over ? null : g.turn, at: g.at },
-      status: g.over ? 'Partiet är slut' : `${g.tc} · ${g.variant === '960' ? 'Chess960' : g.tournament ? 'turnering' : 'rankat'} · ${g.turn === me ? 'din tur' : 'motståndarens tur'}`,
+      status: g.over ? 'Partiet är slut' : `${g.tc} · ${g.variant ? variantName(g.variant) : g.tournament ? 'turnering' : 'rankat'} · ${g.turn === me ? 'din tur' : 'motståndarens tur'}`,
       panel,
     });
     const rest = liveGames(gameId);

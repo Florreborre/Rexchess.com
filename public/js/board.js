@@ -129,7 +129,8 @@ export class Board {
 
   render() {
     const mode = this.mode();
-    const hints = this.selected && mode && !mode.pre && settings.hints ? this.targetsFor(this.selected, false) : [];
+    const dropping = mode && !mode.pre ? this.opts.dropPiece?.() : null;
+    const hints = dropping ? (this.opts.dropTargets?.() || []) : this.selected && mode && !mode.pre && settings.hints ? this.targetsFor(this.selected, false) : [];
     const cells = [];
     for (let y = 0; y < 8; y++) {
       for (let x = 0; x < 8; x++) {
@@ -191,6 +192,11 @@ export class Board {
     this.clearDrawings();
     const mode = this.mode();
     if (!sq || !mode) return this.render();
+    const drop = !mode.pre && this.opts.dropPiece?.();
+    if (drop) {
+      if (!this.pieces[sq] && (this.opts.dropTargets?.() || []).includes(sq)) return this.opts.onDrop(drop, sq);
+      this.opts.onDropCancel?.();
+    }
     if (this.selected && sq !== this.selected && this.targetsFor(this.selected, mode.pre).includes(sq)) {
       return this.tryMove(this.selected, sq, mode.pre);
     }

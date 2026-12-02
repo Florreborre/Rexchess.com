@@ -1,5 +1,5 @@
 // Inställningar och konto, klubbar, admin, korrespondensschack, pågående partier och privata länkar.
-import { h, state, api, go, titleEl, userLink, crownEl, settings, saveSettings, BOARD_THEMES, playSound, REASONS, countrySelect, LANGUAGES, avatarImg, resizeImage } from './util.js';
+import { h, svg, state, api, go, titleEl, userLink, crownEl, settings, saveSettings, BOARD_THEMES, PIECE_SETS, playSound, REASONS, countrySelect, LANGUAGES, avatarImg, resizeImage } from './util.js';
 import { net, send, on, disconnect } from './net.js';
 import { GameScreen } from './game.js';
 import { chatBox } from './chat.js';
@@ -25,13 +25,17 @@ export function settingsView(ctx) {
       h('button' + (settings.board === key ? '.active' : ''), { onclick: () => { saveSettings({ board: key }); ctx.refresh(); } },
         h('span.swatch', { style: { background: `linear-gradient(135deg, ${light} 50%, ${dark} 50%)` } }), name))),
     !(state.user?.weeklyWins > 0) && h('p.muted', 'Vinn en veckoturnering för att låsa upp guldbrädet.'),
+    h('h3', 'Pjäser'),
+    h('div.themes.pieces', Object.entries(PIECE_SETS).map(([key, name]) => h('button' + (settings.pieces === key ? '.active' : ''), { onclick: () => { saveSettings({ pieces: key }); location.reload(); } },
+      svg('svg', { viewBox: '0 0 40 40', class: 'pieceprev' }, svg('use', { href: `/vendor/pieces-${key}.svg#wn` })), svg('svg', { viewBox: '0 0 40 40', class: 'pieceprev' }, svg('use', { href: `/vendor/pieces-${key}.svg#bq` })), name))),
     h('h3', 'Ljud'),
     toggle('sound', 'Spela ljud'),
     h('label.check', 'Volym ', h('input', { type: 'range', min: 0.1, max: 1, step: 0.1, value: settings.volume, onchange: (e) => { saveSettings({ volume: Number(e.target.value) }); playSound('move'); } })),
     h('h3', 'Bräde'),
     toggle('autoQueen', 'Förvandla alltid bonden till dam (utan att fråga)'),
     toggle('hints', 'Visa vart den valda pjäsen kan gå'),
-    toggle('coords', 'Visa bokstäver och siffror på brädet'));
+    toggle('coords', 'Visa bokstäver och siffror på brädet'),
+    toggle('blind', 'Blindschack: dölj pjäserna i mina partier'));
   if (!state.user) return { el: h('div.stack', look, h('div.card.wide', h('h2', 'Konto'), h('p.muted', 'Logga in för att byta lösenord eller hantera ditt konto.'), h('a.btn.primary', { href: '/login' }, 'Logga in'))) };
 
   const cur = h('input', { type: 'password', placeholder: 'Nuvarande lösenord', autocomplete: 'current-password', required: true });
@@ -175,10 +179,33 @@ export function adminView() {
             : h('p.muted', 'Inga avstängda konton.'),
           h('h3', 'Stäng av ett konto'),
           h('form.inline', { onsubmit: (e) => { e.preventDefault(); msg.textContent = ''; ban(name.value.trim()); } }, name, h('button', { type: 'submit' }, 'Stäng av')), msg));
+      el.append(cheatCard(ban), backupCard());
     }).catch((e) => el.replaceChildren(h('div.card.narrow', h('p.error', e.message))));
   }
   load();
   return { el };
+}
+// Fuskanalysen: spelare med ovanligt hög träffsäkerhet eller många motordrag de senaste 30 dagarna.
+function cheatCard(ban) {
+  const el = h('div.card.wide', h('h2', 'Fuskanalys'), h('p.muted', 'Laddar…'));
+  api('/api/admin/cheat').then(({ players }) => el.replaceChildren(h('h2', 'Fuskanalys'),
+    h('p.muted', 'Spelarnas drag jämförs med motorn i analyserade rankade partier (de 25 senaste). Poängen väger ihop träffsäkerhet, andel motordrag och skrällar mot högre rankade. Över 60 flaggas automatiskt. Det är en signal att granska, inte ett bevis.'),
+    players.length ? h('div.tablewrap', h('table', h('thead', h('tr', ['Spelare', 'Poäng', 'Partier', 'Träffsäkerhet', 'Motordrag', 'Över 92', 'Skrällar', 'Konto', ''].map((t) => h('th', t)))),
+      h('tbody', players.map((p) => h('tr' + (p.score >= 60 ? '.down' : ''), h('td', userLink(p.username)), h('td', h('strong', p.score)), h('td', p.games),
+        h('td', p.avgAcc != null ? p.avgAcc.toFixed(1) : '–'), h('td', p.t1 != null ? Math.round(p.t1 * 100) + ' %' : '–'), h('td', p.high), h('td', p.upsets), h('td', `${p.ageDays} d`),
+        h('td', h('button.small', { onclick: () => ban(p.username) }, 'Stäng av'))))))) : h('p.muted', 'Inga analyserade partier de senaste 30 dagarna.'))).catch((e) => el.replaceChildren(h('p.error', e.message)));
+  return el;
+}
+function backupCard() {
+  const el = h('div.card.wide', h('h2', 'Säkerhetskopior'), h('p.muted', 'Laddar…'));
+  const load = () => api('/api/admin/backups').then(({ backups, where }) => el.replaceChildren(h('h2', 'Säkerhetskopior'),
+    h('p.muted', `En kopia av hela databasen sparas automatiskt en gång per dygn i ${where}. De sju senaste sparas. Ladda gärna ner en kopia ibland och spara den på din egen dator.`),
+    backups.length ? h('div', backups.map((b) => h('div.friend', h('strong', b.id), h('span.muted', ` · ${new Date(b.created_at).toLocaleString('sv-SE')} · ${Math.round(b.size / 1024)} kB`), h('span.spacer'),
+      h('a.btn.small', { href: `/api/admin/backups/${b.id}`, download: '' }, 'Ladda ner')))) : h('p.muted', 'Inga kopior ännu.'),
+    h('div.btnrow.left', h('button.primary', { onclick: (e) => { e.target.disabled = true; api('/api/admin/backups', {}).then(load).catch((x) => alert(x.message)); } }, 'Gör en kopia nu'),
+      h('a.btn', { href: '/api/admin/backups/now', download: '' }, 'Ladda ner databasen just nu')))).catch((e) => el.replaceChildren(h('p.error', e.message)));
+  load();
+  return el;
 }
 
 // ---------- Pågående partier ----------

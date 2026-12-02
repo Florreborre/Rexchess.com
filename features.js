@@ -112,9 +112,10 @@ module.exports = (ctx) => {
     if (!needAdmin(req, res)) return;
     res.json({ reports: r.reports.all(), flags: r.flags.all(), banned: r.banned.all() });
   });
-  app.post('/api/admin/:action', (req, res) => {
-    if (!needAdmin(req, res)) return;
+  app.post('/api/admin/:action', (req, res, next) => {
     const a = req.params.action;
+    if (!['resolve', 'ban', 'unban', 'unflag'].includes(a)) return next(); // t.ex. backups hanteras i features3.js
+    if (!needAdmin(req, res)) return;
     if (a === 'resolve') { w.resolve.run(String(req.body?.id || '')); return res.json({ ok: true }); }
     const u = target(req, res);
     if (!u) return;
@@ -203,6 +204,15 @@ module.exports = (ctx) => {
     trophies_3: ['Pokaljägare', 'Vinn tre turneringar'],
     weekly_win: ['Veckans mästare', 'Vinn en veckoturnering'],
     weekly_podium: ['Pallplats', 'Hamna topp tre i en veckoturnering'],
+    finalist: ['Finalist', 'Kvalificera dig till veckofinalen'],
+    final_win: ['Veckofinalens segrare', 'Vinn veckofinalen'],
+    league_win: ['Gruppsegrare', 'Vinn din grupp i veckoligan'],
+    league_up: ['Uppflyttad', 'Flytta upp en division i veckoligan'],
+    league_master: ['Mästarligan', 'Nå den högsta divisionen i veckoligan'],
+    stars_10: ['Stjärnsamlare', 'Samla 10 stjärnor från utmaningar'],
+    stars_100: ['Stjärnhimmel', 'Samla 100 stjärnor från utmaningar'],
+    monthly_challenge: ['Månadens utmanare', 'Klara en månadsutmaning'],
+    club_league: ['Ligamästare', 'Vinn klubbligan med din klubb'],
   };
   function award(userId, key) {
     if (!ACHIEVEMENTS[key] || !userId) return;
@@ -296,10 +306,15 @@ module.exports = (ctx) => {
       if ((q.userById.get(champ.id)?.trophies || 0) >= 3) award(champ.id, 'trophies_3');
     }
   }
+  // Topplistor för schackvarianterna (kolumnerna v_crazyhouse, v_koth, v_3check, v_atomic)
+  const VARIANT_COLS = { crazyhouse: 'v_crazyhouse', koth: 'v_koth', '3check': 'v_3check', atomic: 'v_atomic' };
+  const variantBoard = Object.fromEntries(Object.entries(VARIANT_COLS).map(([k, c]) => [k, one(`SELECT username, country, crown_until, ${c} AS rating, peak, trophies, games, ${c}_g AS class_games, wins, losses, draws
+    FROM users WHERE ${c}_g > 0 AND banned = 0 ORDER BY ${c} DESC LIMIT 50`)]));
   function leaderboard(req, res) {
     const by = String(req.query.by || '');
     const withTitle = ({ crown_until, ...p }) => ({ ...p, crown: crown_until > Date.now(), title: titleFor(p.peak, p.games) });
     if (CLASSES.includes(by)) return res.json({ players: classBoard[by].all().map(withTitle) });
+    if (variantBoard[by]) return res.json({ players: variantBoard[by].all().map(withTitle), variant: true });
     res.json({ players: q.leaderboard.all().map(withTitle) });
   }
   app.get('/api/seasons', (req, res) => {
@@ -338,6 +353,7 @@ module.exports = (ctx) => {
     if (total >= 100) award(req.user.id, 'puzzles_100');
     if (total >= 500) award(req.user.id, 'puzzles_500');
     if (solved && p.rating > 1800) award(req.user.id, 'puzzle_hard');
+    ctx.onPuzzle?.(req.user.id, solved);
     res.json({ rating, diff: rating - old, solved: total });
   });
 
@@ -729,9 +745,11 @@ module.exports = (ctx) => {
     setTimeout(() => { if (gamesById.get(g.id) === g) gamesById.delete(g.id); rooms.delete(`game:${g.id}`); }, 5 * 60000).unref();
     if (!info.unrated) try { gameAchievements(g, info); } catch (e) { console.error('Prestationer:', e.message); }
     else if (g.variant === '960' && info.sw !== 0.5) award(info.sw === 1 ? g.white.id : g.black.id, 'fischer');
+    try { ctx.after3?.(g, info); } catch (e) { console.error('Efter parti:', e.message); }
   }
   function profileExtra(u, viewer) {
     return {
+      variants: Object.fromEntries(Object.entries(VARIANT_COLS).map(([k, c]) => [k, { rating: u[c], games: u[c + '_g'] }])),
       achievements: achievementsOf(u.id), club: r.clubOf.get(u.id) || null, gameId: [...gamesOf(u.id).keys()][0] || null,
       blocked: viewer ? isBlocked(viewer.id, u.id) : false, banned: viewer?.is_admin ? !!u.banned : undefined,
     };

@@ -6,6 +6,9 @@ import { getEngine } from './engine.js';
 import { matchOpening } from './openings.js';
 import { make960 } from './chess960.js';
 import { shareBar } from './extra.js';
+import { goodReasons, badReasons, bestReasons } from './explain.js';
+import { VARIANTS } from './variants.js';
+import { GameScreen } from './game.js';
 const Chess960 = make960(Chess);
 
 export const CLASSES = {
@@ -111,7 +114,21 @@ export function reviewView(ctx, id) {
   return { el: root, destroy() { destroyed = true; cleanup(); } };
 }
 
+// Schackvarianter: motorn kan bara vanligt schack, så där visas partiet drag för drag utan analys.
+function mountReplay(root, src) {
+  const screen = new GameScreen({ onMove() {} });
+  const orientation = src.flip ? 'b' : 'w';
+  const P = { w: { ...(src.white || {}), color: 'w' }, b: { ...(src.black || {}), color: 'b' } };
+  screen.update({ moves: src.moves, variant: src.variant, startFen: src.startFen || undefined, orientation, movable: null, premovable: null,
+    top: P[orientation === 'w' ? 'b' : 'w'], bottom: P[orientation], status: `${VARIANTS[src.variant].name} · ${src.result}${src.reason ? ' · ' + (REASONS[src.reason] || src.reason) : ''}`,
+    panel: [h('p.muted', 'Motoranalys finns bara för vanligt schack och Chess960. Stega igenom partiet med pilarna.')] });
+  screen.viewPly = 0; screen.render();
+  root.replaceChildren(screen.el);
+  return () => screen.destroy();
+}
+
 function mount(root, src) {
+  if (VARIANTS[src.variant]) return mountReplay(root, src);
   const chess = src.variant === '960' && src.startFen ? new Chess960(src.startFen) : new Chess();
   const fens = [chess.fen()], hist = [];
   for (const san of src.moves) { hist.push(chess.move(san)); fens.push(chess.fen()); }
@@ -228,13 +245,25 @@ function mount(root, src) {
     const num = `${Math.floor(k / 2) + 1}${k % 2 === 0 ? '.' : '…'}`;
     const kids = [h('p.verdict', h('span.dot.big', { style: { background: c.color } }, c.text),
       h('span', h('strong', `${num} ${mv.san}`), ` är ${c.phrase}`), h('span.evalchip', evalText(ply)))];
+    // Förklaringen: varför draget är bra eller dåligt.
+    const args = { mv, fenBefore: fens[k], fenAfter: fens[k + 1], before: pos[k], after: pos[k + 1], ply: k, cls: mark.cls };
+    let why = [];
+    try {
+      if (['inaccuracy', 'mistake', 'miss', 'blunder'].includes(mark.cls)) why = badReasons(args);
+      else if (!['book', 'forced'].includes(mark.cls)) why = goodReasons(args);
+    } catch (e) { console.warn(e); }
+    if (mark.cls === 'forced') why = ['Det fanns inget annat lagligt drag.'];
+    if (why.length) kids.push(h('ul.why', why.slice(0, 3).map((t) => h('li', t))));
     if (!mark.isBest && pos[k].best && mark.cls !== 'book') {
       const line = uciLineToSan(fens[k], pos[k].pv);
       if (line.length) {
+        let bestWhy = [];
+        try { bestWhy = bestReasons({ fenBefore: fens[k], before: pos[k], ply: k, threatMate: pos[k + 1]?.score?.mate > 0 }); } catch { /* ingen förklaring */ }
         kids.push(h('p', 'Bäst var ', h('strong.bestmove', line[0]), '.'),
+          bestWhy.length > 0 && h('ul.why.best', bestWhy.map((t) => h('li', t))),
           line.length > 1 && h('p.muted.line', 'Bästa linje: ' + line.join(' ')));
       }
-    } else if (mark.cls === 'book' && book.name) kids.push(h('p.muted', `Öppning: ${book.name}`));
+    } else if (mark.cls === 'book' && book.name) kids.push(h('p.muted', `Öppning: ${book.name}`), h('ul.why', h('li', 'Ett känt teoridrag som spelas av starka spelare i den här öppningen.')));
     if (ply === n && src.result) {
       kids.push(h('p.muted', `Resultat: ${src.result}${src.reason ? ` (${REASONS[src.reason] || src.reason})` : ''}`));
     }

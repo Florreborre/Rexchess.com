@@ -775,3 +775,440 @@
 858|{1} Partien an {2} Tagen im letzten Jahr.
 859|Stand
 860|Wartet darauf, dass der andere Verein annimmt.
+861|der Bauer
+862|der Springer
+863|der Läufer
+864|der Turm
+865|die Dame
+866|der König
+867|Der Bauer
+868|Der Springer
+869|Der Läufer
+870|Der Turm
+871|Die Dame
+872|Der König
+873|einen Bauern
+874|einen Springer
+875|einen Läufer
+876|einen Turm
+877|eine Dame
+878|eine Figur
+879|zwei Bauern
+880|viel Material
+881|{1} auf {2}
+882|{1} und {2}
+883|Matt in {1}
+884|Matt gegen sich in {1}
+885|Schachmatt!
+886|Führt zu Matt in {1}: {2} {3}
+887|Führt zu Matt in {1}.
+888|Ein Opfer: {1} kann geschlagen werden, aber es lohnt sich für {2}.
+889|Schlägt {1} auf {2}, der ungedeckt stand.
+890|Schlägt {1} mit einer billigeren Figur und gewinnt Material.
+891|Gewinnt {1}: {2} {3}
+892|{1} gabelt {2}.
+893|Rettet {1}, der bedroht war.
+894|Deckt {1}, der bedroht war.
+895|Der König kommt in Sicherheit und die Türme werden verbunden.
+896|Der Bauer wird zu {1} umgewandelt.
+897|Schach – {1} muss sich zuerst um den König kümmern.
+898|Entwickelt {1} auf ein aktives Feld.
+899|Besetzt das Zentrum mit dem Bauern.
+900|Der einzige Zug, der die Stellung hält – die anderen sind klar schlechter.
+901|Jetzt kann {1} sofort mit {2} mattsetzen.
+902|Jetzt hat {1} Matt in {2}: {3}
+903|Jetzt hat {1} Matt in {2}.
+904|{1} auf {2} steht ungedeckt und wird mit {3} geschlagen.
+905|{1} auf {2} kann mit {3} geschlagen werden, und du verlierst Material.
+906|Der Zug tut nichts gegen die Drohung gegen {1} auf {2}, der mit {3} geschlagen wird.
+907|Der Zug lässt {1} auf {2} ungedeckt – {3} gewinnt ihn.
+908|Nach {1} gabelt {2} {3}.
+909|{1} ist Schach, und nach {2} verlierst du {3}.
+910|Nach {1} verlierst du {2}.
+911|Du hast Matt in {1} verpasst: {2}
+912|Du hast Matt in {1} verpasst.
+913|{1} hätte {2} geschlagen, der ungedeckt stand.
+914|Mit {1} hättest du {2} gewonnen.
+915|Die Stellung verschlechtert sich von {1} auf {2} (aus Sicht von {3}).
+916|Der König wird verwundbarer und kann nicht mehr rochieren.
+917|Bauernzüge lassen sich nicht zurücknehmen und können die Felder ringsum schwächen.
+918|Wer die Dame früh herausbringt, lässt sie mit Tempo jagen.
+919|Es gab keinen anderen legalen Zug.
+920|Ein bekannter Theoriezug, den starke Spieler in dieser Eröffnung spielen.
+921|Dreischach
+922|Atomschach
+923|Geschlagene Figuren kommen in deine Tasche und können statt eines Zuges als eigene eingesetzt werden.
+924|Normales Schach, aber du gewinnst auch, wenn dein König eines der vier Zentrumsfelder erreicht.
+925|Normales Schach, aber wer zuerst dreimal Schach gibt, gewinnt.
+926|Jedes Schlagen explodiert: alle Figuren außer Bauern um das Feld verschwinden. Sprenge den König, um zu gewinnen.
+927|{1} Eigene Wertung für die Variante.
+928|· Schachs: Weiß {1}/3, Schwarz {2}/3
+929|Einsetzen
+930|der König wurde gesprengt
+931|drei Schachs
+932|der König erreichte das Zentrum
+933|Engine-Analyse gibt es nur für normales Schach und Chess960. Gehe die Partie mit den Pfeilen durch.
+934|Lernen
+935|Community
+936|Schach lernen
+937|Kurze Lektionen mit Aufgaben am Brett. Fang von vorn an, wenn du neu bist, oder spring direkt zu dem, was du üben willst.
+938|Lektion {1}
+939|{1} von {2} Aufgaben gelöst
+940|Wiederholen
+941|Weiter
+942|Beginnen
+943|Brettsicht
+944|Lerne die Namen der Felder und sieh das Brett vor dir, ohne hinzuschauen.
+945|Brettsicht üben
+946|Die Lektion gibt es nicht
+947|Zu den Lektionen
+948|Wie die Figuren ziehen
+949|Jede Figur zieht auf ihre eigene Art. Schlage in jeder Aufgabe die schwarze Figur.
+950|Der Turm zieht gerade vor, zurück und zur Seite, so weit er will. Schlage den Bauern.
+951|Der Läufer zieht diagonal und bleibt immer auf derselben Farbe. Schlage den Bauern.
+952|Die Dame ist am stärksten: Sie zieht wie Turm und Läufer. Schlage den Bauern.
+953|Der Springer springt in einem L: zwei Felder in eine Richtung und eins zur Seite. Er kann über andere Figuren springen. Schlage den Bauern.
+954|Der König zieht ein Feld in jede Richtung. Schlage den Bauern.
+955|Der Bauer zieht geradeaus, schlägt aber schräg nach vorn. Schlage den Springer.
+956|Schach und Matt
+957|Schach bedeutet, dass der König angegriffen ist. Kann er nicht entkommen, ist es Matt und die Partie ist vorbei. Finde Matt in einem Zug.
+958|Der König ist hinter seinen eigenen Bauern eingesperrt. Setze auf der Grundreihe matt.
+959|König und Dame arbeiten zusammen. Setze matt.
+960|Der König ist von eigenen Figuren umgeben. Der Springer kann ersticktes Matt setzen.
+961|Der schwache Punkt f7 wird nur vom König gedeckt. Setze matt.
+962|Taktik sind kurze Zugfolgen, die Material gewinnen. Hier sind die häufigsten Muster.
+963|Gabel: Eine Figur greift zwei Dinge gleichzeitig an. Gib Schach und greife zugleich den Turm an.
+964|Fesselung: Der Springer darf nicht ziehen, sonst steht der König im Schach. Fessle ihn mit dem Läufer.
+965|Spieß: Greife den König an, damit er ziehen muss, und schlage dann die Dame dahinter.
+966|Abzugsschach: Ziehe den Läufer, sodass der Turm Schach gibt, und schlage dabei etwas.
+967|Eröffnungsgrundlagen
+968|In der Eröffnung willst du das Zentrum besetzen, die Figuren entwickeln und den König in Sicherheit bringen.
+969|Besetze das Zentrum mit einem Bauern.
+970|Entwickle einen Springer zum Zentrum.
+971|Entwickle den Läufer auf ein aktives Feld.
+972|Rochiere kurz: Der König kommt in Sicherheit und der Turm ins Spiel. Ziehe den König zwei Felder zum Turm.
+973|Wenn nur noch wenige Figuren übrig sind, geht es darum, einen Bauern umzuwandeln und mit wenigen Figuren mattzusetzen.
+974|Ein Bauer, der die letzte Reihe erreicht, wird umgewandelt. Mach ihn zur Dame.
+975|Dame und König gegen einen einzelnen König. Setze matt.
+976|Turm und König gegen einen einzelnen König: Drücke den König an den Rand und setze matt.
+977|Nicht ganz. Versuch es noch einmal!
+978|Gut! Weiter so.
+979|Richtig! Schön gemacht.
+980|Schachmatt! Schön gemacht.
+981|‹ Alle Lektionen
+982|Aufgabe {1}
+983|Nächste Aufgabe
+984|Nächste Lektion: {1}
+985|Weiter mit Schachaufgaben
+986|Aufgabe neu starten
+987|Tipp zeigen
+988|Tipp: {1}
+989|Finde das Feld
+990|Benenne das Feld
+991|Ein Feld wird angezeigt. Klicke es so schnell wie möglich auf dem Brett an. Du hast 30 Sekunden.
+992|Ein Feld leuchtet auf. Wähle so schnell wie möglich den richtigen Namen. Du hast 30 Sekunden.
+993|Brett aus Sicht von Schwarz
+994|{1} richtig
+995|· {1} falsch
+996|und {1} falsch.
+997|Nochmal spielen
+998|Starten
+999|Dein Rekord: {1}
+1000|Blindschach
+1001|Spiele, ohne die Figuren zu sehen. Schalte in einer Partie unter dem Brett "Figuren ausblenden" ein oder beginne hier gegen den Computer.
+1002|Blindschach gegen den Computer
+1003|Figuren ausblenden (Blindschach)
+1004|Blindschach: Figuren in meinen Partien ausblenden
+1005|Studien
+1006|Schreibe eigene Notizen: Varianten aufnehmen, Züge kommentieren und Pfeile zeichnen. Teile die Studie per Link oder halte sie privat.
+1007|Neue Studie
+1008|um eigene Studien zu erstellen.
+1009|Meine Studien
+1010|Geteilte Studien
+1011|Du hast noch keine Studien.
+1012|Noch niemand hat eine Studie geteilt.
+1013|geteilt
+1014|Studie wird geladen…
+1015|Die Studie gibt es nicht
+1016|Zu den Studien
+1017|Mach einen Zug auf dem Brett, um zu beginnen.
+1018|Name des Kapitels
+1019|Startstellung (FEN), optional
+1020|Züge oder PGN zum Start, optional (z. B. 1. e4 e5 2. Nf3)
+1021|Ungültiger FEN.
+1022|Die Züge konnten nicht gelesen werden.
+1023|Eine Studie kann höchstens 64 Kapitel haben.
+1024|Kapitel hinzufügen
+1025|Kapitel {1}
+1026|Neues Kapitel
+1027|Die Engine rechnet…
+1028|Schachmatt
+1029|Kommentar zum Zug…
+1030|‹ Alle Studien
+1031|Von
+1032|Speichert…
+1033|Gespeichert
+1034|Anfang
+1035|Engine an
+1036|Engine aus
+1037|Rechtsklick und ziehen, um Pfeile zu zeichnen; Rechtsklick auf ein Feld markiert es.
+1038|Zug und Rest löschen
+1039|Zur Hauptvariante machen
+1040|Kapitel löschen
+1041|Kapitel löschen?
+1042|Studie teilen (alle mit dem Link können sie sehen)
+1043|Link kopiert
+1044|Studie löschen
+1045|Die ganze Studie löschen? Das lässt sich nicht rückgängig machen.
+1046|Neu im Forum
+1047|Noch keine Themen. Starte das erste!
+1048|Forum
+1049|Diskutiere Eröffnungen, zeige deine Partien und stelle Fragen.
+1050|Zum Forum
+1051|Blogs
+1052|Lies, was andere über ihre Partien schreiben, oder schreib selbst.
+1053|Blogs lesen
+1054|Wochenliga
+1055|Spiele gewertete Partien, sammle Punkte und steige jede Woche eine Division auf.
+1056|Deine Gruppe
+1057|Herausforderungen
+1058|Tägliche und monatliche Aufgaben, die Sterne bringen.
+1059|Herausforderungen ansehen
+1060|Vereinsliga
+1061|Die Tabelle der Vereine: Mannschaftskämpfe im Monat bringen Punkte.
+1062|Tabelle ansehen
+1063|Simultanvorstellungen
+1064|Ein Spieler gegen viele gleichzeitig. Veranstalte eine eigene oder fordere einen stärkeren Spieler heraus.
+1065|Zu den Simultanvorstellungen
+1066|Geteilte Notizen mit Varianten, Kommentaren und Pfeilen.
+1067|Studien ansehen
+1068|Spieler, denen du folgst
+1069|Sieh, wer gerade spielt, und schau direkt zu.
+1070|Liste zeigen
+1071|Angeheftet
+1072|Gesperrt
+1073|{1} Themen · {2} Beiträge
+1074|Beiträge
+1075|Seid nett zueinander. Beiträge, die gegen die Regeln verstoßen, werden gelöscht.
+1076|Titel
+1077|Schreib deinen Beitrag… Füge einen Link zu einer Partie ein, um sie zu zeigen.
+1078|Veröffentlichen
+1079|Neues Thema
+1080|Melde dich an, um zu schreiben.
+1081|Hier gibt es noch keine Themen.
+1082|Schreib eine Antwort…
+1083|Lösen
+1084|Entsperren
+1085|Sperren
+1086|Das ganze Thema löschen?
+1087|Thema löschen
+1088|Beitrag löschen?
+1089|Das Thema ist gesperrt.
+1090|Antworten
+1091|Melde dich an, um zu antworten.
+1092|Das Thema gibt es nicht
+1093|Spieler schreiben über ihre Partien, Eröffnungen und Fortschritte.
+1094|Beitrag schreiben
+1095|Noch keine Beiträge. Sei der Erste!
+1096|{1} · {2} · {3} Likes · {4} Kommentare{5}
+1097|· mit Partie
+1098|Link zu einer Partie (optional), z. B. aus Meine Partien
+1099|Schreib über die Partie: Was ist passiert, was hast du gedacht, was hast du gelernt?
+1100|Neuer Blogbeitrag
+1101|‹ Blogs
+1102|‹ Forum
+1103|Gefällt mir
+1104|Gefällt dir
+1105|Kommentare ({1})
+1106|Schreib einen Kommentar…
+1107|Kommentieren
+1108|Melde dich an, um zu kommentieren.
+1109|Der Beitrag existiert nicht
+1110|um mitzumachen.
+1111|Gewertete Partien bringen 2 Punkte für einen Sieg und 1 für Remis. Am Wochenende steigen die besten {1} jeder Gruppe auf und die letzten {2} ab. Die Woche endet in {3}.
+1112|{1}-Liga
+1113|Du bist diese Woche noch in keiner Gruppe. Spiele eine gewertete Partie, dann wirst du einer Gruppe zugeteilt in der
+1114|Liga.
+1115|Gewertete Partie spielen
+1116|Bronze
+1117|Silber
+1118|Platin
+1119|Diamant
+1120|Melde dich an, um deine Herausforderungen zu sehen.
+1121|{1} Neue in {2}.
+1122|{1} von {2} · Belohnung {3} {4}
+1123|Stern
+1124|Sterne
+1125|{1} Sterne
+1126|Heutige Herausforderungen
+1127|Drei neue Aufgaben jeden Tag.
+1128|Herausforderungen des Monats
+1129|Größere Aufgaben für den ganzen Monat. Wer eine schafft, erhält den Erfolg Herausforderer des Monats.
+1130|Spiele {1} gewertete Partien
+1131|Gewinne {1} gewertete Partien
+1132|Löse {1} Schachaufgaben
+1133|Gewinne eine Partie mit Schwarz
+1134|Gewinne eine Partie durch Schachmatt
+1135|Gewinne eine Blitzpartie
+1136|Spiele eine Partie in einer Schachvariante
+1137|Spiele eine Partie mit mindestens 80 Genauigkeit
+1138|Spiele {1} Turnierpartien
+1139|Gewinne {1} Partien mit Schwarz
+1140|Gewinne {1} Partien durch Schachmatt
+1141|Spiele {1} Partien in Schachvarianten
+1142|Spiele {1} Partien mit mindestens 80 Genauigkeit
+1143|Herausforderung geschafft: {1} (+{2} Sterne)
+1144|Vereinsliga {1}
+1145|Jeder Mannschaftskampf zwischen zwei Vereinen bringt dem Sieger 2 Punkte und bei Unentschieden je 1. Der Verein, der am Monatsende führt, wird Ligameister, und alle Mitglieder erhalten den Erfolg Ligameister. Der Monat endet in {1}.
+1146|Spiele
+1147|Brettpunkte
+1148|Diesen Monat wurden noch keine Mannschaftskämpfe gespielt. Vereinsleiter fordern andere Vereine auf der Vereinsseite heraus.
+1149|Letzte Mannschaftskämpfe
+1150|Frühere Ligameister
+1151|Zu den Vereinen
+1152|{1} hat die Vereinsliga {2} gewonnen!
+1153|Name der Simultanvorstellung
+1154|In einer Simultanvorstellung spielt eine Person gegen viele gleichzeitig und hat immer Weiß. Die Partien sind ungewertet. Der Gastgeber startet, wenn alle angemeldet sind.
+1155|Gerade keine Simultanvorstellungen.
+1156|Eigene Simultanvorstellung veranstalten
+1157|Simultanvorstellung erstellen
+1158|{1}s Simultanvorstellung
+1159|Anmeldung offen
+1160|‹ Simultanvorstellungen
+1161|Gastgeber:
+1162|Starten ({1} Spieler)
+1163|Absagen
+1164|Ergebnis {1}
+1165|Gastgeber am Zug
+1166|Spieler am Zug
+1167|Wartet
+1168|Klicke auf ein Brett, um dort zu spielen. Alle deine Partien findest du auch unter "Laufende Partien".
+1169|Die Simultanvorstellung gibt es nicht
+1170|Die Simultanvorstellung gibt es nicht.
+1171|Du hast bereits eine laufende Simultanvorstellung.
+1172|{1} veranstaltet eine Simultanvorstellung: {2}
+1173|Die Simultanvorstellung hat schon begonnen.
+1174|Du veranstaltest die Simultanvorstellung selbst.
+1175|Die Simultanvorstellung ist voll (30 Spieler).
+1176|Nur der Gastgeber kann das tun.
+1177|Keiner der Teilnehmer ist gerade online.
+1178|Du musst online sein.
+1179|Die Simultanvorstellung ist vorbei: {1} von {2} Punkten.
+1180|Zuschauen
+1181|· spielt gerade
+1182|· online
+1183|Melde dich an, um Spielern zu folgen.
+1184|Du bekommst eine Benachrichtigung, wenn jemand, dem du folgst, eine Partie beginnt. Folge einem Spieler über sein Profil.
+1185|Du folgst noch niemandem.
+1186|Folgen
+1187|Folgst du
+1188|{1} folgt dir jetzt.
+1189|{1} spielt jetzt gegen {2} ({3}).
+1190|Du kannst diesem Spieler nicht folgen.
+1191|Blog
+1192|Wochenliga
+1193|{1} Sterne · {2} Follower
+1194|Die besten acht aus dem Wochenturnier treffen sich in einem Schweizer System über drei Runden. Beginn {1}.
+1195|Zum Finale
+1196|Wochenfinale: {1}
+1197|Du hast dich für das Wochenfinale morgen qualifiziert!
+1198|Gewertete Partien bringen Punkte. Jede Woche steigen die Besten eine Division auf, von Bronze bis Meister.
+1199|Meine Gruppe
+1200|Neu im Schach? Kurze Lektionen mit Aufgaben am Brett führen dich von den Gangarten bis zu Taktik und Endspiel.
+1201|Jetzt lernen
+1202|Partieübersicht: Die Engine geht die Partie durch…
+1203|Keine Kurzübersicht für diese Partie. Analysiere sie, um alle Züge zu sehen.
+1204|Partieübersicht
+1205|Deine Genauigkeit
+1206|Gegner
+1207|Dein bester Zug:
+1208|Dein größter Fehler:
+1209|– besser war {1}
+1210|Keine großen Fehler. Gut gespielt!
+1211|Figuren
+1212|Klassisch
+1213|Elfenbein und Ebenholz
+1214|Rot und Gold
+1215|Silber und Schiefer
+1216|Holz
+1217|Ebenholz
+1218|Rosenholz
+1219|Weißer Marmor
+1220|Schiefer
+1221|Eis
+1222|Weinrot
+1223|Betrugsanalyse
+1224|Die Züge der Spieler werden in analysierten gewerteten Partien (den letzten 25) mit der Engine verglichen. Die Punktzahl kombiniert Genauigkeit, Anteil an Engine-Zügen und Überraschungssiege gegen Stärkere. Über 60 wird automatisch markiert. Es ist ein Hinweis zur Prüfung, kein Beweis.
+1225|Engine-Züge
+1226|Über 92
+1227|Überraschungen
+1228|Keine analysierten Partien in den letzten 30 Tagen.
+1229|Betrugsanalyse {1}/100: Genauigkeit {2}, Engine-Züge {3}, {4} Überraschungen in {5} Partien
+1230|Sicherungskopien
+1231|Eine Kopie der gesamten Datenbank wird einmal täglich automatisch in {1} gespeichert. Die sieben neuesten werden behalten. Lade ab und zu eine Kopie herunter und bewahre sie auf deinem eigenen Computer auf.
+1232|Turso (Tabelle backups)
+1233|dem Ordner data/backups
+1234|Noch keine Kopien.
+1235|Herunterladen
+1236|Jetzt sichern
+1237|Datenbank jetzt herunterladen
+1238|Die Sicherungskopie gibt es nicht.
+1239|Nur für Administratoren.
+1240|Die Studie gibt es nicht oder sie ist privat.
+1241|Du hast bereits 200 Studien.
+1242|Die Studie konnte nicht gespeichert werden.
+1243|Die Studie gibt es nicht.
+1244|Die Studie ist zu groß oder fehlerhaft.
+1245|Du steigst in die {1}-Liga auf!
+1246|Du steigst in die {1}-Liga ab.
+1247|Allgemein
+1248|Sprich über alles, was mit Schach zu tun hat.
+1249|Theorie, Fallen und Lieblingsvarianten.
+1250|Zeig deine Partie
+1251|Teile eine Partie und bekomme Kommentare.
+1252|Hilfe und Fragen
+1253|Anfängerfragen und Regeln.
+1254|Vereine und Teams
+1255|Finde einen Verein oder fordere andere Teams heraus.
+1256|Über die Seite
+1257|Vorschläge, Fehler und Neuigkeiten.
+1258|Die Kategorie gibt es nicht.
+1259|Der Titel muss mindestens vier Zeichen haben.
+1260|Schreib etwas in den Beitrag.
+1261|Warte einen Moment, bevor du ein neues Thema startest.
+1262|Das Thema gibt es nicht.
+1263|Du schreibst sehr schnell. Warte einen Moment.
+1264|{1} hat im Thema "{2}" geantwortet
+1265|Der Beitrag existiert nicht.
+1266|Du kannst nur deine eigenen Beiträge löschen.
+1267|Du kannst nur deine eigenen Themen löschen.
+1268|Schreib mindestens ein paar Sätze.
+1269|Die Partie gibt es nicht. Füge den Link zur Analyseseite der Partie ein.
+1270|Warte einen Moment, bevor du erneut veröffentlichst.
+1271|{1} hat einen neuen Blogbeitrag geschrieben: {2}
+1272|{1} hat "{2}" kommentiert
+1273|Schreib einen Kommentar.
+1274|Warte einen Moment.
+1275|Finalist
+1276|Qualifiziere dich für das Wochenfinale
+1277|Sieger des Wochenfinales
+1278|Gewinne das Wochenfinale
+1279|Gruppensieger
+1280|Gewinne deine Gruppe in der Wochenliga
+1281|Aufgestiegen
+1282|Steige in der Wochenliga eine Division auf
+1283|Meisterliga
+1284|Erreiche die höchste Division der Wochenliga
+1285|Sternensammler
+1286|Sammle 10 Sterne aus Herausforderungen
+1287|Sternenhimmel
+1288|Sammle 100 Sterne aus Herausforderungen
+1289|Herausforderer des Monats
+1290|Schaffe eine Monatsherausforderung
+1291|Ligameister
+1292|Gewinne mit deinem Verein die Vereinsliga
+1293|Lektionen
+1294|Lerne die Grundlagen Schritt für Schritt: Figuren, Matt, Taktik, Eröffnung und Endspiel.
+1295|Finde Felder schnell und spiele Blindschach.
+1296|Nimm eigene Varianten mit Kommentaren und Pfeilen auf und teile sie.
+1297|Verhindert die Mattdrohung des Gegners.

@@ -10,6 +10,9 @@ const { Chess } = require('chess.js');
 const { DatabaseSync } = require('node:sqlite');
 const { make960, random960Fen } = require('./public/js/chess960.js');
 const Chess960 = make960(Chess);
+const { chessFor, VARIANTS } = require('./public/js/variants.js');
+const VARIANT_KEYS = Object.keys(VARIANTS); // crazyhouse, koth, 3check, atomic – varje variant har en egen rating
+const vcol = (v) => 'v_' + v.replace(/\W/g, '');
 
 const PORT = Number(process.env.PORT) || 3000;
 const START_RATING = 1200;
@@ -83,9 +86,26 @@ const SCHEMA = `
     moves TEXT NOT NULL DEFAULT '', days INTEGER NOT NULL, status TEXT NOT NULL, result TEXT, reason TEXT, draw_offer TEXT,
     last_move_at INTEGER NOT NULL, created_at INTEGER NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS studies (id TEXT PRIMARY KEY, owner_id INTEGER NOT NULL, owner_name TEXT, title TEXT NOT NULL, data TEXT NOT NULL, public INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);
+  CREATE TABLE IF NOT EXISTS league (week TEXT NOT NULL, user_id INTEGER NOT NULL, tier INTEGER NOT NULL, grp INTEGER NOT NULL, points INTEGER NOT NULL DEFAULT 0, games INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (week, user_id));
+  CREATE TABLE IF NOT EXISTS league_tier (user_id INTEGER PRIMARY KEY, tier INTEGER NOT NULL);
+  CREATE TABLE IF NOT EXISTS challenge_claims (user_id INTEGER NOT NULL, key TEXT NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY (user_id, key));
+  CREATE TABLE IF NOT EXISTS puzzle_log (user_id INTEGER NOT NULL, solved INTEGER NOT NULL, created_at INTEGER NOT NULL);
+  CREATE INDEX IF NOT EXISTS puzzle_log_user ON puzzle_log(user_id, created_at);
+  CREATE TABLE IF NOT EXISTS club_match_results (tournament_id TEXT PRIMARY KEY, club_a TEXT, club_b TEXT, name_a TEXT, name_b TEXT, score_a REAL, score_b REAL, finished_at INTEGER NOT NULL);
+  CREATE TABLE IF NOT EXISTS club_league_champions (month TEXT PRIMARY KEY, club_id TEXT, name TEXT, points INTEGER);
+  CREATE TABLE IF NOT EXISTS final_players (tournament_id TEXT NOT NULL, user_id INTEGER NOT NULL, PRIMARY KEY (tournament_id, user_id));
+  CREATE TABLE IF NOT EXISTS forum_threads (id TEXT PRIMARY KEY, cat TEXT NOT NULL, title TEXT NOT NULL, user_id INTEGER, username TEXT, created_at INTEGER NOT NULL, last_at INTEGER NOT NULL, posts INTEGER NOT NULL DEFAULT 0, pinned INTEGER NOT NULL DEFAULT 0, locked INTEGER NOT NULL DEFAULT 0);
+  CREATE TABLE IF NOT EXISTS forum_posts (id TEXT PRIMARY KEY, thread_id TEXT NOT NULL, user_id INTEGER, username TEXT, text TEXT NOT NULL, created_at INTEGER NOT NULL);
+  CREATE INDEX IF NOT EXISTS forum_posts_thread ON forum_posts(thread_id, created_at);
+  CREATE TABLE IF NOT EXISTS blog_posts (id TEXT PRIMARY KEY, user_id INTEGER, username TEXT, title TEXT NOT NULL, body TEXT NOT NULL, game_id TEXT, created_at INTEGER NOT NULL, likes INTEGER NOT NULL DEFAULT 0);
+  CREATE TABLE IF NOT EXISTS blog_comments (id TEXT PRIMARY KEY, post_id TEXT NOT NULL, user_id INTEGER, username TEXT, text TEXT NOT NULL, created_at INTEGER NOT NULL);
+  CREATE TABLE IF NOT EXISTS blog_likes (post_id TEXT NOT NULL, user_id INTEGER NOT NULL, PRIMARY KEY (post_id, user_id));
+  CREATE TABLE IF NOT EXISTS follows (follower_id INTEGER NOT NULL, followee_id INTEGER NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY (follower_id, followee_id));
 `;
 const TABLES = ['users', 'sessions', 'games', 'friendships', 'tournaments', 'tournament_players', 'achievements', 'seasons', 'clubs', 'club_members',
-  'reports', 'blocks', 'flags', 'corr_games', 'migrations', 'messages', 'notifications'];
+  'reports', 'blocks', 'flags', 'corr_games', 'migrations', 'messages', 'notifications', 'studies', 'league', 'league_tier', 'challenge_claims', 'puzzle_log',
+  'club_match_results', 'club_league_champions', 'final_players', 'forum_threads', 'forum_posts', 'blog_posts', 'blog_comments', 'blog_likes', 'follows'];
 const CLASSES = ['bullet', 'blitz', 'rapid'];
 const EXTRA_COLUMNS = [['games', 'tournament_id TEXT'], ['games', 'white_acc REAL'], ['games', 'black_acc REAL'], ['games', 'quality REAL'],
   ['users', `peak INTEGER NOT NULL DEFAULT ${START_RATING}`], ['users', 'trophies INTEGER NOT NULL DEFAULT 0'],
@@ -97,7 +117,9 @@ const EXTRA_COLUMNS = [['games', 'tournament_id TEXT'], ['games', 'white_acc REA
   ['games', 'variant TEXT'], ['games', 'start_fen TEXT'], ['games', 'acc_phases TEXT'], ['tournaments', 'club_a TEXT'], ['tournaments', 'club_b TEXT'],
   ['users', 'crown_until INTEGER NOT NULL DEFAULT 0'], ['users', 'weekly_wins INTEGER NOT NULL DEFAULT 0'], ['tournaments', 'weekly INTEGER NOT NULL DEFAULT 0'],
   ['tournaments', "format TEXT NOT NULL DEFAULT 'arena'"], ['tournaments', 'rounds INTEGER NOT NULL DEFAULT 0'], ['tournaments', 'round INTEGER NOT NULL DEFAULT 0'],
-  ['tournament_players', 'out INTEGER NOT NULL DEFAULT 0']];
+  ['tournament_players', 'out INTEGER NOT NULL DEFAULT 0'],
+  ['users', 'stars INTEGER NOT NULL DEFAULT 0'], ['games', 'analysis TEXT'], ['games', 't1_w REAL'], ['games', 't1_b REAL'], ['tournaments', 'final INTEGER NOT NULL DEFAULT 0'],
+  ...VARIANT_KEYS.flatMap((v) => [['users', `${vcol(v)} INTEGER NOT NULL DEFAULT 0`], ['users', `${vcol(v)}_g INTEGER NOT NULL DEFAULT 0`]])];
 db.exec(SCHEMA);
 for (const [table, col] of EXTRA_COLUMNS) {
   try { db.exec(`ALTER TABLE ${table} ADD COLUMN ${col}`); } catch { /* kolumnen finns redan */ }
@@ -210,6 +232,10 @@ const setStart = mirrored('UPDATE users SET rating = ?, peak = ?, country = ? WH
 const setAvatar = mirrored('UPDATE users SET avatar = ?, avatar_v = ? WHERE id = ?');
 const setVariant = mirrored('UPDATE games SET variant = ?, start_fen = ? WHERE id = ?');
 const setPhases = mirrored('UPDATE games SET acc_phases = ? WHERE id = ?');
+const setAnalysis = mirrored('UPDATE games SET analysis = ?, t1_w = ?, t1_b = ? WHERE id = ?');
+const updateVariant = Object.fromEntries(VARIANT_KEYS.map((v) => [v, mirrored(`UPDATE users SET ${vcol(v)} = ?, ${vcol(v)}_g = ${vcol(v)}_g + 1 WHERE id = ?`)]));
+// Variantrating: börjar på spelarens vanliga rating första gången.
+const variantRating = (u, v) => (u[vcol(v) + '_g'] > 0 ? u[vcol(v)] : u.rating);
 const avatarUrl = (u) => (u.avatar_v ? `/api/avatar/${encodeURIComponent(u.username)}?v=${u.avatar_v}` : null);
 const shownRating = (rating, games) => (games < PLACEMENT_GAMES ? '?' : rating);
 const updateClass = Object.fromEntries(CLASSES.map((k) => [k, mirrored(`UPDATE users SET r_${k} = ?1, g_${k} = g_${k} + 1, rating = ?2, peak = MAX(peak, ?1),
@@ -302,11 +328,13 @@ function elo(ra, rb, score, gamesPlayed) {
   return Math.round(ra + k * (score - expected));
 }
 
-function buildPgn(chess, white, black, result, tc, startFen = null) {
-  if (startFen) { // Chess960: dragen skrivs ut direkt, eftersom chess.js inte kan spela upp 960-rockader
+function buildPgn(chess, white, black, result, tc, startFen = null, variant = null) {
+  if (startFen || variant) { // Chess960: dragen skrivs ut direkt, eftersom chess.js inte kan spela upp 960-rockader
     const sans = chess.history();
     const body = sans.map((s, i) => (i % 2 === 0 ? `${i / 2 + 1}. ` : '') + s).join(' ');
-    return [['Event', 'Schack Online'], ['Variant', 'Chess960'], ['White', white.name], ['Black', black.name], ['Result', result], ['SetUp', '1'], ['FEN', startFen], ['TimeControl', tc]]
+    const head = [['Event', 'Schack Online'], ['Variant', variant && VARIANTS[variant] ? VARIANTS[variant].name : 'Chess960'], ['White', white.name], ['Black', black.name], ['Result', result]];
+    if (startFen) head.push(['SetUp', '1'], ['FEN', startFen]);
+    return [...head, ['TimeControl', tc]]
       .map(([k, v]) => `[${k} "${v}"]`).join('\n') + `\n\n${body} ${result}`;
   }
   const c = new Chess();
@@ -397,14 +425,14 @@ app.get('/api/users/:username', (req, res) => {
   if (!u) return res.status(404).json({ error: 'Det finns ingen spelare med det namnet.' });
   const games = q.profileGames.all(u.id).map(({ moves, ...g }) => {
     const sans = moves ? moves.split(' ') : [];
-    return { ...g, plies: sans.length, opening: g.variant === '960' ? [] : sans.slice(0, 16) };
+    return { ...g, plies: sans.length, opening: g.variant ? [] : sans.slice(0, 16) };
   });
   let friend = null;
   if (req.user && req.user.id !== u.id) {
     const f = q.friendship.get(req.user.id, u.id);
     friend = !f ? 'none' : f.status === 'accepted' ? 'accepted' : f.user_id === req.user.id ? 'sent' : 'incoming';
   }
-  res.json({ user: { ...publicUser(u), created_at: u.created_at, online: sockets.has(u.id), playing: activeGame.has(u.id), ...features.profileExtra(u, req.user) }, games, friend });
+  res.json({ user: { ...publicUser(u), created_at: u.created_at, online: sockets.has(u.id), playing: activeGame.has(u.id), ...features.profileExtra(u, req.user), ...features3.profileExtra(u, req.user) }, games, friend });
 });
 app.get('/api/leaderboard', (req, res) => features.leaderboard(req, res));
 const countUsers = db.prepare('SELECT COUNT(*) AS c FROM users WHERE banned = 0');
@@ -564,6 +592,7 @@ app.post('/api/tournaments/:id/:action', (req, res) => {
     if (t.status === 'finished') return res.status(400).json({ error: 'Turneringen är slut.' });
     if (t.format !== 'arena' && t.status !== 'open') return res.status(400).json({ error: 'Turneringen har redan startat. I rundturneringar anmäler man sig före start.' });
     if (!features2.canJoin(t, req.user.id)) return res.status(403).json({ error: 'Bara medlemmar i de två klubbarna kan vara med i lagmatchen.' });
+    if (t.final && !features3.qualified(t.id, req.user.id)) return res.status(403).json({ error: 'Bara de som kvalificerade sig via veckoturneringen får spela finalen.' });
     q.tJoin.run(t.id, req.user.id);
   } else if (req.params.action === 'leave') {
     if (t.status !== 'open') return res.status(400).json({ error: 'Turneringen har redan startat.' });
@@ -588,6 +617,27 @@ app.get('/api/gotw', (req, res) => {
 const nm = (p) => path.join(__dirname, 'node_modules', p);
 app.get('/vendor/chess.js', (req, res) => res.sendFile(nm('chess.js/dist/esm/chess.js')));
 app.get('/vendor/pieces.svg', (req, res) => res.sendFile(nm('cm-chessboard/assets/pieces/standard.svg')));
+// Pjäsuppsättningar: Staunty som den är, övriga är Cburnett med nya färger (vita pjäser: fyllning och kontur, svarta: fyllning, kontur och detaljer).
+const PIECE_COLORS = {
+  elfenben: { wFill: '#f3e7cc', wLine: '#4a3426', bFill: '#3a2416', bLine: '#1c1008', bDetail: '#e9d4a8' },
+  rodguld: { wFill: '#efcd6e', wLine: '#5a3a0e', bFill: '#8c1f1f', bLine: '#3b0909', bDetail: '#f2d27c' },
+  silver: { wFill: '#eef1f4', wLine: '#39424d', bFill: '#454f5b', bLine: '#151a20', bDetail: '#d5dbe2' },
+};
+const pieceCache = new Map();
+app.get('/vendor/pieces-:set.svg', (req, res) => {
+  const set = req.params.set;
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  if (set === 'staunty') return res.sendFile(nm('cm-chessboard/assets/pieces/staunty.svg'));
+  const c = PIECE_COLORS[set];
+  if (!c) return res.sendFile(nm('cm-chessboard/assets/pieces/standard.svg'));
+  if (!pieceCache.has(set)) {
+    const src = fs.readFileSync(nm('cm-chessboard/assets/pieces/standard.svg'), 'utf8');
+    pieceCache.set(set, src.replace(/<g id="([wb])[kqrbnp]"[\s\S]*?<\/g>/g, (g, color) => (color === 'w'
+      ? g.replace(/fill="#FFFFFF"/g, `fill="${c.wFill}"`).replace(/(stroke|fill)="#000000"/g, `$1="${c.wLine}"`)
+      : g.replace(/fill="#000000"/g, `fill="${c.bFill}"`).replace(/stroke="#000000"/g, `stroke="${c.bLine}"`).replace(/stroke="#FFFFFF"/g, `stroke="${c.bDetail}"`))));
+  }
+  res.type('image/svg+xml').send(pieceCache.get(set));
+});
 app.get(/^\/vendor\/stockfish\/(stockfish-19-lite-single\.(?:js|wasm))$/, (req, res) => res.sendFile(nm('stockfish/bin/' + req.params[0])));
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 // Alla sidadresser (t.ex. /play, /review/abc) visar samma sida; klienten väljer vy utifrån adressen.
@@ -643,7 +693,8 @@ function gameState(g) {
   const clocks = { ...g.clocks };
   if (!g.over) clocks[g.chess.turn()] = Math.max(0, clocks[g.chess.turn()] - (Date.now() - g.lastTs));
   return { id: g.id, tc: g.tc, white: g.white, black: g.black, moves: g.chess.history(), turn: g.chess.turn(), clocks, drawOffer: g.drawOffer, takebackOffer: g.takebackOffer || null, over: g.over, tournament: g.tournamentId,
-    variant: g.variant || null, startFen: g.startFen || null };
+    variant: g.variant || null, startFen: g.startFen || null,
+    pockets: g.variant === 'crazyhouse' ? g.chess.pockets : undefined, checks: g.variant === '3check' ? g.chess.checks : undefined };
 }
 function broadcast(g) {
   const state = gameState(g);
@@ -699,6 +750,7 @@ function finishTournament(id) {
   const winner = q.tPlayers.all(id)[0];
   if (winner && winner.games > 0) { q.addTrophy.run(winner.id); features.award(winner.id, 'tournament_win'); if ((q.userById.get(winner.id)?.trophies || 0) >= 3) features.award(winner.id, 'trophies_3'); }
   features.tournamentFinished(t, q.tPlayers.all(id));
+  features3.tournamentFinished(q.tById.get(id), q.tPlayers.all(id));
   tReady.delete(id);
   broadcastAll({ t: 'tournament', id });
 }
@@ -760,19 +812,25 @@ function evalFen(fen) {
     sfLine = (l) => {
       const m = !l.includes('bound') && l.match(/score (cp|mate) (-?\d+)/);
       if (m) score = m[1] === 'cp' ? { cp: Number(m[2]) } : { mate: Number(m[2]) };
-      if (l.startsWith('bestmove')) { clearTimeout(timer); sfLine = null; resolve(score); }
+      if (l.startsWith('bestmove')) { clearTimeout(timer); sfLine = null; resolve({ ...score, best: l.split(' ')[1] }); }
     };
     sfEngine().stdin.write(`position fen ${fen}\ngo depth 9\n`);
   });
 }
 const winPct = (s) => (s.mate != null ? (s.mate > 0 ? 100 : 0) : 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * s.cp)) - 1));
 async function computeQuality(id, sans, startFen = null) {
-  const c = startFen ? new Chess960(startFen) : new Chess(), white = [];
+  const c = startFen ? new Chess960(startFen) : new Chess(), white = [], best = [], played = [];
   for (let i = 0; i <= sans.length; i++) {
     const s = c.moves().length ? await evalFen(c.fen()) : c.inCheck() ? { mate: 0 } : { cp: 0 };
     white.push(c.turn() === 'w' ? winPct(s) : 100 - winPct(s));
-    if (i < sans.length) c.move(sans[i]);
+    best.push(s.best && s.best !== '(none)' ? s.best : null);
+    if (i < sans.length) { const m = c.move(sans[i]); played.push(m.from + m.to + (m.promotion || '')); }
   }
+  // Hur ofta spelaren valde motorns förstahandsdrag (efter öppningen), för fuskanalysen.
+  const t1 = { w: [0, 0], b: [0, 0] };
+  for (let k = 8; k < sans.length; k++) { const side = k % 2 === 0 ? 'w' : 'b'; if (best[k]) { t1[side][1]++; if (best[k] === played[k]) t1[side][0]++; } }
+  const t1r = (x) => (x[1] >= 8 ? x[0] / x[1] : null);
+  setAnalysis.run(JSON.stringify({ wp: white.map((x) => Math.round(x * 10) / 10), best }), t1r(t1.w), t1r(t1.b), id);
   const acc = { w: [], b: [] };
   for (let k = 0; k < sans.length; k++) {
     const loss = Math.max(0, k % 2 === 0 ? white[k] - white[k + 1] : white[k + 1] - white[k]);
@@ -787,6 +845,7 @@ async function computeQuality(id, sans, startFen = null) {
   const round = (l) => (l.length ? Math.round(mean(l) * 10) / 10 : null);
   setPhases.run(JSON.stringify({ w: phases.w.map(round), b: phases.b.map(round), n: { w: phases.w.map((l) => l.length), b: phases.b.map((l) => l.length) } }), id);
   features.afterQuality(id);
+  features3.afterQuality(id);
 }
 async function runAnalysisQueue() {
   if (analysing) return;
@@ -802,20 +861,22 @@ function createGame(aId, bId, tc, tournamentId = null, fixedColors = false, vari
   const [wId, bIdd] = fixedColors || Math.random() < 0.5 ? [aId, bId] : [bId, aId];
   const k = tcClass(tc);
   const [w, b] = [q.userById.get(wId), q.userById.get(bIdd)];
+  const shownFor = (u) => (VARIANTS[variant] ? variantRating(u, variant) : shownRating(classRating(u, k), u.games));
   const [base, inc] = TIME_CONTROLS[tc] || parseTc(tc);
   const g = {
     id: crypto.randomBytes(6).toString('hex'), tc, inc: inc * 1000, variant, startFen: variant === '960' ? random960Fen() : null,
-    white: { id: w.id, name: w.username, rating: shownRating(classRating(w, k), w.games), country: w.country, avatar: avatarUrl(w), crown: w.crown_until > Date.now(), title: titleFor(w.peak, w.games) },
-    black: { id: b.id, name: b.username, rating: shownRating(classRating(b, k), b.games), country: b.country, avatar: avatarUrl(b), crown: b.crown_until > Date.now(), title: titleFor(b.peak, b.games) },
+    white: { id: w.id, name: w.username, rating: shownFor(w), country: w.country, avatar: avatarUrl(w), crown: w.crown_until > Date.now(), title: titleFor(w.peak, w.games) },
+    black: { id: b.id, name: b.username, rating: shownFor(b), country: b.country, avatar: avatarUrl(b), crown: b.crown_until > Date.now(), title: titleFor(b.peak, b.games) },
     clocks: { w: base * 1000, b: base * 1000 }, lastTs: Date.now(), drawOffer: null, over: null, timer: null, tournamentId,
     spectators: new Set(), cls: k,
   };
-  g.chess = variant === '960' ? new Chess960(g.startFen) : new Chess();
+  g.chess = chessFor(Chess, Chess960, variant, g.startFen);
   addActive(w.id, g);
   addActive(b.id, g);
   gamesById.set(g.id, g);
   scheduleFlag(g);
   broadcast(g);
+  ctx.onGameStart?.(g);
   return g;
 }
 
@@ -832,11 +893,23 @@ function endGame(g, result, reason) {
   }
   const [w, b] = [q.userById.get(g.white.id), q.userById.get(g.black.id)];
   const sw = result === '1-0' ? 1 : result === '0-1' ? 0 : 0.5;
-  if (g.variant === '960') {
+  if (VARIANTS[g.variant]) { // schackvarianter: egen rating per variant, påverkar inte den vanliga ratingen
+    const v = g.variant, [rw, rb] = [variantRating(w, v), variantRating(b, v)];
+    const nw = elo(rw, rb, sw, w[vcol(v) + '_g']), nb = elo(rb, rw, 1 - sw, b[vcol(v) + '_g']);
+    updateVariant[v].run(nw, w.id);
+    updateVariant[v].run(nb, b.id);
+    q.insertGame.run(g.id, w.id, b.id, w.username, b.username, rw, rb, nw - rw, nb - rb, result, reason, g.chess.history().join(' '),
+      buildPgn(g.chess, { name: w.username }, { name: b.username }, result, g.tc, null, v), g.tc, 0, Date.now(), g.tournamentId);
+    setVariant.run(v, null, g.id);
+    g.over = { result, reason, ratings: { w: [rw, nw], b: [rb, nb] } };
+    broadcast(g);
+    return features.afterGame(g, { w, b, sw, result, reason, rw, rb, unrated: true });
+  }
+  if (g.variant === '960' || g.simul) {
     const white = { name: w.username, rating: w.rating }, black = { name: b.username, rating: b.rating };
     q.insertGame.run(g.id, w.id, b.id, w.username, b.username, w.rating, b.rating, 0, 0, result, reason, g.chess.history().join(' '),
       buildPgn(g.chess, white, black, result, g.tc, g.startFen), g.tc, 0, Date.now(), null);
-    setVariant.run('960', g.startFen, g.id);
+    if (g.variant === '960') setVariant.run('960', g.startFen, g.id);
     g.over = { result, reason, ratings: { w: null, b: null } };
     broadcast(g);
     return features.afterGame(g, { w, b, sw, result, reason, rw: w.rating, rb: b.rating, unrated: true });
@@ -883,7 +956,7 @@ function onConnect(ws, userId) {
     switch (m.t) {
       case 'seek': { // man får söka nya partier även när man redan spelar
         if (!TIME_CONTROLS[m.tc]) return;
-        const variant = m.variant === '960' ? '960' : null, key = `${m.tc}|${variant || ''}`;
+        const variant = m.variant === '960' || VARIANTS[m.variant] ? String(m.variant) : null, key = `${m.tc}|${variant || ''}`;
         cancelSeek(userId);
         const other = seeks.get(key);
         if (other && other !== userId && sockets.get(other)?.size && !features.isBlocked(other, userId) && !features.isBlocked(userId, other)) {
@@ -906,12 +979,15 @@ function onConnect(ws, userId) {
         const left = g.clocks[color] - (now - g.lastTs);
         if (left <= 0) return; // flaggtimern avgör
         try {
-          g.chess.move({ from: String(m.from), to: String(m.to), promotion: m.promotion ? String(m.promotion) : undefined });
+          if (m.drop && g.variant === 'crazyhouse') g.chess.move({ drop: String(m.drop), to: String(m.to) });
+          else g.chess.move({ from: String(m.from), to: String(m.to), promotion: m.promotion ? String(m.promotion) : undefined });
         } catch { return broadcast(g); }
         g.clocks[color] = left + g.inc;
         g.lastTs = now;
         g.drawOffer = null;
         g.takebackOffer = null;
+        const vEnd = g.chess.variantEnd?.();
+        if (vEnd) return endGame(g, vEnd.winner === 'w' ? '1-0' : '0-1', vEnd.reason);
         if (g.chess.isCheckmate()) return endGame(g, color === 'w' ? '1-0' : '0-1', 'checkmate');
         if (g.chess.isDraw()) return endGame(g, '1/2-1/2', drawReason(g.chess));
         scheduleFlag(g);
@@ -987,6 +1063,10 @@ const ctx = {
 const features = require('./features')(ctx);
 const features2 = require('./features2')({ ...ctx, features });
 ctx.notify = features2.notify; // så att features.js kan skicka aviseringar (prestationer, korrespondens)
+const features3 = require('./features3')({ ...ctx, features, notify: features2.notify, remote, TABLES, VARIANT_KEYS, features2Match: features2.matchScore });
+ctx.onGameStart = features3.onGameStart;
+ctx.after3 = features3.afterGame;
+ctx.onPuzzle = features3.onPuzzle;
 // Engångsåtgärder på databasen. Varje åtgärd körs en enda gång; att den har körts sparas i tabellen migrations
 // (som också speglas till Turso, så att den inte körs om när webbhotellet startar om med tom lokal databas).
 function runMigrations() {
@@ -1010,6 +1090,7 @@ restoreFromRemote()
   .then(() => {
     runMigrations();
     features.boot();
+    features3.boot();
     resumeTournaments();
     const bootStart = process.uptime();
     server.listen(PORT, () => console.log(`Schack Online körs på port ${PORT} (uppstart ${bootStart.toFixed(1)} s)${process.env.PORT ? '' : ` – http://schackonline.localhost:${PORT}`}`));

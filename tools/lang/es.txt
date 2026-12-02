@@ -780,3 +780,440 @@
 858|{1} partidas en {2} días durante el último año.
 859|Marcador
 860|Esperando a que el otro club acepte el desafío.
+861|el peón
+862|el caballo
+863|el alfil
+864|la torre
+865|la dama
+866|el rey
+867|El peón
+868|El caballo
+869|El alfil
+870|La torre
+871|La dama
+872|El rey
+873|un peón
+874|un caballo
+875|un alfil
+876|una torre
+877|una dama
+878|una pieza
+879|dos peones
+880|mucho material
+881|{1} en {2}
+882|{1} y {2}
+883|mate en {1}
+884|recibe mate en {1}
+885|¡Jaque mate!
+886|Lleva a mate en {1}: {2} {3}
+887|Lleva a mate en {1}.
+888|Un sacrificio: {1} puede ser capturado, pero compensa para {2}.
+889|Captura {1} en {2}, que estaba sin defensa.
+890|Captura {1} con una pieza más barata y gana material.
+891|Gana {1}: {2} {3}
+892|{1} hace una horquilla a {2}.
+893|Salva {1}, que estaba amenazado.
+894|Defiende {1}, que estaba amenazado.
+895|El rey se pone a salvo y las torres quedan conectadas.
+896|El peón corona en {1}.
+897|Jaque – {1} debe ocuparse primero del rey.
+898|Desarrolla {1} a una casilla activa.
+899|Ocupa el centro con el peón.
+900|La única jugada que mantiene la posición: las demás son claramente peores.
+901|Ahora {1} puede dar mate de inmediato con {2}.
+902|Ahora {1} tiene mate en {2}: {3}
+903|Ahora {1} tiene mate en {2}.
+904|{1} en {2} está sin defensa y se captura con {3}.
+905|{1} en {2} puede capturarse con {3} y pierdes material.
+906|La jugada no hace nada contra la amenaza a {1} en {2}, que se captura con {3}.
+907|La jugada deja {1} en {2} sin protección: {3} lo gana.
+908|Tras {1}, {2} hace una horquilla a {3}.
+909|{1} es jaque, y tras {2} pierdes {3}.
+910|Tras {1} pierdes {2}.
+911|Te perdiste un mate en {1}: {2}
+912|Te perdiste un mate en {1}.
+913|{1} habría capturado {2}, que estaba sin defensa.
+914|Con {1} habrías ganado {2}.
+915|La posición empeora de {1} a {2} (desde el punto de vista de {3}).
+916|El rey queda más expuesto y ya no puede enrocar.
+917|Las jugadas de peón no se pueden deshacer y pueden debilitar las casillas cercanas.
+918|Sacar la dama pronto permite que el rival la persiga ganando tiempos.
+919|No había otra jugada legal.
+920|Una jugada teórica conocida que juegan los jugadores fuertes en esta apertura.
+921|Tres jaques
+922|Ajedrez atómico
+923|Las piezas que capturas van a tu bolsillo y puedes colocarlas en el tablero como tuyas en lugar de mover.
+924|Ajedrez normal, pero también ganas si tu rey llega a una de las cuatro casillas centrales.
+925|Ajedrez normal, pero gana quien dé jaque tres veces primero.
+926|Cada captura explota: desaparecen todas las piezas salvo los peones alrededor de la casilla. Haz explotar al rey para ganar.
+927|{1} Puntuación propia para la variante.
+928|· jaques: blancas {1}/3, negras {2}/3
+929|Colocar
+930|el rey explotó
+931|tres jaques
+932|el rey llegó al centro
+933|El análisis con motor solo está disponible para ajedrez normal y Chess960. Recorre la partida con las flechas.
+934|Aprende
+935|Comunidad
+936|Aprende ajedrez
+937|Lecciones cortas con tareas en el tablero. Empieza desde el principio si eres nuevo, o salta directamente a lo que quieras practicar.
+938|Lección {1}
+939|{1} de {2} tareas hechas
+940|Repasar
+941|Continuar
+942|Empezar
+943|Visión del tablero
+944|Aprende los nombres de las casillas y visualiza el tablero sin mirar.
+945|Practicar visión
+946|La lección no existe
+947|A las lecciones
+948|Cómo se mueven las piezas
+949|Cada pieza se mueve a su manera. Captura la pieza negra en cada tarea.
+950|La torre se mueve en línea recta hacia delante, atrás y a los lados, tan lejos como quiera. Captura el peón.
+951|El alfil se mueve en diagonal y siempre se queda en el mismo color. Captura el peón.
+952|La dama es la más fuerte: se mueve como la torre y el alfil. Captura el peón.
+953|El caballo salta en forma de L: dos pasos en una dirección y uno al lado. Puede saltar sobre otras piezas. Captura el peón.
+954|El rey se mueve una casilla en cualquier dirección. Captura el peón.
+955|El peón avanza recto pero captura en diagonal hacia delante. Captura el caballo.
+956|Jaque y mate
+957|Jaque significa que el rey está atacado. Si no puede escapar es mate y la partida termina. Encuentra mate en una.
+958|El rey está encerrado tras sus propios peones. Da mate en la última fila.
+959|El rey y la dama colaboran. Da mate.
+960|El rey está rodeado por sus propias piezas. El caballo puede dar mate de la coz.
+961|El punto débil f7 solo lo defiende el rey. Da mate.
+962|La táctica son secuencias cortas de jugadas que ganan material. Aquí tienes los patrones más comunes.
+963|Horquilla: una pieza ataca dos cosas a la vez. Da jaque y ataca la torre al mismo tiempo.
+964|Clavada: el caballo no puede moverse porque el rey quedaría en jaque. Clávalo con el alfil.
+965|Ensartada: ataca al rey para que tenga que moverse y luego captura la dama que está detrás.
+966|Jaque a la descubierta: mueve el alfil para que la torre dé jaque y captura algo a la vez.
+967|Fundamentos de la apertura
+968|En la apertura quieres ocupar el centro, desarrollar las piezas y poner al rey a salvo.
+969|Ocupa el centro con un peón.
+970|Desarrolla un caballo hacia el centro.
+971|Desarrolla el alfil a una casilla activa.
+972|Enroca corto: el rey se pone a salvo y la torre entra en juego. Mueve el rey dos casillas hacia la torre.
+973|Con pocas piezas, se trata de coronar un peón y dar mate con poco material.
+974|Un peón que llega a la última fila corona. Conviértelo en dama.
+975|Dama y rey contra rey solo. Da mate.
+976|Torre y rey contra rey solo: empuja al rey al borde y da mate.
+977|No del todo. ¡Inténtalo de nuevo!
+978|¡Bien! Sigue.
+979|¡Correcto! Bien hecho.
+980|¡Jaque mate! Bien hecho.
+981|‹ Todas las lecciones
+982|Tarea {1}
+983|Siguiente tarea
+984|Siguiente lección: {1}
+985|Continuar con problemas
+986|Reiniciar la tarea
+987|Ver pista
+988|Pista: {1}
+989|Encuentra la casilla
+990|Nombra la casilla
+991|Se muestra una casilla. Haz clic en ella en el tablero lo más rápido que puedas. Tienes 30 segundos.
+992|Se ilumina una casilla. Elige el nombre correcto lo más rápido que puedas. Tienes 30 segundos.
+993|Ver el tablero desde las negras
+994|{1} aciertos
+995|· {1} fallos
+996|y {1} fallos.
+997|Jugar de nuevo
+998|Empezar
+999|Tu récord: {1}
+1000|Ajedrez a ciegas
+1001|Juega sin ver las piezas. Activa "Ocultar las piezas" bajo el tablero en una partida, o empieza aquí contra el ordenador.
+1002|A ciegas contra el ordenador
+1003|Ocultar las piezas (a ciegas)
+1004|A ciegas: ocultar las piezas en mis partidas
+1005|Estudios
+1006|Escribe tus propias notas: graba variantes, comenta jugadas y dibuja flechas. Comparte el estudio con un enlace o mantenlo privado.
+1007|Nuevo estudio
+1008|para crear tus propios estudios.
+1009|Mis estudios
+1010|Estudios compartidos
+1011|Aún no tienes estudios.
+1012|Nadie ha compartido un estudio todavía.
+1013|compartido
+1014|Cargando el estudio…
+1015|El estudio no existe
+1016|A los estudios
+1017|Haz una jugada en el tablero para empezar.
+1018|Nombre del capítulo
+1019|Posición inicial (FEN), opcional
+1020|Jugadas o PGN para empezar, opcional (p. ej. 1. e4 e5 2. Nf3)
+1021|FEN no válido.
+1022|No se pudieron leer las jugadas.
+1023|Un estudio puede tener como máximo 64 capítulos.
+1024|Añadir capítulo
+1025|Capítulo {1}
+1026|Nuevo capítulo
+1027|El motor está pensando…
+1028|Jaque mate
+1029|Comentario a la jugada…
+1030|‹ Todos los estudios
+1031|Por
+1032|Guardando…
+1033|Guardado
+1034|Inicio
+1035|Motor activado
+1036|Motor desactivado
+1037|Haz clic derecho y arrastra para dibujar flechas; clic derecho en una casilla para marcarla.
+1038|Borrar la jugada y el resto
+1039|Convertir en línea principal
+1040|Borrar capítulo
+1041|¿Borrar el capítulo?
+1042|Compartir el estudio (cualquiera con el enlace puede verlo)
+1043|Enlace copiado
+1044|Borrar el estudio
+1045|¿Borrar todo el estudio? No se puede deshacer.
+1046|Lo último en el foro
+1047|Aún no hay hilos. ¡Empieza el primero!
+1048|Foro
+1049|Habla de aperturas, enseña tus partidas y haz preguntas.
+1050|Al foro
+1051|Blogs
+1052|Lee lo que otros escriben sobre sus partidas, o escribe tú.
+1053|Leer los blogs
+1054|Liga semanal
+1055|Juega partidas puntuables, suma puntos y sube de división cada semana.
+1056|Ver tu grupo
+1057|Desafíos
+1058|Misiones diarias y mensuales que dan estrellas.
+1059|Ver los desafíos
+1060|Liga de clubes
+1061|La tabla de clubes: los partidos por equipos del mes dan puntos.
+1062|Ver la tabla
+1063|Simultáneas
+1064|Un jugador contra muchos a la vez. Organiza la tuya o enfréntate a alguien más fuerte.
+1065|A las simultáneas
+1066|Notas compartidas con variantes, comentarios y flechas.
+1067|Ver los estudios
+1068|Jugadores que sigues
+1069|Mira quién está jugando ahora y míralo al instante.
+1070|Ver la lista
+1071|Fijado
+1072|Cerrado
+1073|{1} hilos · {2} mensajes
+1074|mensajes
+1075|Sé amable con los demás. Los mensajes que incumplan las normas se borrarán.
+1076|Título
+1077|Escribe tu mensaje… Pega un enlace a una partida para mostrarla.
+1078|Publicar
+1079|Nuevo hilo
+1080|Inicia sesión para escribir.
+1081|Aún no hay hilos aquí.
+1082|Escribe una respuesta…
+1083|Desfijar
+1084|Abrir
+1085|Cerrar
+1086|¿Borrar todo el hilo?
+1087|Borrar hilo
+1088|¿Borrar el mensaje?
+1089|El hilo está cerrado.
+1090|Responder
+1091|Inicia sesión para responder.
+1092|El hilo no existe
+1093|Los jugadores escriben sobre sus partidas, aperturas y progresos.
+1094|Escribir una entrada
+1095|Aún no hay entradas. ¡Sé el primero!
+1096|{1} · {2} · {3} me gusta · {4} comentarios{5}
+1097|· con partida
+1098|Enlace a una partida (opcional), p. ej. de Mis partidas
+1099|Escribe sobre la partida: ¿qué pasó, qué pensabas, qué aprendiste?
+1100|Nueva entrada
+1101|‹ Blogs
+1102|‹ Foro
+1103|Me gusta
+1104|Te gusta
+1105|Comentarios ({1})
+1106|Escribe un comentario…
+1107|Comentar
+1108|Inicia sesión para comentar.
+1109|La entrada no existe
+1110|para participar.
+1111|Las partidas puntuables dan 2 puntos por victoria y 1 por tablas. Al acabar la semana, los {1} mejores de cada grupo suben y los {2} últimos bajan. La semana termina en {3}.
+1112|Liga {1}
+1113|Aún no estás en ningún grupo esta semana. Juega una partida puntuable y te asignaremos un grupo en la liga
+1114|.
+1115|Jugar una partida puntuable
+1116|Bronce
+1117|Plata
+1118|Platino
+1119|Diamante
+1120|Inicia sesión para ver tus desafíos.
+1121|{1} Nuevos en {2}.
+1122|{1} de {2} · recompensa {3} {4}
+1123|estrella
+1124|estrellas
+1125|{1} estrellas
+1126|Desafíos de hoy
+1127|Tres misiones nuevas cada día.
+1128|Desafíos del mes
+1129|Misiones más grandes para todo el mes. Quien complete una gana el logro Retador del mes.
+1130|Juega {1} partidas puntuables
+1131|Gana {1} partidas puntuables
+1132|Resuelve {1} problemas
+1133|Gana una partida con negras
+1134|Gana una partida por jaque mate
+1135|Gana una partida blitz
+1136|Juega una partida de una variante
+1137|Juega una partida con al menos 80 de precisión
+1138|Juega {1} partidas de torneo
+1139|Gana {1} partidas con negras
+1140|Gana {1} partidas por jaque mate
+1141|Juega {1} partidas de variantes
+1142|Juega {1} partidas con al menos 80 de precisión
+1143|Desafío completado: {1} (+{2} estrellas)
+1144|Liga de clubes {1}
+1145|Cada partido por equipos entre dos clubes da 2 puntos al ganador y 1 a cada uno en caso de empate. El club que lidere al final del mes es campeón de liga y todos sus miembros ganan el logro Campeón de liga. El mes termina en {1}.
+1146|Partidos
+1147|Puntos de tablero
+1148|Este mes no se han jugado partidos por equipos. Los líderes de los clubes desafían a otros clubes desde la página del club.
+1149|Últimos partidos por equipos
+1150|Campeones anteriores
+1151|A los clubes
+1152|¡{1} ganó la liga de clubes {2}!
+1153|Nombre de la simultánea
+1154|En una simultánea una persona juega contra muchos a la vez y siempre lleva blancas. Las partidas no puntúan. El anfitrión la inicia cuando todos se han apuntado.
+1155|No hay simultáneas ahora.
+1156|Organiza tu propia simultánea
+1157|Crear simultánea
+1158|Simultánea de {1}
+1159|Inscripción abierta
+1160|‹ Simultáneas
+1161|Anfitrión:
+1162|Empezar ({1} jugadores)
+1163|Cancelar
+1164|Resultado {1}
+1165|Turno del anfitrión
+1166|Turno del jugador
+1167|Esperando
+1168|Haz clic en un tablero para jugar allí. También encontrarás todas tus partidas en "Partidas en curso".
+1169|La simultánea no existe
+1170|La simultánea no existe.
+1171|Ya tienes una simultánea en marcha.
+1172|{1} organiza una simultánea: {2}
+1173|La simultánea ya ha empezado.
+1174|Tú organizas la simultánea.
+1175|La simultánea está llena (30 jugadores).
+1176|Solo el anfitrión puede hacerlo.
+1177|Ninguno de los participantes está conectado ahora.
+1178|Debes estar conectado.
+1179|La simultánea ha terminado: {1} de {2} puntos.
+1180|Ver
+1181|· jugando ahora
+1182|· conectado
+1183|Inicia sesión para seguir a jugadores.
+1184|Recibirás un aviso cuando alguien a quien sigues empiece una partida. Sigue a un jugador desde su perfil.
+1185|Aún no sigues a nadie.
+1186|Seguir
+1187|Siguiendo
+1188|{1} ahora te sigue.
+1189|{1} juega ahora contra {2} ({3}).
+1190|No puedes seguir a ese jugador.
+1191|Blog
+1192|Liga semanal
+1193|{1} estrellas · {2} seguidores
+1194|Los ocho mejores del torneo semanal se enfrentan en un suizo a tres rondas. Comienza {1}.
+1195|A la final
+1196|Final semanal: {1}
+1197|¡Te has clasificado para la final semanal de mañana!
+1198|Las partidas puntuables dan puntos. Cada semana los mejores suben de división, de Bronce a Maestro.
+1199|Mi grupo
+1200|¿Nuevo en el ajedrez? Lecciones cortas con tareas en el tablero te llevan desde los movimientos hasta la táctica y los finales.
+1201|Empieza a aprender
+1202|Resumen: el motor está revisando la partida…
+1203|No hay resumen rápido para esta partida. Analízala para ver todas las jugadas.
+1204|Resumen de la partida
+1205|Tu precisión
+1206|Del rival
+1207|Tu mejor jugada:
+1208|Tu mayor error:
+1209|– era mejor {1}
+1210|Sin grandes errores. ¡Bien jugado!
+1211|Piezas
+1212|Clásico
+1213|Marfil y ébano
+1214|Rojo y oro
+1215|Plata y pizarra
+1216|Madera
+1217|Ébano
+1218|Palisandro
+1219|Mármol blanco
+1220|Pizarra
+1221|Hielo
+1222|Burdeos
+1223|Análisis de trampas
+1224|Las jugadas se comparan con el motor en partidas puntuables analizadas (las 25 últimas). La puntuación combina precisión, porcentaje de jugadas de motor y sorpresas contra rivales más fuertes. Por encima de 60 se marca automáticamente. Es una señal para revisar, no una prueba.
+1225|Jugadas de motor
+1226|Más de 92
+1227|Sorpresas
+1228|No hay partidas analizadas en los últimos 30 días.
+1229|Análisis de trampas {1}/100: precisión {2}, jugadas de motor {3}, {4} sorpresas en {5} partidas
+1230|Copias de seguridad
+1231|Cada día se guarda automáticamente una copia de toda la base de datos en {1}. Se conservan las siete más recientes. Descarga una copia de vez en cuando y guárdala en tu ordenador.
+1232|Turso (tabla backups)
+1233|la carpeta data/backups
+1234|Aún no hay copias.
+1235|Descargar
+1236|Hacer una copia ahora
+1237|Descargar la base de datos ahora
+1238|La copia no existe.
+1239|Solo administradores.
+1240|El estudio no existe o es privado.
+1241|Ya tienes 200 estudios.
+1242|No se pudo guardar el estudio.
+1243|El estudio no existe.
+1244|El estudio es demasiado grande o no es válido.
+1245|¡Subes a la liga {1}!
+1246|Bajas a la liga {1}.
+1247|General
+1248|Habla de todo lo relacionado con el ajedrez.
+1249|Teoría, trampas y variantes favoritas.
+1250|Enseña tu partida
+1251|Comparte una partida y recibe comentarios.
+1252|Ayuda y preguntas
+1253|Preguntas de principiantes y reglas.
+1254|Clubes y equipos
+1255|Encuentra un club o desafía a otros equipos.
+1256|Sobre el sitio
+1257|Sugerencias, errores y novedades.
+1258|La categoría no existe.
+1259|El título debe tener al menos cuatro caracteres.
+1260|Escribe algo en el mensaje.
+1261|Espera un momento antes de abrir otro hilo.
+1262|El hilo no existe.
+1263|Escribes muy rápido. Espera un momento.
+1264|{1} respondió en el hilo "{2}"
+1265|El mensaje no existe.
+1266|Solo puedes borrar tus propios mensajes.
+1267|Solo puedes borrar tus propios hilos.
+1268|Escribe al menos un par de frases.
+1269|La partida no existe. Pega el enlace a la página de análisis de la partida.
+1270|Espera un momento antes de publicar de nuevo.
+1271|{1} escribió una nueva entrada: {2}
+1272|{1} comentó "{2}"
+1273|Escribe un comentario.
+1274|Espera un momento.
+1275|Finalista
+1276|Clasifícate para la final semanal
+1277|Ganador de la final semanal
+1278|Gana la final semanal
+1279|Ganador de grupo
+1280|Gana tu grupo en la liga semanal
+1281|Ascendido
+1282|Sube de división en la liga semanal
+1283|Liga Maestro
+1284|Llega a la máxima división de la liga semanal
+1285|Coleccionista de estrellas
+1286|Consigue 10 estrellas en desafíos
+1287|Cielo estrellado
+1288|Consigue 100 estrellas en desafíos
+1289|Retador del mes
+1290|Completa un desafío mensual
+1291|Campeón de liga
+1292|Gana la liga de clubes con tu club
+1293|Lecciones
+1294|Aprende lo básico paso a paso: las piezas, el mate, la táctica, la apertura y el final.
+1295|Encuentra casillas rápido y juega a ciegas.
+1296|Graba tus propias variantes con comentarios y flechas, y compártelas.
+1297|Detiene la amenaza de mate del rival.

@@ -307,6 +307,9 @@ export function trainingView() {
       card('Öppningsutforskare', 'Se vilka drag som spelas mest i varje ställning och hur det brukar gå, utifrån alla partier på sajten.', '/explorer', 'Utforska öppningar'),
       card('Slutspel', 'Klassiska slutspel mot Stockfish.', '/endgames', 'Välj slutspel'),
       card('Träna på dina misstag', 'Analysera ett parti och få dina misstag som uppgifter.', '/games', 'Mina partier'),
-      card('Spela mot datorn', 'Fjorton motståndare från nybörjare till full styrka.', '/bot', 'Välj motståndare')),
+      card('Spela mot datorn', 'Fjorton motståndare från nybörjare till full styrka.', '/bot', 'Välj motståndare'),
+      card('Lektioner', 'Lär dig grunderna steg för steg: pjäserna, matt, taktik, öppningen och slutspelet.', '/learn', 'Börja lära dig'),
+      card('Brädseende', 'Hitta rutorna snabbt och spela blindschack.', '/vision', 'Öva brädseende'),
+      card('Studier', 'Spela in egna varianter med kommentarer och pilar, och dela dem.', '/studies', 'Mina studier')),
   };
 }
