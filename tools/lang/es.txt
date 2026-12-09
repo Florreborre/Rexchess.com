@@ -1398,3 +1398,15 @@
 1476|El partido por equipos espera a que el líder del club desafiado lo acepte. Los miembros de ambos clubes ya pueden apuntarse.
 1477|partidas
 1478|partida
+1479|Elige tu nivel
+1480|Todas las puntuaciones se han reiniciado para que todos empiecen en igualdad. Elige más o menos tu experiencia y tendrás una puntuación inicial y rivales adecuados. Tu puntuación real aparece tras cinco partidas puntuables.
+1481|Sé cómo se mueven las piezas, pero he jugado muy poco.
+1482|Juego a veces y sé lo básico, pero pierdo piezas a menudo.
+1483|Juego con regularidad y conozco aperturas y táctica sencilla.
+1484|Juego mucho, veo la táctica y tengo mi propio repertorio de aperturas.
+1485|Soy jugador de club o más fuerte y compito.
+1486|Puntuación inicial {1}
+1487|Guardar y empezar a jugar
+1488|Elige un nivel.
+1489|Ya has elegido un nivel.
+1490|Elige primero tu nivel.

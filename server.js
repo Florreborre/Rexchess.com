@@ -124,7 +124,7 @@ const EXTRA_COLUMNS = [['games', 'tournament_id TEXT'], ['games', 'white_acc REA
   ['users', 'crown_until INTEGER NOT NULL DEFAULT 0'], ['users', 'weekly_wins INTEGER NOT NULL DEFAULT 0'], ['tournaments', 'weekly INTEGER NOT NULL DEFAULT 0'],
   ['tournaments', "format TEXT NOT NULL DEFAULT 'arena'"], ['tournaments', 'rounds INTEGER NOT NULL DEFAULT 0'], ['tournaments', 'round INTEGER NOT NULL DEFAULT 0'],
   ['tournament_players', 'out INTEGER NOT NULL DEFAULT 0'],
-  ['users', 'stars INTEGER NOT NULL DEFAULT 0'], ['tournaments', 'variant TEXT'], ['users', 'recovery_hash TEXT'],
+  ['users', 'stars INTEGER NOT NULL DEFAULT 0'], ['tournaments', 'variant TEXT'], ['users', 'recovery_hash TEXT'], ['users', 'needs_level INTEGER NOT NULL DEFAULT 0'],
   ...CLASSES.flatMap((k) => [['users', `rd_${k} REAL NOT NULL DEFAULT 0`], ['users', `vol_${k} REAL NOT NULL DEFAULT 0`]]), ['games', 'analysis TEXT'], ['games', 't1_w REAL'], ['games', 't1_b REAL'], ['tournaments', 'final INTEGER NOT NULL DEFAULT 0'],
   ...VARIANT_KEYS.flatMap((v) => [['users', `${vcol(v)} INTEGER NOT NULL DEFAULT 0`], ['users', `${vcol(v)}_g INTEGER NOT NULL DEFAULT 0`], ['users', `${vcol(v)}_rd REAL NOT NULL DEFAULT 0`], ['users', `${vcol(v)}_vol REAL NOT NULL DEFAULT 0`]])];
 db.exec(SCHEMA);
@@ -312,7 +312,7 @@ const publicUser = (u) => u && { id: u.id, username: u.username, rating: u.ratin
   avatar: u.avatar_v ? `/api/avatar/${encodeURIComponent(u.username)}?v=${u.avatar_v}` : null,
   crown: u.crown_until > Date.now(), weeklyWins: u.weekly_wins || 0,
   country: u.country || null, provisional: u.games < PLACEMENT_GAMES, games: u.games, wins: u.wins, losses: u.losses, draws: u.draws, admin: !!u.is_admin, puzzleRating: u.puzzle_rating, puzzlesSolved: u.puzzles_solved,
-  ratings: Object.fromEntries(CLASSES.map((k) => [k, { rating: classRating(u, k), games: u['g_' + k] }])) };
+  ratings: Object.fromEntries(CLASSES.map((k) => [k, { rating: classRating(u, k), games: u['g_' + k] }])), needsLevel: !!u.needs_level };
 
 function parseCookies(header) {
   const out = {};
@@ -1054,6 +1054,7 @@ function onConnect(ws, userId) {
     const color = g && (g.white.id === userId ? 'w' : 'b');
     switch (m.t) {
       case 'seek': { // man får söka nya partier även när man redan spelar
+        if (q.userById.get(userId)?.needs_level) return sendTo(userId, { t: 'notice', text: 'Välj din nivå först.' });
         if (!TIME_CONTROLS[m.tc]) return;
         const variant = m.variant === '960' || VARIANTS[m.variant] ? String(m.variant) : null, key = `${m.tc}|${variant || ''}`;
         cancelSeek(userId);
@@ -1181,15 +1182,44 @@ function runMigrations() {
     mark.run('rating-reset-2026-11', Date.now());
     console.log(`Ratingen nollställd för ${info.changes} spelare.`);
   }
+  // 2026-12: alla ratingar nollställs igen (vanlig rating, per betänketid, varianter, Chess960 och problem), och alla
+  // väljer sin nivå på nytt nästa gång de loggar in. Partihistorik, pokaler, prestationer, stjärnor och ligor lämnas orörda.
+  // En säkerhetskopia av hela databasen tas precis innan (se startsekvensen längst ned).
+  if (!done('rating-reset-2026-12')) {
+    const cols = [
+      ...CLASSES.flatMap((k) => [`r_${k} = 0`, `g_${k} = 0`, `rd_${k} = 0`, `vol_${k} = 0`]),
+      ...VARIANT_KEYS.flatMap((v) => [`${vcol(v)} = 0`, `${vcol(v)}_g = 0`, `${vcol(v)}_rd = 0`, `${vcol(v)}_vol = 0`]),
+    ].join(', ');
+    const info = mirrored(`UPDATE users SET rating = 1200, peak = 1200, games = 0, wins = 0, losses = 0, draws = 0, puzzle_rating = 1200, needs_level = 1, ${cols}`).run();
+    mark.run('rating-reset-2026-12', Date.now());
+    console.log(`Ratingen nollställd för ${info.changes} spelare (december 2026). Alla väljer nivå vid nästa inloggning.`);
+  }
 }
+// Väljer man nivå (efter en nollställning) sätts alla ratingar till den nivåns startvärde.
+app.post('/api/account/level', (req, res) => {
+  if (!needUser(req, res)) return;
+  const start = START_LEVELS[req.body?.level];
+  if (!start) return res.status(400).json({ error: 'Välj en nivå.' });
+  if (!req.user.needs_level) return res.status(400).json({ error: 'Du har redan valt nivå.' });
+  mirrored('UPDATE users SET rating = ?1, peak = ?1, puzzle_rating = ?1, needs_level = 0 WHERE id = ?2').run(start, req.user.id);
+  res.json({ user: publicUser(q.userById.get(req.user.id)) });
+});
 app.get('/api/ping', (req, res) => res.json({ ok: true, up: Math.round(process.uptime()) }));
 // Okända /api-adresser ska ge ett tydligt fel i stället för en tom sida.
 app.use('/api', (req, res) => res.status(404).json({ error: 'Finns inte.' }));
 
 restoreFromRemote()
   .catch((e) => console.error('Kunde inte hämta data från Turso:', e.message))
-  .then(() => {
-    runMigrations();
+  .then(async () => {
+    if (!db.prepare('SELECT 1 AS x FROM migrations WHERE id = ?').get('rating-reset-2026-12')) {
+      try { const b = await features3.makeBackup(); console.log('Säkerhetskopia före nollställningen:', b.id); }
+      catch (e) { console.error('Kunde inte ta säkerhetskopia före nollställningen – nollställer inte nu:', e.message); return startServer(false); }
+    }
+    startServer(true);
+  });
+function startServer(migrate) {
+  {
+    if (migrate) runMigrations();
     features.boot();
     features3.boot();
     resumeTournaments();
@@ -1199,7 +1229,8 @@ restoreFromRemote()
     // Servern besöker därför sig själv var tionde minut, så att den alltid är vaken.
     const selfUrl = process.env.RENDER_EXTERNAL_URL;
     if (selfUrl) setInterval(() => fetch(`${selfUrl}/api/ping`).catch(() => {}), 10 * 60 * 1000);
-  });
+  }
+}
 // Webbhotellet stänger servern med SIGTERM när den somnar: hinn spara det sista till Turso först.
 process.on('SIGTERM', () => {
   const done = () => process.exit(0);

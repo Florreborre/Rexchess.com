@@ -1479,5 +1479,17 @@ export default {
  "Bara de som kvalificerade sig via veckoturneringen får spela finalen.": "Only those who qualified through the weekly tournament may play the final.",
  "Lagmatchen väntar på att den utmanade klubbens ledare antar den. Medlemmar i de två klubbarna kan redan anmäla sig.": "The team match is waiting for the challenged club's leader to accept it. Members of both clubs can already sign up.",
  "partier": "games",
- "parti": "game"
+ "parti": "game",
+ "Välj din nivå": "Choose your level",
+ "Alla ratingar har nollställts så att alla börjar på samma villkor. Välj ungefär hur van du är, så får du en startrating och lagom motstånd. Efter fem rankade partier visas din riktiga rating.": "All ratings have been reset so that everyone starts on equal terms. Choose roughly how experienced you are to get a starting rating and suitable opponents. Your real rating is shown after five rated games.",
+ "Jag kan hur pjäserna går, men har spelat väldigt lite.": "I know how the pieces move but have played very little.",
+ "Jag spelar ibland och kan grunderna, men tappar ofta pjäser.": "I play sometimes and know the basics, but often lose pieces.",
+ "Jag spelar regelbundet och känner till öppningar och enkel taktik.": "I play regularly and know openings and simple tactics.",
+ "Jag spelar mycket, ser taktik och har en egen öppningsrepertoar.": "I play a lot, spot tactics and have my own opening repertoire.",
+ "Jag är klubbspelare eller starkare och tävlar.": "I am a club player or stronger and play in competitions.",
+ "Startrating {1}": "Starting rating {1}",
+ "Spara och börja spela": "Save and start playing",
+ "Välj en nivå.": "Choose a level.",
+ "Du har redan valt nivå.": "You have already chosen a level.",
+ "Välj din nivå först.": "Choose your level first."
 };

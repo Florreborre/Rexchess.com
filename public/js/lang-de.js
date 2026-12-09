@@ -1478,5 +1478,17 @@ export default {
  "Bara de som kvalificerade sig via veckoturneringen får spela finalen.": "Nur wer sich über das Wochenturnier qualifiziert hat, darf das Finale spielen.",
  "Lagmatchen väntar på att den utmanade klubbens ledare antar den. Medlemmar i de två klubbarna kan redan anmäla sig.": "Der Mannschaftskampf wartet darauf, dass der Leiter des herausgeforderten Vereins annimmt. Mitglieder beider Vereine können sich schon anmelden.",
  "partier": "Partien",
- "parti": "Partie"
+ "parti": "Partie",
+ "Välj din nivå": "Wähle dein Niveau",
+ "Alla ratingar har nollställts så att alla börjar på samma villkor. Välj ungefär hur van du är, så får du en startrating och lagom motstånd. Efter fem rankade partier visas din riktiga rating.": "Alle Wertungen wurden zurückgesetzt, damit alle unter gleichen Bedingungen starten. Wähle ungefähr, wie erfahren du bist, dann bekommst du eine Startwertung und passende Gegner. Nach fünf gewerteten Partien wird deine echte Wertung angezeigt.",
+ "Jag kan hur pjäserna går, men har spelat väldigt lite.": "Ich kenne die Gangarten, habe aber sehr wenig gespielt.",
+ "Jag spelar ibland och kan grunderna, men tappar ofta pjäser.": "Ich spiele manchmal und kenne die Grundlagen, verliere aber oft Figuren.",
+ "Jag spelar regelbundet och känner till öppningar och enkel taktik.": "Ich spiele regelmäßig und kenne Eröffnungen und einfache Taktik.",
+ "Jag spelar mycket, ser taktik och har en egen öppningsrepertoar.": "Ich spiele viel, sehe Taktik und habe ein eigenes Eröffnungsrepertoire.",
+ "Jag är klubbspelare eller starkare och tävlar.": "Ich bin Vereinsspieler oder stärker und spiele Turniere.",
+ "Startrating {1}": "Startwertung {1}",
+ "Spara och börja spela": "Speichern und loslegen",
+ "Välj en nivå.": "Wähle ein Niveau.",
+ "Du har redan valt nivå.": "Du hast bereits ein Niveau gewählt.",
+ "Välj din nivå först.": "Wähle zuerst dein Niveau."
 };

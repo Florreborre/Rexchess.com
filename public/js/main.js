@@ -4,7 +4,7 @@ import { h, state, api, go, titleEl, playSound, userLink, applySettings, spriteL
 import { profileView } from './profile.js';
 import { tvView, explorerView, messagesView, headerIcons, refreshBadges } from './extra.js';
 import { initI18n } from './i18n.js';
-import { privacyView, recoverView, recoveryCodeBox } from './privacy.js';
+import { privacyView, recoverView, recoveryCodeBox, levelView } from './privacy.js';
 import { importView, repertoireView } from './prep.js';
 import { mirrorMatchView } from './mirrormatch.js';
 import { VARIANTS } from './variants.js';
@@ -75,6 +75,13 @@ function render() {
   current?.destroy?.();
   current = null;
   const hash = location.pathname;
+  // Efter en nollställning av ratingen måste man välja nivå innan man kan spela.
+  if (state.user?.needsLevel && !/^\/(privacy|recover|login|settings)$/.test(hash)) {
+    current = levelView({ refresh: render });
+    app.replaceChildren(current.el);
+    renderNav();
+    return;
+  }
   for (const [re, view] of routes) {
     const m = hash.match(re);
     if (m) {

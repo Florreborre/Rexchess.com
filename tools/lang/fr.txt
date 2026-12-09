@@ -1399,3 +1399,15 @@
 1476|Le match par équipes attend que le responsable du club défié l'accepte. Les membres des deux clubs peuvent déjà s'inscrire.
 1477|parties
 1478|partie
+1479|Choisissez votre niveau
+1480|Tous les classements ont été remis à zéro pour que chacun reparte à égalité. Indiquez à peu près votre niveau pour obtenir un classement de départ et des adversaires adaptés. Votre vrai classement s'affiche après cinq parties classées.
+1481|Je connais la marche des pièces mais j'ai très peu joué.
+1482|Je joue parfois et connais les bases, mais je perds souvent des pièces.
+1483|Je joue régulièrement et connais des ouvertures et de la tactique simple.
+1484|Je joue beaucoup, je vois la tactique et j'ai mon propre répertoire.
+1485|Je suis joueur de club ou plus fort et je fais des compétitions.
+1486|Classement de départ {1}
+1487|Enregistrer et commencer à jouer
+1488|Choisissez un niveau.
+1489|Vous avez déjà choisi un niveau.
+1490|Choisissez d'abord votre niveau.

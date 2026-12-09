@@ -696,5 +696,5 @@ module.exports = (ctx) => {
   function profileExtra(u, viewer) {
     return { stars: u.stars || 0, followers: fl.nFollowers.get(u.id).c, following: !!(viewer && fl.is.get(viewer.id, u.id)), league: TIERS[lg.tier.get(u.id)?.tier ?? 0] };
   }
-  return { onGameStart, afterGame, afterQuality, onPuzzle, boot, qualified, tournamentFinished, profileExtra, TIERS };
+  return { onGameStart, afterGame, afterQuality, onPuzzle, boot, qualified, tournamentFinished, profileExtra, TIERS, makeBackup };
 };

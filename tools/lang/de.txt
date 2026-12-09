@@ -1393,3 +1393,15 @@
 1476|Der Mannschaftskampf wartet darauf, dass der Leiter des herausgeforderten Vereins annimmt. Mitglieder beider Vereine können sich schon anmelden.
 1477|Partien
 1478|Partie
+1479|Wähle dein Niveau
+1480|Alle Wertungen wurden zurückgesetzt, damit alle unter gleichen Bedingungen starten. Wähle ungefähr, wie erfahren du bist, dann bekommst du eine Startwertung und passende Gegner. Nach fünf gewerteten Partien wird deine echte Wertung angezeigt.
+1481|Ich kenne die Gangarten, habe aber sehr wenig gespielt.
+1482|Ich spiele manchmal und kenne die Grundlagen, verliere aber oft Figuren.
+1483|Ich spiele regelmäßig und kenne Eröffnungen und einfache Taktik.
+1484|Ich spiele viel, sehe Taktik und habe ein eigenes Eröffnungsrepertoire.
+1485|Ich bin Vereinsspieler oder stärker und spiele Turniere.
+1486|Startwertung {1}
+1487|Speichern und loslegen
+1488|Wähle ein Niveau.
+1489|Du hast bereits ein Niveau gewählt.
+1490|Wähle zuerst dein Niveau.

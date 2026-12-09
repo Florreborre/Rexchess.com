@@ -37,6 +37,32 @@ export function privacyView() {
   };
 }
 
+// Välj nivå: visas för alla efter en nollställning av ratingen, tills man har valt.
+export function levelView(ctx) {
+  const LEVELS = [
+    ['new', 'Ny i schack', 'Jag kan hur pjäserna går, men har spelat väldigt lite.', 600],
+    ['beginner', 'Nybörjare', 'Jag spelar ibland och kan grunderna, men tappar ofta pjäser.', 800],
+    ['intermediate', 'Medel', 'Jag spelar regelbundet och känner till öppningar och enkel taktik.', 1200],
+    ['advanced', 'Avancerad', 'Jag spelar mycket, ser taktik och har en egen öppningsrepertoar.', 1600],
+    ['expert', 'Expert', 'Jag är klubbspelare eller starkare och tävlar.', 2000],
+  ];
+  let chosen = 'intermediate';
+  const el = h('div.card.narrow.levelpick');
+  const draw = (error) => el.replaceChildren(
+    h('h2', 'Välj din nivå'),
+    h('p', 'Alla ratingar har nollställts så att alla börjar på samma villkor. Välj ungefär hur van du är, så får du en startrating och lagom motstånd. Efter fem rankade partier visas din riktiga rating.'),
+    h('div.levels', LEVELS.map(([key, name, desc, r]) => h('button.level' + (chosen === key ? '.active' : ''), { type: 'button', onclick: () => { chosen = key; draw(); } },
+      h('strong', name), h('span.muted', desc), h('small', `Startrating ${r}`)))),
+    error ? h('p.error', error) : '',
+    h('button.primary.big', {
+      onclick: async () => {
+        try { const r = await api('/api/account/level', { level: chosen }); state.user = r.user; ctx.refresh(); } catch (e) { draw(e.message); }
+      },
+    }, 'Spara och börja spela'));
+  draw();
+  return { el };
+}
+
 // Glömt lösenord: användarnamn + återställningskod + nytt lösenord.
 export function recoverView() {
   const el = h('div.card.narrow');
