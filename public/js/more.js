@@ -4,6 +4,7 @@ import { net, send, on, disconnect } from './net.js';
 import { GameScreen } from './game.js';
 import { chatBox } from './chat.js';
 import { clubMatchesCard } from './extra.js';
+import { recoveryCodeBox } from './privacy.js';
 
 const needLogin = (title, text) => ({ el: h('div.card.narrow', h('h2', title), h('p.muted', text), h('a.btn.primary', { href: '/login', onclick: () => { state.after = location.pathname; } }, 'Logga in / skapa konto')) });
 const date = (ms) => new Date(ms).toLocaleDateString('sv-SE');
@@ -50,8 +51,15 @@ export function settingsView(ctx) {
       : [h('p.muted', 'Du har inte blockerat någon.')]));
   }).catch(() => {});
   loadBlocks();
+  const recPw = h('input', { type: 'password', placeholder: 'Ditt lösenord', autocomplete: 'current-password' });
+  const recOut = h('div');
+  const recovery = h('div', h('h3', 'Återställningskod'),
+    h('p.muted', 'Med återställningskoden kan du byta lösenord om du glömmer det. Skapar du en ny slutar den gamla att fungera.'),
+    h('form.inline', { onsubmit: (e) => { e.preventDefault(); api('/api/account/recovery', { password: recPw.value }).then((r) => { recPw.value = ''; recOut.replaceChildren(recoveryCodeBox(r.recoveryCode)); }).catch((x) => recOut.replaceChildren(h('p.error', x.message))); } },
+      recPw, h('button', { type: 'submit' }, 'Skapa ny kod')), recOut);
   const account = h('div.card.wide',
     h('h2', 'Konto'),
+    recovery,
     h('p', 'Inloggad som ', h('strong', state.user.username), '. ', state.user.admin && h('a', { href: '/admin' }, 'Öppna adminsidan')),
     h('h3', 'Profilbild'),
     (() => {
@@ -179,7 +187,11 @@ export function adminView() {
             : h('p.muted', 'Inga avstängda konton.'),
           h('h3', 'Stäng av ett konto'),
           h('form.inline', { onsubmit: (e) => { e.preventDefault(); msg.textContent = ''; ban(name.value.trim()); } }, name, h('button', { type: 'submit' }, 'Stäng av')), msg));
-      el.append(cheatCard(ban), backupCard());
+      const who = h('input', { placeholder: 'Användarnamn', maxlength: 20 }), out = h('div');
+      el.append(h('div.card.wide', h('h2', 'Glömt lösenord'),
+        h('p.muted', 'Skapa en ny återställningskod åt en spelare som har tappat bort sin. Skicka koden till spelaren, till exempel som privat meddelande. Kontrollera först att det verkligen är rätt person.'),
+        h('form.inline', { onsubmit: (e) => { e.preventDefault(); api('/api/account/recovery', { username: who.value.trim() }).then((r) => out.replaceChildren(h('p', `Ny kod för ${r.username}:`), recoveryCodeBox(r.recoveryCode))).catch((x) => out.replaceChildren(h('p.error', x.message))); } },
+          who, h('button', { type: 'submit' }, 'Skapa kod')), out), cheatCard(ban), backupCard());
     }).catch((e) => el.replaceChildren(h('div.card.narrow', h('p.error', e.message))));
   }
   load();

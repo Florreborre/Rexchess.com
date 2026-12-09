@@ -1217,3 +1217,184 @@
 1295|Encuentra casillas rápido y juega a ciegas.
 1296|Graba tus propias variantes con comentarios y flechas, y compártelas.
 1297|Detiene la amenaza de mate del rival.
+1298|Escribe tu jugada, p. ej. e4 o Cf3
+1299|Escribe tu jugada
+1300|No entendí "{1}".
+1301|Di tu jugada
+1302|Escribe o di las jugadas
+1303|Escuchando…
+1304|Mover
+1305|Varias jugadas encajan ({1}). Sé más preciso.
+1306|{1} no es una jugada legal ahora.
+1307|Enroque corto
+1308|Enroque largo
+1309|Chess960: las piezas de la primera fila se colocan al azar (el rey siempre entre las torres). Puntuación propia para Chess960.
+1310|Chess960: las piezas de la primera fila se colocan al azar. Todos los rivales, también el bot espejo, pueden jugarlo.
+1311|Ajedrez normal
+1312|Sin reloj
+1313|Se te acabó el tiempo.
+1314|A {1} se le acabó el tiempo.
+1315|Modo entrenador: te avisa cuando vas a cometer un error y explica por qué (sin reloj)
+1316|modo entrenador
+1317|El entrenador revisa tu jugada…
+1318|Entrenador: {1} es {2}.
+1319|Era mejor
+1320|Deshacer la jugada
+1321|Jugarla igualmente
+1322|Se pueden ofrecer tablas tras cinco jugadas
+1323|{1} está pensando la oferta de tablas…
+1324|{1} aceptó las tablas.
+1325|{1} rechazó las tablas.
+1326|{1} ofrece tablas.
+1327|{1} abandonó.
+1328|El bot espejo
+1329|Espejo: {1}
+1330|Tu bot espejo
+1331|Cargando el bot espejo…
+1332|Inicia sesión para crear un bot que aprende a jugar como tú.
+1333|Un rival que aprende a jugar como tú. Empieza completamente a ciegas y no mira tus partidas antiguas: solo aprende de las partidas que juegues desde que lo creas: qué aperturas eliges, con qué frecuencia capturas y das jaque, cuándo enrocas y qué tan preciso eres. Cuanto más juegues, más se parecerá a ti.
+1334|Crear mi bot espejo
+1335|Creado {1} · ha aprendido de {2} {3} y {4} de tus jugadas · {5} posiciones en tu libro de aperturas · juega a tu nivel ({6})
+1336|Jugar contra el bot espejo
+1337|Jugar Chess960 contra el bot espejo
+1338|Jugar contra mi bot espejo
+1339|Jugar contra el bot espejo de {1}
+1340|Empezar desde cero
+1341|¿Empezar desde cero? El bot espejo olvida todo lo aprendido y vuelve a aprender a partir de ahora.
+1342|Bot espejo contra bot espejo
+1343|Aún no ha visto suficientes jugadas tuyas para reconocer tu estilo.
+1344|Le gusta capturar ({1} de las jugadas).
+1345|Captura poco ({1} de las jugadas).
+1346|Captura a ritmo normal ({1} de las jugadas).
+1347|Da jaque a menudo ({1} de las jugadas).
+1348|Casi siempre enroca.
+1349|Casi siempre enroca{1}.
+1350|, de media en la jugada {1}
+1351|Enroca a veces.
+1352|Enroca poco.
+1353|Le gusta sacar la dama pronto.
+1354|Pieza favorita: {1}.
+1355|Precisión de alrededor de {1}, así que comete más o menos los mismos errores que tú.
+1356|Acordó tablas en {1} de {2} partidas.
+1357|Acordó tablas en {1} de {2} partidas{3}.
+1358|Abandona cuando la cosa pinta mal.
+1359|Abandona cuando la cosa pinta mal{1}.
+1360|(de media {1} peones por debajo)
+1361|Casi nunca abandona: juega hasta el mate.
+1362|A veces abandona, a veces juega hasta el mate.
+1363|Cargando los bots espejo…
+1364|Hacen falta al menos dos jugadores con bots espejo. Crea el tuyo en Jugar contra el ordenador.
+1365|Al bot espejo
+1366|Enfrenta los bots espejo de dos jugadores y mira qué estilo gana. Cada bot juega las aperturas, el estilo y el nivel de su jugador, y ofrece tablas o abandona como su jugador.
+1367|Variante
+1368|Velocidad
+1369|Lento
+1370|Normal
+1371|Rápido
+1372|Empezar la partida
+1373|Elige dos jugadores distintos.
+1374|Elegir otros jugadores
+1375|La partida empieza…
+1376|La partida se detuvo tras 150 jugadas.
+1377|{1} ofreció tablas y {2} aceptó.
+1378|{1} ofreció tablas, pero {2} rechazó.
+1379|Privacidad y condiciones
+1380|Última modificación: 9 de diciembre de 2026. Schack Online es un sitio gratuito sin publicidad. Aquí explicamos qué guardamos y por qué.
+1381|Qué se guarda
+1382|Tu nombre de usuario y tu contraseña. La contraseña nunca se guarda en texto plano, solo como un hash que no se puede revertir.
+1383|Un hash de tu código de recuperación, para que puedas cambiar la contraseña si la olvidas.
+1384|Lo que decidas rellenar: país, foto de perfil, club y nivel.
+1385|Tus partidas, tu puntuación, tus logros y tus estadísticas.
+1386|Lo que escribes a otros: mensajes privados, chat, mensajes del foro, blogs y comentarios.
+1387|Con quién eres amigo, a quién sigues o has bloqueado, y los informes que envías.
+1388|El bot espejo: cuándo lo creaste. Calcula tu estilo a partir de tus partidas; no se guarda nada más.
+1389|No guardamos correo electrónico, nombre real, datos de pago ni ubicación. Las direcciones IP solo se usan temporalmente en memoria para frenar intentos de adivinar contraseñas, y no se guardan.
+1390|Cookies y almacenamiento en el navegador
+1391|Al iniciar sesión se crea una sola cookie (sid) que mantiene la sesión. No se usa para rastrear. Ajustes como tema, idioma y tablero solo se guardan en tu navegador. No se usan cookies de anunciantes ni de servicios de analítica.
+1392|Dónde están los datos
+1393|El sitio se aloja en un servicio web (Render) y la base de datos y las copias diarias están en un servicio de bases de datos (Turso). Las fuentes se cargan desde Google Fonts, por lo que tu navegador contacta con Google al cargar la página.
+1394|Quién ve qué
+1395|Tu nombre de usuario, puntuación, partidas, perfil y lo que escribas en foros, blogs y chats son visibles para otros. Los mensajes privados solo los ves tú y el destinatario, y el administrador si se denuncia un mensaje. El administrador puede ver denuncias y marcas de trampas.
+1396|Borrar tu cuenta
+1397|En Ajustes puedes borrar tu cuenta. Se eliminan la cuenta, tus amigos, mensajes privados, notificaciones, estudios, logros, tu bot espejo y tus datos personales. Tus partidas se conservan sin vínculo contigo, ya que también pertenecen al rival. Lo que escribiste en foros, blogs y chats se conserva pero aparece como escrito por "Cuenta eliminada". Las copias de seguridad se sobrescriben a los siete días.
+1398|Normas
+1399|Sé amable. No se permiten amenazas, acoso, odio ni spam.
+1400|Nada de ayuda de motores u otras personas en partidas puntuables. Las cuentas que hagan trampas se cierran.
+1401|Una cuenta por persona. No se permite perder a propósito para bajar la puntuación.
+1402|Los mensajes y cuentas que incumplan las normas pueden eliminarse sin aviso.
+1403|El sitio se ofrece tal cual, sin garantías. Las funciones pueden cambiar o desaparecer.
+1404|Preguntas
+1405|Escribe en el foro en "Sobre el sitio" o envía un mensaje privado al administrador.
+1406|¿Olvidaste la contraseña?
+1407|Contraseña olvidada
+1408|Escribe el código de recuperación que recibiste al crear la cuenta. Si lo perdiste, el administrador puede darte uno nuevo: escríbele en el foro.
+1409|Código de recuperación (XXXX-XXXX-XXXX-XXXX)
+1410|La contraseña se ha cambiado
+1411|Has iniciado sesión. El código antiguo ya no funciona; aquí tienes el nuevo:
+1412|Volver al inicio de sesión
+1413|Guarda el código en un lugar seguro, por ejemplo en un gestor de contraseñas o en papel. Con él puedes cambiar la contraseña si la olvidas. Solo se muestra ahora.
+1414|Copiar
+1415|Copiado.
+1416|¡Bienvenido!
+1417|Tu cuenta está creada. Aquí tienes tu código de recuperación:
+1418|He guardado el código
+1419|Al crear una cuenta aceptas
+1420|las condiciones y la política de privacidad
+1421|Código de recuperación
+1422|Con el código de recuperación puedes cambiar la contraseña si la olvidas. Si creas uno nuevo, el anterior deja de funcionar.
+1423|Crear código nuevo
+1424|Crear código
+1425|Crea un código de recuperación nuevo para un jugador que haya perdido el suyo. Envíaselo, por ejemplo por mensaje privado. Comprueba antes que sea realmente la persona correcta.
+1426|Código nuevo para {1}:
+1427|Usuario o código de recuperación incorrectos.
+1428|Cuenta eliminada
+1429|Importar una partida
+1430|Importar partida
+1431|Importar
+1432|Pega una partida en formato PGN, por ejemplo exportada de otro sitio de ajedrez o escrita a mano. Obtendrás el mismo análisis que para tus partidas, con explicaciones de cada jugada.
+1433|Pega una partida de otro sitio y obtén un análisis con explicaciones de cada jugada.
+1434|Jugué con
+1435|Guardar la partida en mi cuenta (así el bot espejo también aprende de ella)
+1436|No se pudo leer la partida. Comprueba que sea un PGN válido.
+1437|La partida tiene muy pocas jugadas.
+1438|Solo se pueden guardar partidas desde la posición inicial.
+1439|Desconocido
+1440|Repertorio de aperturas
+1441|Mi repertorio
+1442|Construye lo que juegas con blancas y negras, practícalo y mira dónde te desvías en tus partidas.
+1443|Inicia sesión para construir tu repertorio.
+1444|Construir
+1445|Practicar
+1446|Graba una línea en el tablero, tanto tus jugadas como las respuestas del rival, y guárdala. Construye lo que juegas con {1} contra las respuestas más comunes.
+1447|Haz una jugada en el tablero.
+1448|Guardar la línea
+1449|La línea se ha guardado.
+1450|El ordenador juega las jugadas del rival de tu repertorio. Haz tu jugada.
+1451|No está en tu repertorio. Aquí juegas {1}.
+1452|Línea terminada con {1} errores.
+1453|¡Línea terminada sin errores!
+1454|Siguiente línea
+1455|Tus líneas ({1})
+1456|Aún no hay líneas.
+1457|Comparado con tus partidas
+1458|Seguiste el repertorio durante la apertura en {1} de tus {2} últimas partidas con {3}.
+1459|Aún no tienes partidas con {1}.
+1460|Aquí te desviaste del repertorio:
+1461|Contra {1}
+1462|: en la jugada {1} jugaste {2}, el repertorio dice {3}.
+1463|{1} o {2}
+1464|Aperturas que juegas a menudo y no están en el repertorio:
+1465|({1} partidas)
+1466|Añadir
+1467|Repertorio no válido.
+1468|Más
+1469|Los torneos de Chess960 y otras variantes cuentan para la puntuación propia de la variante.
+1470|{1} y tú ahora sois amigos.
+1471|{1} quiere ser tu amigo.
+1472|{1} aceptó tu solicitud de amistad.
+1473|El otro club debe aceptar primero el partido por equipos.
+1474|Solo los miembros de los dos clubes pueden participar en el partido por equipos.
+1475|Solo quienes se clasificaron en el torneo semanal pueden jugar la final.
+1476|El partido por equipos espera a que el líder del club desafiado lo acepte. Los miembros de ambos clubes ya pueden apuntarse.
+1477|partidas
+1478|partida

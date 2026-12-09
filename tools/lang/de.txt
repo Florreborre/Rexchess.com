@@ -1212,3 +1212,184 @@
 1295|Finde Felder schnell und spiele Blindschach.
 1296|Nimm eigene Varianten mit Kommentaren und Pfeilen auf und teile sie.
 1297|Verhindert die Mattdrohung des Gegners.
+1298|Zug eingeben, z. B. e4 oder Sf3
+1299|Zug eingeben
+1300|"{1}" nicht verstanden.
+1301|Sag deinen Zug
+1302|Züge tippen oder sprechen
+1303|Hört zu…
+1304|Ziehen
+1305|Mehrere Züge passen ({1}). Bitte genauer.
+1306|{1} ist gerade kein legaler Zug.
+1307|Kurze Rochade
+1308|Lange Rochade
+1309|Chess960: Die Figuren der Grundreihe werden zufällig aufgestellt (der König immer zwischen den Türmen). Eigene Wertung für Chess960.
+1310|Chess960: Die Figuren der Grundreihe werden zufällig aufgestellt. Alle Gegner, auch der Spiegelbot, können es spielen.
+1311|Normales Schach
+1312|Keine Uhr
+1313|Deine Zeit ist abgelaufen.
+1314|Die Zeit von {1} ist abgelaufen.
+1315|Trainermodus: warnt dich vor Fehlern und erklärt warum (ohne Uhr)
+1316|Trainermodus
+1317|Der Trainer prüft deinen Zug…
+1318|Trainer: {1} ist {2}.
+1319|Besser war
+1320|Zug zurücknehmen
+1321|Trotzdem spielen
+1322|Remis kann nach fünf Zügen angeboten werden
+1323|{1} überlegt das Remisangebot…
+1324|{1} hat das Remis angenommen.
+1325|{1} hat das Remis abgelehnt.
+1326|{1} bietet Remis an.
+1327|{1} hat aufgegeben.
+1328|Der Spiegelbot
+1329|Spiegel: {1}
+1330|Dein Spiegelbot
+1331|Spiegelbot wird geladen…
+1332|Melde dich an, um einen Bot zu erstellen, der lernt, genau wie du zu spielen.
+1333|Ein Gegner, der lernt, wie du zu spielen. Er beginnt völlig blind und schaut sich deine alten Partien nicht an – er lernt nur aus den Partien, die du ab dem Erstellen spielst: welche Eröffnungen du wählst, wie oft du schlägst und Schach gibst, wann du rochierst und wie genau du spielst. Je mehr du spielst, desto ähnlicher wird er dir.
+1334|Meinen Spiegelbot erstellen
+1335|Erstellt {1} · hat aus {2} {3} und {4} deiner Züge gelernt · {5} Stellungen in deinem Eröffnungsbuch · spielt auf deinem Niveau ({6})
+1336|Gegen den Spiegelbot spielen
+1337|Chess960 gegen den Spiegelbot spielen
+1338|Gegen meinen Spiegelbot spielen
+1339|Gegen den Spiegelbot von {1} spielen
+1340|Von vorn beginnen
+1341|Von vorn beginnen? Der Spiegelbot vergisst alles Gelernte und lernt ab jetzt neu.
+1342|Spiegelbot gegen Spiegelbot
+1343|Hat noch nicht genug deiner Züge gesehen, um deinen Stil zu erkennen.
+1344|Schlägt gern ({1} der Züge).
+1345|Schlägt selten ({1} der Züge).
+1346|Schlägt normal oft ({1} der Züge).
+1347|Gibt oft Schach ({1} der Züge).
+1348|Rochiert fast immer.
+1349|Rochiert fast immer{1}.
+1350|, im Schnitt im Zug {1}
+1351|Rochiert manchmal.
+1352|Rochiert selten.
+1353|Bringt gern früh die Dame heraus.
+1354|Lieblingsfigur: {1}.
+1355|Genauigkeit etwa {1}, also macht er etwa so viele Fehler wie du.
+1356|Hat sich in {1} von {2} Partien auf Remis geeinigt.
+1357|Hat sich in {1} von {2} Partien auf Remis geeinigt{3}.
+1358|Gibt auf, wenn es hoffnungslos aussieht.
+1359|Gibt auf, wenn es hoffnungslos aussieht{1}.
+1360|(im Schnitt {1} Bauern weniger)
+1361|Gibt fast nie auf – spielt bis zum Matt.
+1362|Gibt manchmal auf, spielt manchmal bis zum Matt.
+1363|Spiegelbots werden geladen…
+1364|Es braucht mindestens zwei Spieler mit Spiegelbots. Erstelle deinen unter Gegen den Computer spielen.
+1365|Zum Spiegelbot
+1366|Lass die Spiegelbots zweier Spieler gegeneinander antreten und sieh, wessen Stil gewinnt. Jeder Bot spielt die Eröffnungen, den Stil und das Niveau seines Spielers – und bietet Remis an oder gibt auf wie sein Spieler.
+1367|Variante
+1368|Tempo
+1369|Langsam
+1370|Normal
+1371|Schnell
+1372|Partie starten
+1373|Wähle zwei verschiedene Spieler.
+1374|Andere Spieler wählen
+1375|Die Partie beginnt…
+1376|Die Partie wurde nach 150 Zügen abgebrochen.
+1377|{1} bot Remis an und {2} nahm an.
+1378|{1} bot Remis an, aber {2} lehnte ab.
+1379|Datenschutz und Bedingungen
+1380|Zuletzt geändert am 9. Dezember 2026. Schack Online ist eine kostenlose Seite ohne Werbung. Hier steht, was wir speichern und warum.
+1381|Was gespeichert wird
+1382|Dein Benutzername und dein Passwort. Das Passwort wird nie im Klartext gespeichert, nur als nicht umkehrbarer Hash.
+1383|Ein Hash deines Wiederherstellungscodes, damit du dein Passwort ändern kannst, wenn du es vergisst.
+1384|Was du selbst angibst: Land, Profilbild, Verein und Niveau.
+1385|Deine Partien, Wertung, Erfolge und Statistiken.
+1386|Was du anderen schreibst: private Nachrichten, Chat, Forenbeiträge, Blogs und Kommentare.
+1387|Mit wem du befreundet bist, wem du folgst oder wen du blockiert hast, und deine Meldungen.
+1388|Der Spiegelbot: wann du ihn erstellt hast. Er berechnet deinen Stil aus deinen Partien – nichts Zusätzliches wird gespeichert.
+1389|Wir speichern keine E-Mail-Adresse, keinen echten Namen, keine Zahlungsdaten und keinen Standort. IP-Adressen werden nur kurz im Speicher genutzt, um Passwortraten zu verhindern, und nicht gespeichert.
+1390|Cookies und Speicherung im Browser
+1391|Beim Anmelden wird ein einziges Cookie (sid) gesetzt, das dich angemeldet hält. Es dient nicht dem Tracking. Einstellungen wie Design, Sprache und Brett werden nur in deinem Browser gespeichert. Es gibt keine Cookies von Werbe- oder Analysediensten.
+1392|Wo die Daten liegen
+1393|Die Seite läuft bei einem Webhoster (Render), Datenbank und tägliche Sicherungen liegen bei einem Datenbankdienst (Turso). Schriften werden von Google Fonts geladen, dein Browser kontaktiert also beim Laden Google.
+1394|Wer was sieht
+1395|Dein Benutzername, deine Wertung, Partien, dein Profil und was du in Foren, Blogs und Chats schreibst, sind für andere sichtbar. Private Nachrichten sehen nur du und der Empfänger – und der Administrator, wenn eine Nachricht gemeldet wird. Der Administrator sieht Meldungen und Betrugsmarkierungen.
+1396|Konto löschen
+1397|Unter Einstellungen kannst du dein Konto löschen. Dabei werden Konto, Freunde, private Nachrichten, Benachrichtigungen, Studien, Erfolge, dein Spiegelbot und deine persönlichen Daten gelöscht. Deine Partien bleiben ohne Verbindung zu dir erhalten, da sie auch dem Gegner gehören. Was du in Foren, Blogs und Chats geschrieben hast, bleibt, wird aber als "Gelöschtes Konto" angezeigt. Sicherungen werden nach sieben Tagen überschrieben.
+1398|Regeln
+1399|Sei fair. Drohungen, Belästigung, Hass und Spam sind verboten.
+1400|Keine Hilfe von Engines oder anderen Personen in gewerteten Partien. Betrügende Konten werden gesperrt.
+1401|Ein Konto pro Person. Absichtlich verlorene Partien zum Senken der Wertung sind verboten.
+1402|Beiträge und Konten, die gegen die Regeln verstoßen, können ohne Vorwarnung entfernt werden.
+1403|Die Seite wird ohne Gewähr bereitgestellt. Funktionen können geändert oder entfernt werden.
+1404|Fragen
+1405|Schreib im Forum unter "Über die Seite" oder schick dem Administrator eine private Nachricht.
+1406|Passwort vergessen?
+1407|Passwort vergessen
+1408|Gib den Wiederherstellungscode ein, den du beim Erstellen des Kontos bekommen hast. Hast du ihn verloren, kann dir der Administrator einen neuen geben – schreib ihm im Forum.
+1409|Wiederherstellungscode (XXXX-XXXX-XXXX-XXXX)
+1410|Das Passwort wurde geändert
+1411|Du bist angemeldet. Der alte Code funktioniert nicht mehr – hier ist dein neuer:
+1412|Zurück zur Anmeldung
+1413|Bewahre den Code sicher auf, z. B. in einem Passwortmanager oder auf Papier. Damit kannst du dein Passwort ändern, wenn du es vergisst. Er wird nur jetzt angezeigt.
+1414|Kopieren
+1415|Kopiert.
+1416|Willkommen!
+1417|Dein Konto wurde erstellt. Hier ist dein Wiederherstellungscode:
+1418|Ich habe den Code gespeichert
+1419|Mit dem Erstellen eines Kontos akzeptierst du
+1420|die Bedingungen und die Datenschutzerklärung
+1421|Wiederherstellungscode
+1422|Mit dem Wiederherstellungscode kannst du dein Passwort ändern, wenn du es vergisst. Erstellst du einen neuen, funktioniert der alte nicht mehr.
+1423|Neuen Code erstellen
+1424|Code erstellen
+1425|Erstelle einen neuen Wiederherstellungscode für einen Spieler, der seinen verloren hat. Schick ihm den Code, z. B. als private Nachricht. Prüfe vorher, dass es wirklich die richtige Person ist.
+1426|Neuer Code für {1}:
+1427|Falscher Benutzername oder Wiederherstellungscode.
+1428|Gelöschtes Konto
+1429|Partie importieren
+1430|Partie importieren
+1431|Importieren
+1432|Füge eine Partie im PGN-Format ein, z. B. aus einer anderen Schachseite exportiert oder von Hand geschrieben. Du bekommst dieselbe Analyse wie für deine eigenen Partien, mit Erklärungen zu jedem Zug.
+1433|Füge eine Partie von einer anderen Seite ein und erhalte eine Analyse mit Erklärungen zu jedem Zug.
+1434|Ich spielte
+1435|Partie in meinem Konto speichern (dann lernt auch der Spiegelbot daraus)
+1436|Die Partie konnte nicht gelesen werden. Prüfe, ob es gültiges PGN ist.
+1437|Die Partie hat zu wenige Züge.
+1438|Nur Partien aus der Ausgangsstellung können gespeichert werden.
+1439|Unbekannt
+1440|Eröffnungsrepertoire
+1441|Mein Repertoire
+1442|Baue auf, was du mit Weiß und Schwarz spielst, übe es und sieh, wo du in deinen Partien abweichst.
+1443|Melde dich an, um dein Repertoire aufzubauen.
+1444|Aufbauen
+1445|Üben
+1446|Spiele eine Variante auf dem Brett ein – deine Züge und die Antworten des Gegners – und speichere sie. Baue auf, was du mit {1} gegen die häufigsten Antworten spielst.
+1447|Mach einen Zug auf dem Brett.
+1448|Variante speichern
+1449|Die Variante ist gespeichert.
+1450|Der Computer spielt die Züge des Gegners aus deinem Repertoire. Spiele deinen Zug.
+1451|Nicht in deinem Repertoire. Hier spielst du {1}.
+1452|Variante fertig mit {1} Fehlern.
+1453|Variante fehlerfrei gespielt!
+1454|Nächste Variante
+1455|Deine Varianten ({1})
+1456|Noch keine Varianten.
+1457|Im Vergleich mit deinen Partien
+1458|Du bist in {1} deiner {2} letzten Partien mit {3} dem Repertoire durch die Eröffnung gefolgt.
+1459|Du hast noch keine Partien mit {1}.
+1460|Hier bist du vom Repertoire abgewichen:
+1461|Gegen {1}
+1462|: im Zug {1} hast du {2} gespielt, das Repertoire sagt {3}.
+1463|{1} oder {2}
+1464|Eröffnungen, die du oft spielst und die nicht im Repertoire sind:
+1465|({1} Partien)
+1466|Hinzufügen
+1467|Ungültiges Repertoire.
+1468|Mehr
+1469|Turniere in Chess960 und den anderen Varianten zählen zur eigenen Wertung der Variante.
+1470|{1} und du seid jetzt Freunde.
+1471|{1} möchte dein Freund sein.
+1472|{1} hat deine Freundschaftsanfrage angenommen.
+1473|Der Mannschaftskampf muss zuerst vom anderen Verein angenommen werden.
+1474|Nur Mitglieder der beiden Vereine können am Mannschaftskampf teilnehmen.
+1475|Nur wer sich über das Wochenturnier qualifiziert hat, darf das Finale spielen.
+1476|Der Mannschaftskampf wartet darauf, dass der Leiter des herausgeforderten Vereins annimmt. Mitglieder beider Vereine können sich schon anmelden.
+1477|Partien
+1478|Partie

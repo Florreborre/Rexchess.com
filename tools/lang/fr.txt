@@ -1218,3 +1218,184 @@
 1295|Trouvez les cases rapidement et jouez à l'aveugle.
 1296|Enregistrez vos propres variantes avec commentaires et flèches, et partagez-les.
 1297|Pare la menace de mat de l'adversaire.
+1298|Tapez votre coup, p. ex. e4 ou Cf3
+1299|Tapez votre coup
+1300|Je n'ai pas compris « {1} ».
+1301|Dites votre coup
+1302|Tapez ou dites vos coups
+1303|À l'écoute…
+1304|Jouer
+1305|Plusieurs coups correspondent ({1}). Précisez.
+1306|{1} n'est pas un coup légal pour le moment.
+1307|Petit roque
+1308|Grand roque
+1309|Chess960 : les pièces de la première rangée sont placées au hasard (le roi toujours entre les tours). Classement propre à Chess960.
+1310|Chess960 : les pièces de la première rangée sont placées au hasard. Tous les adversaires, y compris le bot miroir, peuvent y jouer.
+1311|Échecs classiques
+1312|Sans pendule
+1313|Votre temps est écoulé.
+1314|Le temps de {1} est écoulé.
+1315|Mode entraîneur : vous prévient quand vous allez faire une erreur et explique pourquoi (sans pendule)
+1316|mode entraîneur
+1317|L'entraîneur examine votre coup…
+1318|Entraîneur : {1} est {2}.
+1319|Mieux valait
+1320|Reprendre le coup
+1321|Jouer quand même
+1322|La nulle peut être proposée après cinq coups
+1323|{1} réfléchit à la proposition de nulle…
+1324|{1} a accepté la nulle.
+1325|{1} a refusé la nulle.
+1326|{1} propose la nulle.
+1327|{1} a abandonné.
+1328|Le bot miroir
+1329|Miroir : {1}
+1330|Votre bot miroir
+1331|Chargement du bot miroir…
+1332|Connectez-vous pour créer un bot qui apprend à jouer comme vous.
+1333|Un adversaire qui apprend à jouer comme vous. Il part totalement à l'aveugle et ne regarde pas vos anciennes parties – il n'apprend que des parties jouées après sa création : vos ouvertures, la fréquence de vos prises et échecs, quand vous roquez et votre précision. Plus vous jouez, plus il vous ressemble.
+1334|Créer mon bot miroir
+1335|Créé le {1} · a appris de {2} {3} et {4} de vos coups · {5} positions dans votre répertoire · joue à votre niveau ({6})
+1336|Jouer contre le bot miroir
+1337|Jouer en Chess960 contre le bot miroir
+1338|Jouer contre mon bot miroir
+1339|Jouer contre le bot miroir de {1}
+1340|Repartir de zéro
+1341|Repartir de zéro ? Le bot miroir oublie tout ce qu'il a appris et recommence à apprendre à partir de maintenant.
+1342|Bot miroir contre bot miroir
+1343|N'a pas encore vu assez de vos coups pour reconnaître votre style.
+1344|Aime prendre ({1} des coups).
+1345|Prend rarement ({1} des coups).
+1346|Prend à un rythme normal ({1} des coups).
+1347|Donne souvent échec ({1} des coups).
+1348|Roque presque toujours.
+1349|Roque presque toujours{1}.
+1350|, en moyenne au coup {1}
+1351|Roque parfois.
+1352|Roque rarement.
+1353|Aime sortir la dame tôt.
+1354|Pièce préférée : {1}.
+1355|Précision d'environ {1}, il fait donc à peu près autant d'erreurs que vous.
+1356|A accepté la nulle dans {1} parties sur {2}.
+1357|A accepté la nulle dans {1} parties sur {2}{3}.
+1358|Abandonne quand c'est sans espoir.
+1359|Abandonne quand c'est sans espoir{1}.
+1360|(en moyenne {1} pions de moins)
+1361|N'abandonne presque jamais – joue jusqu'au mat.
+1362|Abandonne parfois, joue parfois jusqu'au mat.
+1363|Chargement des bots miroirs…
+1364|Il faut au moins deux joueurs avec un bot miroir. Créez le vôtre dans Jouer contre l'ordinateur.
+1365|Vers le bot miroir
+1366|Faites s'affronter les bots miroirs de deux joueurs et voyez quel style l'emporte. Chaque bot joue les ouvertures, le style et le niveau de son joueur – et propose la nulle ou abandonne comme lui.
+1367|Variante
+1368|Vitesse
+1369|Lent
+1370|Normal
+1371|Rapide
+1372|Lancer la partie
+1373|Choisissez deux joueurs différents.
+1374|Choisir d'autres joueurs
+1375|La partie commence…
+1376|La partie a été arrêtée après 150 coups.
+1377|{1} a proposé la nulle et {2} a accepté.
+1378|{1} a proposé la nulle, mais {2} a refusé.
+1379|Confidentialité et conditions
+1380|Dernière modification : 9 décembre 2026. Schack Online est un site gratuit sans publicité. Voici ce que nous conservons et pourquoi.
+1381|Ce qui est conservé
+1382|Votre nom d'utilisateur et votre mot de passe. Le mot de passe n'est jamais stocké en clair, seulement sous forme de hachage irréversible.
+1383|Un hachage de votre code de récupération, pour changer de mot de passe si vous l'oubliez.
+1384|Ce que vous choisissez de renseigner : pays, photo de profil, club et niveau.
+1385|Vos parties, votre classement, vos succès et vos statistiques.
+1386|Ce que vous écrivez aux autres : messages privés, chat, messages du forum, blogs et commentaires.
+1387|Vos amis, les joueurs que vous suivez ou avez bloqués, et les signalements que vous envoyez.
+1388|Le bot miroir : la date de sa création. Il déduit votre style de vos parties – rien de plus n'est conservé.
+1389|Nous ne conservons ni adresse e-mail, ni vrai nom, ni données de paiement, ni position. Les adresses IP ne servent que temporairement en mémoire pour bloquer les tentatives de mot de passe, et ne sont pas conservées.
+1390|Cookies et stockage dans le navigateur
+1391|À la connexion, un seul cookie (sid) vous garde connecté. Il ne sert pas au suivi. Les réglages comme le thème, la langue et l'échiquier sont stockés uniquement dans votre navigateur. Aucun cookie publicitaire ou d'analyse n'est utilisé.
+1392|Où sont les données
+1393|Le site est hébergé chez un hébergeur (Render) ; la base de données et les sauvegardes quotidiennes sont chez un service de base de données (Turso). Les polices viennent de Google Fonts, votre navigateur contacte donc Google au chargement.
+1394|Qui voit quoi
+1395|Votre nom d'utilisateur, classement, parties, profil et ce que vous écrivez dans les forums, blogs et chats sont visibles par les autres. Les messages privés ne sont vus que par vous et le destinataire – et par l'administrateur en cas de signalement. L'administrateur voit les signalements et les alertes de triche.
+1396|Supprimer votre compte
+1397|Dans Réglages, vous pouvez supprimer votre compte. Le compte, vos amis, messages privés, notifications, études, succès, votre bot miroir et vos données personnelles sont alors effacés. Vos parties restent, sans lien avec vous, car elles appartiennent aussi à l'adversaire. Ce que vous avez écrit dans les forums, blogs et chats reste mais apparaît comme écrit par « Compte supprimé ». Les sauvegardes sont écrasées au bout de sept jours.
+1398|Règles
+1399|Soyez bienveillant. Menaces, harcèlement, haine et spam sont interdits.
+1400|Aucune aide de moteurs ou d'autres personnes dans les parties classées. Les comptes tricheurs sont fermés.
+1401|Un compte par personne. Perdre exprès pour baisser son classement est interdit.
+1402|Les messages et comptes qui enfreignent les règles peuvent être supprimés sans préavis.
+1403|Le site est fourni tel quel, sans garantie. Les fonctionnalités peuvent changer ou disparaître.
+1404|Questions
+1405|Écrivez dans le forum sous « À propos du site », ou envoyez un message privé à l'administrateur.
+1406|Mot de passe oublié ?
+1407|Mot de passe oublié
+1408|Saisissez le code de récupération reçu à la création du compte. Si vous l'avez perdu, l'administrateur peut vous en donner un nouveau – écrivez-lui sur le forum.
+1409|Code de récupération (XXXX-XXXX-XXXX-XXXX)
+1410|Le mot de passe a été changé
+1411|Vous êtes connecté. L'ancien code ne fonctionne plus – voici le nouveau :
+1412|Retour à la connexion
+1413|Conservez le code en lieu sûr, par exemple dans un gestionnaire de mots de passe ou sur papier. Il permet de changer de mot de passe en cas d'oubli. Il n'est affiché que maintenant.
+1414|Copier
+1415|Copié.
+1416|Bienvenue !
+1417|Votre compte est créé. Voici votre code de récupération :
+1418|J'ai enregistré le code
+1419|En créant un compte, vous acceptez
+1420|les conditions et la politique de confidentialité
+1421|Code de récupération
+1422|Le code de récupération permet de changer de mot de passe en cas d'oubli. Si vous en créez un nouveau, l'ancien ne fonctionne plus.
+1423|Créer un nouveau code
+1424|Créer le code
+1425|Créez un nouveau code de récupération pour un joueur qui a perdu le sien. Envoyez-le-lui, par exemple en message privé. Vérifiez d'abord qu'il s'agit bien de la bonne personne.
+1426|Nouveau code pour {1} :
+1427|Nom d'utilisateur ou code de récupération incorrect.
+1428|Compte supprimé
+1429|Importer une partie
+1430|Importer une partie
+1431|Importer
+1432|Collez une partie au format PGN, par exemple exportée d'un autre site ou écrite à la main. Vous obtenez la même analyse que pour vos parties, avec des explications pour chaque coup.
+1433|Collez une partie d'un autre site et obtenez une analyse expliquant chaque coup.
+1434|J'avais
+1435|Enregistrer la partie sur mon compte (le bot miroir en apprendra aussi)
+1436|Impossible de lire la partie. Vérifiez qu'il s'agit d'un PGN valide.
+1437|La partie a trop peu de coups.
+1438|Seules les parties depuis la position de départ peuvent être enregistrées.
+1439|Inconnu
+1440|Répertoire d'ouvertures
+1441|Mon répertoire
+1442|Construisez ce que vous jouez avec les Blancs et les Noirs, entraînez-vous et voyez où vous déviez dans vos parties.
+1443|Connectez-vous pour construire votre répertoire.
+1444|Construire
+1445|S'entraîner
+1446|Enregistrez une ligne sur l'échiquier – vos coups et les réponses de l'adversaire – puis sauvegardez-la. Construisez ce que vous jouez avec {1} contre les réponses les plus courantes.
+1447|Jouez un coup sur l'échiquier.
+1448|Enregistrer la ligne
+1449|La ligne est enregistrée.
+1450|L'ordinateur joue les coups adverses de votre répertoire. Jouez votre coup.
+1451|Pas dans votre répertoire. Ici, vous jouez {1}.
+1452|Ligne terminée avec {1} erreurs.
+1453|Ligne terminée sans erreur !
+1454|Ligne suivante
+1455|Vos lignes ({1})
+1456|Aucune ligne pour l'instant.
+1457|Comparé à vos parties
+1458|Vous avez suivi le répertoire pendant l'ouverture dans {1} de vos {2} dernières parties avec les {3}.
+1459|Vous n'avez pas encore de parties avec les {1}.
+1460|Ici, vous avez dévié du répertoire :
+1461|Contre {1}
+1462| : au coup {1}, vous avez joué {2}, le répertoire dit {3}.
+1463|{1} ou {2}
+1464|Ouvertures que vous jouez souvent et qui ne sont pas dans le répertoire :
+1465|({1} parties)
+1466|Ajouter
+1467|Répertoire invalide.
+1468|Plus
+1469|Les tournois en Chess960 et dans les autres variantes comptent pour le classement de la variante.
+1470|{1} et vous êtes maintenant amis.
+1471|{1} veut être votre ami.
+1472|{1} a accepté votre demande d'ami.
+1473|Le match par équipes doit d'abord être accepté par l'autre club.
+1474|Seuls les membres des deux clubs peuvent participer au match par équipes.
+1475|Seuls les qualifiés du tournoi hebdomadaire peuvent jouer la finale.
+1476|Le match par équipes attend que le responsable du club défié l'accepte. Les membres des deux clubs peuvent déjà s'inscrire.
+1477|parties
+1478|partie

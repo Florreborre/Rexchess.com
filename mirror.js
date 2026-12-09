@@ -95,6 +95,9 @@ module.exports = (ctx) => {
     return { owner: u.username, createdAt: bot.created_at, rating: u.rating, rating960: u.v_960_g > 0 ? u.v_960 : u.rating, ...hit.profile };
   }
 
+  // Alla spelare som har en spegelbot, för spegelbot mot spegelbot.
+  const listQ = db.prepare('SELECT u.username, m.created_at FROM mirror_bots m JOIN users u ON u.id = m.user_id WHERE u.banned = 0 ORDER BY u.username COLLATE NOCASE LIMIT 300');
+  app.get('/api/mirrors', (req, res) => res.json({ mirrors: listQ.all() }));
   app.get('/api/mirror/:username', (req, res) => {
     const u = q.userByName.get(String(req.params.username));
     if (!u) return res.status(404).json({ error: 'Det finns ingen spelare med det namnet.' });

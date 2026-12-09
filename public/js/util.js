@@ -38,6 +38,12 @@ const ICONS = {
   download: [['path', { d: 'M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14' }]],
   film: [['rect', { x: 3.5, y: 4.5, width: 17, height: 15, rx: 2 }], ['path', { d: 'M7.5 4.5v15M16.5 4.5v15M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4' }]],
   compass: [['circle', { cx: 12, cy: 12, r: 8.5 }], ['path', { d: 'M15.5 8.5l-2 5-5 2 2-5z' }]],
+  keyboard: [['rect', { x: 2.5, y: 6, width: 19, height: 12, rx: 2 }], ['path', { d: 'M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6', 'stroke-width': 2.2 }]],
+  mic: [['rect', { x: 9, y: 3, width: 6, height: 11, rx: 3 }], ['path', { d: 'M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7' }]],
+  menu: [['path', { d: 'M4 7h16M4 12h16M4 17h16' }]],
+  board: [['rect', { x: 3.5, y: 3.5, width: 17, height: 17, rx: 1.5 }], ['path', { d: 'M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17' }]],
+  book: [['path', { d: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5' }]],
+  user: [['circle', { cx: 12, cy: 8, r: 4 }], ['path', { d: 'M4 21a8 8 0 0 1 16 0' }]],
 };
 // Visar ett element (t.ex. aktuellt drag i draglistan) genom att bara skrolla listan det ligger i – aldrig hela sidan.
 // scrollIntoView skrollar alla föräldrar, och på mobil (där draglistan ligger under brädet) hoppade sidan då ner efter varje drag.
@@ -60,7 +66,7 @@ export function icon(name, size = 18, cls = '') {
 }
 // Krona vid namnet för veckans mästare.
 export const crownEl = (on) => (on ? h('span.crown', { title: 'Veckans mästare' }, icon('crown', 15)) : null);
-export const settings = { pieces: 'cburnett', blind: false, board: 'marmor', sound: true, volume: 0.8, autoQueen: false, hints: true, coords: true, theme: 'auto', lang: 'sv' };
+export const settings = { moveInput: false, pieces: 'cburnett', blind: false, board: 'marmor', sound: true, volume: 0.8, autoQueen: false, hints: true, coords: true, theme: 'auto', lang: 'sv' };
 try { Object.assign(settings, JSON.parse(localStorage.getItem('settings') || '{}')); } catch { /* standardvärden */ }
 export function applySettings() {
   const [, light, dark] = BOARD_THEMES[settings.board] || BOARD_THEMES.marmor;

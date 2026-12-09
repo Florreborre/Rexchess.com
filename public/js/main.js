@@ -4,6 +4,9 @@ import { h, state, api, go, titleEl, playSound, userLink, applySettings, spriteL
 import { profileView } from './profile.js';
 import { tvView, explorerView, messagesView, headerIcons, refreshBadges } from './extra.js';
 import { initI18n } from './i18n.js';
+import { privacyView, recoverView, recoveryCodeBox } from './privacy.js';
+import { importView, repertoireView } from './prep.js';
+import { mirrorMatchView } from './mirrormatch.js';
 import { VARIANTS } from './variants.js';
 import { learnView, visionView } from './learn.js';
 import { studiesView, studyView } from './study.js';
@@ -48,6 +51,11 @@ const routes = [
   [/^\/explorer$/, explorerView],
   [/^\/messages(?:\/([^/]+))?$/, (ctx, u) => messagesView(ctx, u && decodeURIComponent(u))],
   [/^\/learn(?:\/([\w-]+))?$/, learnView],
+  [/^\/privacy$/, privacyView],
+  [/^\/import$/, importView],
+  [/^\/mirrormatch$/, mirrorMatchView],
+  [/^\/repertoire$/, repertoireView],
+  [/^\/recover$/, recoverView],
   [/^\/vision$/, visionView],
   [/^\/studies$/, studiesView],
   [/^\/study\/([\w-]+)$/, studyView],
@@ -80,6 +88,8 @@ function render() {
   go('/play');
 }
 
+// Mobilmenyns "Mer" stängs vid klick utanför.
+document.addEventListener('click', (e) => { const s = document.querySelector('.moresheet'); if (s && !s.hidden && !s.contains(e.target)) s.hidden = true; });
 function renderNav() {
   const hash = location.pathname;
   const link = (href, label) => h('a' + (hash.startsWith(href) ? '.active' : ''), { href }, label);
@@ -89,6 +99,16 @@ function renderNav() {
     state.user ? link(`/profile/${encodeURIComponent(state.user.username)}`, 'Min profil') : '',
     liveGames().length === 1 ? h('a.live', { href: `/game/${liveGames()[0].id}` }, h('span.livedot'), 'Pågående parti')
       : liveGames().length > 1 ? h('a.live', { href: `/game/${liveGames()[0].id}` }, h('span.livedot'), `${liveGames().length} pågående partier`) : '');
+  // Mobil: meny i botten med de viktigaste delarna och "Mer" för resten.
+  const live = liveGames();
+  const tab = (href, ic, label, extra) => h('a' + (hash.startsWith(href.split('/').slice(0, 2).join('/')) && href !== '/' ? '.active' : ''), { href }, icon(ic, 22), h('span', label), extra || null);
+  const sheet = h('div.moresheet', { hidden: true },
+    ...[...document.getElementById('nav').querySelectorAll('a')].map((a) => h('a', { href: a.getAttribute('href'), onclick: () => { sheet.hidden = true; } }, a.textContent)),
+    state.user ? h('a', { href: '/settings', onclick: () => { sheet.hidden = true; } }, 'Inställningar') : null);
+  document.getElementById('bottomnav').replaceChildren(
+    tab(live.length ? `/game/${live[0].id}` : '/play', 'board', 'Spela', live.length ? h('span.livedot') : null),
+    tab('/training', 'compass', 'Träna'), tab('/learn', 'book', 'Lär dig'), tab('/community', 'users', 'Gemenskap'),
+    h('button.morebtn', { type: 'button', onclick: (e) => { e.stopPropagation(); sheet.hidden = !sheet.hidden; } }, icon('menu', 22), h('span', 'Mer')), sheet);
   const box = document.getElementById('userbox');
   // Snabbknappar i sidhuvudet: mörkt/ljust läge och språk.
   const quick = [
@@ -138,10 +158,17 @@ function loginView() {
         onsubmit: async (e) => {
           e.preventDefault();
           try {
-            state.user = (await api(mode === 'login' ? '/api/login' : '/api/register', { username: user.value, password: pass.value, level: level.value, country: country.value })).user;
+            const r = await api(mode === 'login' ? '/api/login' : '/api/register', { username: user.value, password: pass.value, level: level.value, country: country.value });
+            state.user = r.user;
             connect();
-            go(state.after || '/play'); // tillbaka dit man var på väg, t.ex. en inbjudningslänk
+            const next = state.after || '/play'; // tillbaka dit man var på väg, t.ex. en inbjudningslänk
             state.after = null;
+            if (r.recoveryCode) { // nytt konto: visa återställningskoden en gång
+              el.replaceChildren(h('h2', 'Välkommen!'), h('p', 'Ditt konto är skapat. Här är din återställningskod:'), recoveryCodeBox(r.recoveryCode),
+                h('button.primary.big', { onclick: () => go(next) }, 'Jag har sparat koden'));
+              return;
+            }
+            go(next);
           } catch (err) { draw(err.message); }
         },
       },
@@ -149,8 +176,10 @@ function loginView() {
       mode === 'register' && h('label.depth', 'Din nivå ', level),
       mode === 'register' && h('label.depth', 'Land (valfritt) ', country),
       mode === 'register' && h('p.muted', 'Bara användarnamn och lösenord behövs – ingen e-post. Välj ungefär hur van du är, så får du lagom motstånd. Din rating visas efter fem rankade partier.'),
+      mode === 'register' && h('p.muted.small-note', 'Genom att skapa ett konto godkänner du ', h('a', { href: '/privacy' }, 'villkoren och integritetspolicyn'), '.'),
       error && h('p.error', error),
-      h('button.primary.big', { type: 'submit' }, mode === 'login' ? 'Logga in' : 'Skapa konto')));
+      h('button.primary.big', { type: 'submit' }, mode === 'login' ? 'Logga in' : 'Skapa konto'),
+      mode === 'login' && h('p', h('a', { href: '/recover' }, 'Glömt lösenordet?'))));
   };
   draw();
   return { el };

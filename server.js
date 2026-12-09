@@ -103,12 +103,15 @@ const SCHEMA = `
   CREATE TABLE IF NOT EXISTS blog_posts (id TEXT PRIMARY KEY, user_id INTEGER, username TEXT, title TEXT NOT NULL, body TEXT NOT NULL, game_id TEXT, created_at INTEGER NOT NULL, likes INTEGER NOT NULL DEFAULT 0);
   CREATE TABLE IF NOT EXISTS blog_comments (id TEXT PRIMARY KEY, post_id TEXT NOT NULL, user_id INTEGER, username TEXT, text TEXT NOT NULL, created_at INTEGER NOT NULL);
   CREATE TABLE IF NOT EXISTS blog_likes (post_id TEXT NOT NULL, user_id INTEGER NOT NULL, PRIMARY KEY (post_id, user_id));
+  CREATE TABLE IF NOT EXISTS chat_messages (room TEXT NOT NULL, user_id INTEGER, username TEXT, title TEXT, text TEXT NOT NULL, created_at INTEGER NOT NULL);
+  CREATE INDEX IF NOT EXISTS chat_room ON chat_messages(room, created_at);
+  CREATE TABLE IF NOT EXISTS repertoire (user_id INTEGER NOT NULL, color TEXT NOT NULL, data TEXT NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY (user_id, color));
   CREATE TABLE IF NOT EXISTS mirror_bots (user_id INTEGER PRIMARY KEY, created_at INTEGER NOT NULL);
   CREATE TABLE IF NOT EXISTS follows (follower_id INTEGER NOT NULL, followee_id INTEGER NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY (follower_id, followee_id));
 `;
 const TABLES = ['users', 'sessions', 'games', 'friendships', 'tournaments', 'tournament_players', 'achievements', 'seasons', 'clubs', 'club_members',
   'reports', 'blocks', 'flags', 'corr_games', 'migrations', 'messages', 'notifications', 'studies', 'league', 'league_tier', 'challenge_claims', 'puzzle_log',
-  'club_match_results', 'club_league_champions', 'final_players', 'forum_threads', 'forum_posts', 'blog_posts', 'blog_comments', 'blog_likes', 'follows', 'mirror_bots'];
+  'club_match_results', 'club_league_champions', 'final_players', 'forum_threads', 'forum_posts', 'blog_posts', 'blog_comments', 'blog_likes', 'follows', 'mirror_bots', 'chat_messages', 'repertoire'];
 const CLASSES = ['bullet', 'blitz', 'rapid'];
 const EXTRA_COLUMNS = [['games', 'tournament_id TEXT'], ['games', 'white_acc REAL'], ['games', 'black_acc REAL'], ['games', 'quality REAL'],
   ['users', `peak INTEGER NOT NULL DEFAULT ${START_RATING}`], ['users', 'trophies INTEGER NOT NULL DEFAULT 0'],
@@ -121,8 +124,9 @@ const EXTRA_COLUMNS = [['games', 'tournament_id TEXT'], ['games', 'white_acc REA
   ['users', 'crown_until INTEGER NOT NULL DEFAULT 0'], ['users', 'weekly_wins INTEGER NOT NULL DEFAULT 0'], ['tournaments', 'weekly INTEGER NOT NULL DEFAULT 0'],
   ['tournaments', "format TEXT NOT NULL DEFAULT 'arena'"], ['tournaments', 'rounds INTEGER NOT NULL DEFAULT 0'], ['tournaments', 'round INTEGER NOT NULL DEFAULT 0'],
   ['tournament_players', 'out INTEGER NOT NULL DEFAULT 0'],
-  ['users', 'stars INTEGER NOT NULL DEFAULT 0'], ['tournaments', 'variant TEXT'], ['games', 'analysis TEXT'], ['games', 't1_w REAL'], ['games', 't1_b REAL'], ['tournaments', 'final INTEGER NOT NULL DEFAULT 0'],
-  ...VARIANT_KEYS.flatMap((v) => [['users', `${vcol(v)} INTEGER NOT NULL DEFAULT 0`], ['users', `${vcol(v)}_g INTEGER NOT NULL DEFAULT 0`]])];
+  ['users', 'stars INTEGER NOT NULL DEFAULT 0'], ['tournaments', 'variant TEXT'], ['users', 'recovery_hash TEXT'],
+  ...CLASSES.flatMap((k) => [['users', `rd_${k} REAL NOT NULL DEFAULT 0`], ['users', `vol_${k} REAL NOT NULL DEFAULT 0`]]), ['games', 'analysis TEXT'], ['games', 't1_w REAL'], ['games', 't1_b REAL'], ['tournaments', 'final INTEGER NOT NULL DEFAULT 0'],
+  ...VARIANT_KEYS.flatMap((v) => [['users', `${vcol(v)} INTEGER NOT NULL DEFAULT 0`], ['users', `${vcol(v)}_g INTEGER NOT NULL DEFAULT 0`], ['users', `${vcol(v)}_rd REAL NOT NULL DEFAULT 0`], ['users', `${vcol(v)}_vol REAL NOT NULL DEFAULT 0`]])];
 db.exec(SCHEMA);
 for (const [table, col] of EXTRA_COLUMNS) {
   try { db.exec(`ALTER TABLE ${table} ADD COLUMN ${col}`); } catch { /* kolumnen finns redan */ }
@@ -232,10 +236,23 @@ const tVariant = mirrored('UPDATE tournaments SET variant = ? WHERE id = ?');
 // PLACEMENT_GAMES rankade partier; fram till dess syns "?" och spelaren står inte på topplistan.
 const START_LEVELS = { new: 600, beginner: 800, intermediate: 1200, advanced: 1600, expert: 2000 };
 const PLACEMENT_GAMES = 5;
+// Glömt lösenord: varje konto får en återställningskod (visas en gång). Bara ett hashvärde av koden sparas.
+const setRecovery = mirrored('UPDATE users SET recovery_hash = ? WHERE id = ?');
+const setPass = mirrored('UPDATE users SET pass_hash = ?, salt = ? WHERE id = ?');
+const dropSessions = mirrored('DELETE FROM sessions WHERE user_id = ?');
+const normCode = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+function issueRecovery(uid) {
+  const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', bytes = crypto.randomBytes(16);
+  const raw = [...bytes].map((x) => ABC[x % ABC.length]).join('');
+  setRecovery.run(sha256(raw), uid);
+  return raw.match(/.{4}/g).join('-');
+}
 const setStart = mirrored('UPDATE users SET rating = ?, peak = ?, country = ? WHERE id = ?');
 const setAvatar = mirrored('UPDATE users SET avatar = ?, avatar_v = ? WHERE id = ?');
 const setVariant = mirrored('UPDATE games SET variant = ?, start_fen = ? WHERE id = ?');
 const setPhases = mirrored('UPDATE games SET acc_phases = ? WHERE id = ?');
+const setGlicko = Object.fromEntries([...CLASSES.map((k) => [k, [`rd_${k}`, `vol_${k}`]]), ...VARIANT_KEYS.map((v) => [v, [`${vcol(v)}_rd`, `${vcol(v)}_vol`]])]
+  .map(([k, [rd, vol]]) => [k, mirrored(`UPDATE users SET ${rd} = ?, ${vol} = ? WHERE id = ?`)]));
 const setAnalysis = mirrored('UPDATE games SET analysis = ?, t1_w = ?, t1_b = ? WHERE id = ?');
 const updateVariant = Object.fromEntries(VARIANT_KEYS.map((v) => [v, mirrored(`UPDATE users SET ${vcol(v)} = ?, ${vcol(v)}_g = ${vcol(v)}_g + 1 WHERE id = ?`)]));
 // Variantrating: börjar på spelarens vanliga rating första gången.
@@ -326,6 +343,40 @@ function rateLimited(req) {
   return ++a.count > 20;
 }
 
+// Glicko-2 (samma system som de stora schacksajterna). Förutom ratingen har varje spelare en osäkerhet (RD) och en
+// volatilitet. Ny eller osäker spelare: ratingen rör sig mycket. Etablerad spelare: små, stabila ändringar.
+// Varje parti räknas som en egen ratingperiod. https://www.glicko.net/glicko/glicko2.pdf
+const GLICKO_SCALE = 173.7178, GLICKO_TAU = 0.5;
+function glicko2(r, rd, vol, ro, rdo, s) {
+  const mu = (r - 1500) / GLICKO_SCALE, phi = rd / GLICKO_SCALE, muj = (ro - 1500) / GLICKO_SCALE, phij = rdo / GLICKO_SCALE;
+  const g = 1 / Math.sqrt(1 + (3 * phij * phij) / (Math.PI * Math.PI));
+  const E = 1 / (1 + Math.exp(-g * (mu - muj)));
+  const v = 1 / (g * g * E * (1 - E));
+  const delta = v * g * (s - E);
+  const a = Math.log(vol * vol);
+  const f = (x) => { const ex = Math.exp(x); return (ex * (delta * delta - phi * phi - v - ex)) / (2 * (phi * phi + v + ex) ** 2) - (x - a) / (GLICKO_TAU * GLICKO_TAU); };
+  let A = a, B;
+  if (delta * delta > phi * phi + v) B = Math.log(delta * delta - phi * phi - v);
+  else { let k = 1; while (f(a - k * GLICKO_TAU) < 0 && k < 100) k++; B = a - k * GLICKO_TAU; }
+  let fA = f(A), fB = f(B);
+  for (let i = 0; i < 100 && Math.abs(B - A) > 1e-6; i++) {
+    const C = A + ((A - B) * fA) / (fB - fA), fC = f(C);
+    if (fC * fB <= 0) { A = B; fA = fB; } else fA /= 2;
+    B = C; fB = fC;
+  }
+  const volNew = Math.exp(A / 2);
+  const phiStar = Math.sqrt(phi * phi + volNew * volNew);
+  const phiNew = 1 / Math.sqrt(1 / (phiStar * phiStar) + 1 / v);
+  const muNew = mu + phiNew * phiNew * g * (s - E);
+  return { r: Math.max(100, Math.round(muNew * GLICKO_SCALE + 1500)), rd: Math.max(45, Math.min(350, phiNew * GLICKO_SCALE)), vol: Math.min(0.1, volNew) };
+}
+// Osäkerheten för konton från före Glicko-2: uppskattas från hur många partier man har spelat.
+const rdOf = (u, col, games) => (u[col] > 0 ? u[col] : games >= 30 ? 80 : games >= 10 ? 150 : games >= 5 ? 220 : 350);
+const volOf = (u, col) => (u[col] > 0 ? u[col] : 0.06);
+function rateGame(w, b, sw, rw, rb, rdCol, volCol, gamesW, gamesB) {
+  const pw = { rd: rdOf(w, rdCol, gamesW), vol: volOf(w, volCol) }, pb = { rd: rdOf(b, rdCol, gamesB), vol: volOf(b, volCol) };
+  return [glicko2(rw, pw.rd, pw.vol, rb, pb.rd, sw), glicko2(rb, pb.rd, pb.vol, rw, pw.rd, 1 - sw)];
+}
 function elo(ra, rb, score, gamesPlayed) {
   const k = gamesPlayed < PLACEMENT_GAMES ? 64 : gamesPlayed < 30 ? 40 : 20; // placeringspartierna flyttar ratingen snabbt
   const expected = 1 / (1 + 10 ** ((rb - ra) / 400));
@@ -381,9 +432,36 @@ app.post('/api/register', async (req, res) => {
   const country = /^[A-Z]{2}$/.test(String(req.body?.country || '')) ? String(req.body.country) : null;
   setStart.run(start, start, country, Number(info.lastInsertRowid));
   startSession(req, res, Number(info.lastInsertRowid));
-  res.json({ user: publicUser(q.userById.get(Number(info.lastInsertRowid))) });
+  res.json({ user: publicUser(q.userById.get(Number(info.lastInsertRowid))), recoveryCode: issueRecovery(Number(info.lastInsertRowid)) });
 });
 
+// Nytt lösenord med återställningskoden. Koden kan bara användas en gång; en ny kod ges direkt.
+app.post('/api/recover', async (req, res) => {
+  if (rateLimited(req)) return res.status(429).json({ error: 'För många försök. Vänta en stund.' });
+  const user = q.userByName.get(String(req.body?.username || '').trim());
+  const code = normCode(req.body?.code), password = String(req.body?.password || '');
+  const ok = user && user.recovery_hash && code.length === 16 && crypto.timingSafeEqual(Buffer.from(sha256(code)), Buffer.from(user.recovery_hash));
+  if (!ok) return res.status(401).json({ error: 'Fel användarnamn eller återställningskod.' });
+  if (password.length < 6 || password.length > 200) return res.status(400).json({ error: 'Lösenordet måste vara minst 6 tecken.' });
+  if (user.banned) return res.status(403).json({ error: 'Kontot är avstängt.' });
+  const salt = crypto.randomBytes(16).toString('hex');
+  setPass.run(await hashPassword(password, salt), salt, user.id);
+  dropSessions.run(user.id); // logga ut överallt
+  startSession(req, res, user.id);
+  res.json({ user: publicUser(q.userById.get(user.id)), recoveryCode: issueRecovery(user.id) });
+});
+// Ny återställningskod (kräver lösenordet), eller åt en annan spelare om man är administratör.
+app.post('/api/account/recovery', async (req, res) => {
+  if (!needUser(req, res)) return;
+  if (req.body?.username && req.user.is_admin) {
+    const u = q.userByName.get(String(req.body.username));
+    if (!u) return res.status(404).json({ error: 'Det finns ingen spelare med det namnet.' });
+    return res.json({ username: u.username, recoveryCode: issueRecovery(u.id) });
+  }
+  const hash = await hashPassword(String(req.body?.password || ''), req.user.salt);
+  if (!crypto.timingSafeEqual(Buffer.from(hash), Buffer.from(req.user.pass_hash))) return res.status(401).json({ error: 'Lösenordet stämmer inte.' });
+  res.json({ recoveryCode: issueRecovery(req.user.id) });
+});
 app.post('/api/login', async (req, res) => {
   if (rateLimited(req)) return res.status(429).json({ error: 'För många försök. Vänta en stund.' });
   const user = q.userByName.get(String(req.body?.username || '').trim());
@@ -476,6 +554,7 @@ app.post('/api/games/bot', (req, res) => {
   else if (chess.isDraw()) [result, reason] = ['1/2-1/2', drawReason(chess)];
   else if (resigned) [result, reason] = [playerColor === 'w' ? '0-1' : '1-0', 'resign'];
   else if (req.body?.botResigned) [result, reason] = [playerColor === 'w' ? '1-0' : '0-1', 'resign'];
+  else if (['w', 'b'].includes(req.body?.timeout)) [result, reason] = [req.body.timeout === 'w' ? '0-1' : '1-0', 'timeout'];
   else if (req.body?.drawAgreed && moves.length >= 10) [result, reason] = ['1/2-1/2', 'agreement'];
   else return res.status(400).json({ error: 'Partiet är inte slut.' });
   const bot = { name: String(botName || 'Dator').slice(0, 30), rating: Math.max(100, Math.min(3500, Number(botRating) || 0)) };
@@ -905,7 +984,10 @@ function endGame(g, result, reason) {
   const sw = result === '1-0' ? 1 : result === '0-1' ? 0 : 0.5;
   if (ratedVariant(g.variant) && !g.simul) { // schackvarianter och Chess960: egen rating per variant, påverkar inte den vanliga ratingen
     const v = g.variant, [rw, rb] = [variantRating(w, v), variantRating(b, v)];
-    const nw = elo(rw, rb, sw, w[vcol(v) + '_g']), nb = elo(rb, rw, 1 - sw, b[vcol(v) + '_g']);
+    const [gw, gb] = rateGame(w, b, sw, rw, rb, vcol(v) + '_rd', vcol(v) + '_vol', w[vcol(v) + '_g'], b[vcol(v) + '_g']);
+    const nw = gw.r, nb = gb.r;
+    setGlicko[v].run(gw.rd, gw.vol, w.id);
+    setGlicko[v].run(gb.rd, gb.vol, b.id);
     updateVariant[v].run(nw, w.id);
     updateVariant[v].run(nb, b.id);
     q.insertGame.run(g.id, w.id, b.id, w.username, b.username, rw, rb, nw - rw, nb - rb, result, reason, g.chess.history().join(' '),
@@ -931,8 +1013,10 @@ function endGame(g, result, reason) {
   }
   // Varje betänketidsklass (bullet, blixt, snabb) har sin egen rating. Den sammanlagda är snittet av de klasser man har spelat.
   const k = g.cls, [rw, rb] = [classRating(w, k), classRating(b, k)];
-  const nw = elo(rw, rb, sw, w['g_' + k]);
-  const nb = elo(rb, rw, 1 - sw, b['g_' + k]);
+  const [gw, gb] = rateGame(w, b, sw, rw, rb, 'rd_' + k, 'vol_' + k, w['g_' + k], b['g_' + k]);
+  const nw = gw.r, nb = gb.r;
+  setGlicko[k].run(gw.rd, gw.vol, w.id);
+  setGlicko[k].run(gb.rd, gb.vol, b.id);
   const overall = (u, mine) => {
     const rs = CLASSES.filter((c) => c === k || u['g_' + c] > 0).map((c) => (c === k ? mine : u['r_' + c]));
     return Math.round(rs.reduce((x, y) => x + y, 0) / rs.length);
@@ -1081,6 +1165,7 @@ ctx.notify = features2.notify; // så att features.js kan skicka aviseringar (pr
 const features3 = require('./features3')({ ...ctx, features, notify: features2.notify, remote, TABLES, VARIANT_KEYS, features2Match: features2.matchScore });
 ctx.onGameStart = features3.onGameStart;
 require('./mirror')({ ...ctx, features }); // spegelboten
+require('./repertoire')(ctx); // import av partier och öppningsrepertoar
 ctx.after3 = features3.afterGame;
 ctx.onPuzzle = features3.onPuzzle;
 // Engångsåtgärder på databasen. Varje åtgärd körs en enda gång; att den har körts sparas i tabellen migrations

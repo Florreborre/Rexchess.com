@@ -1,6 +1,7 @@
 // Spelvyer: lobby, onlineparti och parti mot datorn.
 import { Chess } from '/vendor/chess.js';
-import { h, state, api, fmtClock, REASONS, playSound, moveSound, endSound, roman, go, flagOf, avatarImg, icon, pieceSvg, settings, keepVisible } from './util.js';
+import { h, state, api, fmtClock, REASONS, playSound, moveSound, endSound, roman, go, flagOf, avatarImg, icon, pieceSvg, settings, keepVisible, saveSettings } from './util.js';
+import { parseMove, speech } from './moveinput.js';
 import { gotwCard, topCard } from './social.js';
 import { finalCard } from './community.js';
 import { chatBox } from './chat.js';
@@ -70,15 +71,43 @@ export class GameScreen {
     this.moveList = h('div.movelist');
     this.panel = h('div.panel');
     const nav = (name, title, fn) => h('button.icon', { title, onclick: () => { fn(); this.render(); } }, icon(name, 18));
+    // Skriv eller säg ditt drag: "e4", "Sf3", "e2e4", "springare f3", "kort rockad".
+    this.inputMsg = h('span.muted.inputmsg');
+    this.moveInput = h('input', { placeholder: 'Skriv ditt drag, t.ex. e4 eller Sf3', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, 'aria-label': 'Skriv ditt drag' });
+    const tryText = (texts) => {
+      for (const t of texts) {
+        const r = parseMove(t, this.chess);
+        if (r?.move) {
+          if (this.viewPly !== this.moves.length || !this.model?.movable) { this.inputMsg.textContent = 'Det är inte din tur.'; return false; }
+          this.inputMsg.textContent = '';
+          this.onMove(r.move.from, r.move.to, r.move.promotion, r.move.drop);
+          return true;
+        }
+      }
+      const r = parseMove(texts[0], this.chess);
+      this.inputMsg.textContent = r?.error || `Förstod inte "${texts[0]}".`;
+      return false;
+    };
+    const mic = h('button.icon', { type: 'button', title: 'Säg ditt drag', hidden: !(window.SpeechRecognition || window.webkitSpeechRecognition) }, icon('mic', 18));
+    mic.onclick = () => {
+      const rec = speech(settings.lang, (alts) => { this.moveInput.value = alts[0]; if (tryText(alts)) this.moveInput.value = ''; }, () => mic.classList.remove('active'));
+      if (!rec) return;
+      mic.classList.add('active'); this.inputMsg.textContent = 'Lyssnar…';
+      try { rec.start(); } catch { mic.classList.remove('active'); }
+    };
+    this.inputRow = h('form.moveinput', { hidden: !settings.moveInput, onsubmit: (e) => { e.preventDefault(); if (tryText([this.moveInput.value])) this.moveInput.value = ''; } },
+      this.moveInput, mic, h('button.small', { type: 'submit' }, 'Dra'), this.inputMsg);
     this.el = h('div.game-layout',
       h('div.board-col', this.top.el, this.topPocket, this.board.el, this.bottomPocket, this.bottom.el),
       this.side = h('div.side', this.status, this.moveList,
         h('div.navrow',
+          h('button.icon' + (settings.moveInput ? '.active' : ''), { title: 'Skriv eller säg dragen', onclick: (e) => { const on = this.inputRow.hidden; this.inputRow.hidden = !on; e.currentTarget.classList.toggle('active', on); saveSettings({ moveInput: on }); if (on) this.moveInput.focus(); } }, icon('keyboard', 18)),
           h('button.icon' + (this.blind ? '.active' : ''), { title: 'Dölj pjäserna (blindschack)', onclick: (e) => { this.blind = !this.blind; this.board.el.classList.toggle('blind', this.blind); e.currentTarget.classList.toggle('active', this.blind); } }, icon('compass', 18)),
           nav('first', 'Första', () => (this.viewPly = 0)),
           nav('prev', 'Föregående', () => (this.viewPly = Math.max(0, this.viewPly - 1))),
           nav('next', 'Nästa', () => (this.viewPly = Math.min(this.moves.length, this.viewPly + 1))),
           nav('last', 'Sista', () => (this.viewPly = this.moves.length))),
+        this.inputRow,
         this.panel));
     this.onKey = (e) => {
       if (e.target.matches?.('input, textarea')) return;
@@ -524,6 +553,19 @@ function chessFrom(moves, fen, variant = null) {
   return c;
 }
 
+// Klocka mot datorn: dra av tiden för den som just drog och lägg till tillägget.
+const BOT_TCS = [[null, 'Ingen klocka'], ['3+2', '3+2'], ['5+3', '5+3'], ['10+5', '10+5'], ['15+10', '15+10']];
+function newBot(o) {
+  const b = { moves: [], over: null, thinking: false, savedId: null, draw: null, ...o };
+  if (b.tc) { const [m, i] = b.tc.split('+').map(Number); b.clocks = { w: m * 60000, b: m * 60000 }; b.inc = i * 1000; b.lastTs = performance.now(); }
+  return b;
+}
+function clockMove(b, color) {
+  if (!b.clocks || b.over) return;
+  const now = performance.now();
+  b.clocks[color] = Math.max(0, b.clocks[color] - (now - b.lastTs)) + b.inc;
+  b.lastTs = now;
+}
 function botAfterMove(b) {
   const c = chessFrom(b.moves, b.startFen, b.variant);
   if (c.isCheckmate()) b.over = { result: c.turn() === 'w' ? '0-1' : '1-0', reason: 'checkmate' };
@@ -550,6 +592,7 @@ async function botThink(b) {
     b.draw?.();
     return;
   }
+  clockMove(b, c.turn());
   b.moves.push(c.move(mv).san);
   b.playerOffer = false;
   if (b.cfg.mirror && mv.eval != null && mirrorShouldOfferDraw(b.cfg.mirror, mv.eval, Math.ceil(b.moves.length / 2), b)) b.botOffer = true;
@@ -559,23 +602,63 @@ function botFinish(b, extra = {}) {
   const resigned = extra === true || !!extra.resigned;
   playSound(endSound(b.over, b.color));
   if (state.user && (!b.startFen || b.variant === '960') && b.moves.length >= 2) {
-    api('/api/games/bot', { moves: b.moves, playerColor: b.color, botName: b.cfg.name, botRating: b.cfg.rating, resigned, botResigned: !!extra.botResigned, drawAgreed: !!extra.drawAgreed, variant: b.variant, startFen: b.variant === '960' ? b.startFen : undefined })
+    api('/api/games/bot', { moves: b.moves, playerColor: b.color, botName: b.cfg.name, botRating: b.cfg.rating, resigned, botResigned: !!extra.botResigned, drawAgreed: !!extra.drawAgreed, timeout: extra.timeout || null, variant: b.variant, startFen: b.variant === '960' ? b.startFen : undefined })
       .then((r) => { b.savedId = r.id; b.draw?.(); })
       .catch(() => {});
   }
 }
 
+// Tränarläget: innan datorn svarar kontrolleras spelarens drag. Är det ett misstag eller en blunder visas varför,
+// och man kan ta tillbaka draget. Samma förklaringar som i partianalysen.
+const winPct = (s) => (s.mate != null ? (s.mate > 0 ? 100 : 0) : 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * s.cp)) - 1));
+async function coachCheck(b, mv, fenBefore, fenXBefore, chessAfter) {
+  b.checking = true;
+  b.draw?.();
+  try {
+    const eng = getEngine(), is960 = b.variant === '960';
+    const line = (r) => { const l = r.lines[0] || { cp: 0, pv: [] }; return { score: { cp: l.cp, mate: l.mate }, pv: l.pv }; };
+    const before = line(await eng.search(is960 ? fenXBefore : fenBefore, { depth: 12, chess960: is960 }));
+    const after = chessAfter.isGameOver() ? null : line(await eng.search(is960 ? chessAfter.fenX() : chessAfter.fen(), { depth: 12, chess960: is960 }));
+    if (bot !== b || b.over) return;
+    const loss = after ? winPct(before.score) - (100 - winPct(after.score)) : 0;
+    if (loss >= 12) {
+      const { badReasons, bestReasons } = await import('./explain.js');
+      let why = [], bestWhy = [], best = null;
+      try { why = badReasons({ mv, fenBefore, fenAfter: chessAfter.fen(), before, after }); } catch { /* ingen förklaring */ }
+      try { bestWhy = bestReasons({ fenBefore, before, ply: b.moves.length - 1, threatMate: after?.score?.mate > 0 }); } catch { /* */ }
+      try { const t = new Chess(fenBefore), u = before.pv[0]; best = t.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san; } catch { /* */ }
+      b.coachWarn = { san: mv.san, kind: loss >= 20 ? 'en blunder' : 'ett misstag', why, best, bestWhy };
+    }
+  } finally { b.checking = false; }
+  if (b.coachWarn) b.draw?.();
+  else botAfterMove(b);
+}
+
 export function botView(ctx) {
   if (!bot) return botSetup(ctx);
   const b = bot;
+  // Klockan: den som har tiden igång och når noll förlorar.
+  const flagTimer = setInterval(() => {
+    if (!b.clocks || b.over || bot !== b) return;
+    const turn = chessFrom(b.moves, b.startFen, b.variant).turn(), left = b.clocks[turn] - (performance.now() - b.lastTs);
+    if (left > 0) return;
+    b.clocks[turn] = 0;
+    b.over = { result: turn === 'w' ? '0-1' : '1-0', reason: 'timeout' };
+    b.note = turn === b.color ? 'Din tid tog slut.' : `${b.cfg.name}s tid tog slut.`;
+    botFinish(b, { timeout: turn });
+    b.draw?.();
+  }, 200);
   const meName = state.user?.username || 'Gäst';
   const screen = new GameScreen({
     onMove(from, to, promotion) {
-      if (b.over || b.thinking) return;
+      if (b.over || b.thinking || b.checking || b.coachWarn) return;
+      const fenBefore = screen.chess.fen(), fenX = screen.chess.fenX?.();
       let mv;
       try { mv = screen.chess.move({ from, to, promotion }); } catch { return; }
       b.botOffer = false; // ett drag är ett nej till botens remierbjudande
+      clockMove(b, b.color);
       b.moves.push(mv.san);
+      if (b.coach) return coachCheck(b, mv, fenBefore, fenX, screen.chess);
       botAfterMove(b);
     },
   });
@@ -604,6 +687,13 @@ export function botView(ctx) {
     } else {
       const agree = () => { b.botOffer = false; b.over = { result: '1/2-1/2', reason: 'agreement' }; botFinish(b, { drawAgreed: true }); b.draw(); };
       panel = [
+        b.checking && h('p.muted', 'Tränaren tittar på ditt drag…'),
+        b.coachWarn && h('div.offer.coachwarn', h('strong', `Tränaren: ${b.coachWarn.san} är ${b.coachWarn.kind}.`),
+          b.coachWarn.why.length > 0 && h('ul.why', b.coachWarn.why.slice(0, 2).map((t) => h('li', t))),
+          b.coachWarn.best && h('p', 'Bättre var ', h('strong', b.coachWarn.best), '.'),
+          b.coachWarn.bestWhy.length > 0 && h('ul.why.best', b.coachWarn.bestWhy.map((t) => h('li', t))),
+          h('div.btnrow', h('button.primary', { onclick: () => { b.moves.pop(); b.coachWarn = null; b.draw(); } }, 'Ta tillbaka draget'),
+            h('button', { onclick: () => { b.coachWarn = null; botAfterMove(b); } }, 'Spela ändå'))),
         b.botOffer && h('div.offer', `${b.cfg.name} erbjuder remi.`,
           h('div.btnrow', h('button.primary', { onclick: agree }, 'Acceptera'), h('button', { onclick: () => { b.botOffer = false; b.draw(); } }, 'Avböj'))),
         b.note && h('p.muted', b.note),
@@ -626,7 +716,7 @@ export function botView(ctx) {
         }, 'Erbjud remi'),
         h('button', {
           disabled: b.thinking || b.moves.length < (b.color === 'w' ? 2 : 3),
-          onclick: () => { b.moves.splice(-2); Object.assign(b, { botOffer: false, playerOffer: false, note: null, lowCount: 0, evenCount: 0 }); b.draw(); },
+          onclick: () => { b.moves.splice(-2); Object.assign(b, { botOffer: false, playerOffer: false, note: null, lowCount: 0, evenCount: 0, coachWarn: null }); if (b.clocks) b.lastTs = performance.now(); b.draw(); },
         }, 'Ångra drag'),
         confirmButton('Ge upp', () => {
           b.over = { result: b.color === 'w' ? '0-1' : '1-0', reason: 'resign' };
@@ -635,21 +725,21 @@ export function botView(ctx) {
         }))].filter(Boolean);
     }
     screen.update({
-      moves: b.moves, startFen: b.startFen, variant: b.variant, orientation: b.color, movable: !b.over && !b.thinking && turn === b.color ? b.color : null,
-      premovable: !b.over && (b.thinking || turn !== b.color) ? b.color : null,
-      top: it, bottom: me, clocks: null,
-      status: (b.variant === '960' ? 'Chess960 · ' : '') + (b.over ? 'Partiet är slut' : b.thinking ? `${b.cfg.name} tänker…` : 'Din tur'),
+      moves: b.moves, startFen: b.startFen, variant: b.variant, orientation: b.color, movable: !b.over && !b.thinking && !b.checking && !b.coachWarn && turn === b.color ? b.color : null,
+      premovable: !b.over && !b.coach && (b.thinking || turn !== b.color) ? b.color : null,
+      top: it, bottom: me, clocks: b.clocks ? { w: b.clocks.w, b: b.clocks.b, running: b.over ? null : turn, at: b.lastTs } : null,
+      status: (b.variant === '960' ? 'Chess960 · ' : '') + (b.tc ? `${b.tc} · ` : '') + (b.coach ? 'tränarläge · ' : '') + (b.over ? 'Partiet är slut' : b.thinking ? `${b.cfg.name} tänker…` : 'Din tur'),
       panel,
     });
   };
   b.draw();
   if (!b.over && !b.thinking && chessFrom(b.moves, b.startFen, b.variant).turn() !== b.color) botThink(b);
-  return { el: screen.el, destroy() { b.draw = null; screen.destroy(); } };
+  return { el: screen.el, destroy() { b.draw = null; clearInterval(flagTimer); screen.destroy(); } };
 }
 
 // Startar ett parti mot datorn från en given ställning (används av slutspelsträningen).
 export function startBotGame({ cfg, color, startFen }) {
-  bot = { cfg, color, startFen, moves: [], over: null, thinking: false, savedId: null, draw: null };
+  bot = newBot({ cfg, color, startFen });
   playSound('start');
   go('/bot');
 }
@@ -659,12 +749,13 @@ export function startMirrorGame(profile, variant = null, color = null) {
   const is960 = variant === '960';
   const cfg = { name: `Spegel: ${profile.owner}`, rating: mirrorRating(profile, is960), mirror: profile };
   const mine = color || (Math.random() < 0.5 ? 'w' : 'b');
-  bot = { cfg, color: mine, moves: [], over: null, thinking: false, savedId: null, draw: null, variant: is960 ? '960' : null, startFen: is960 ? random960Fen() : undefined };
+  bot = newBot({ cfg, color: mine, variant: is960 ? '960' : null, startFen: is960 ? random960Fen() : undefined, tc: botCoach ? null : botTc, coach: botCoach });
   playSound('start');
   go('/bot');
 }
 
 let botVariant = null; // null = vanligt schack, '960' = Chess960
+let botTc = null, botCoach = false; // betänketid och tränarläge
 function botSetup(ctx) {
   let chosen = BOTS[5], color = 'w', mirror = undefined;
   const el = h('div.card.wide');
@@ -684,6 +775,7 @@ function botSetup(ctx) {
       h('ul.why', describeStyle(s).map((t) => h('li', t))),
       h('div.btnrow.left',
         h('button.primary', { onclick: () => startMirrorGame(mirror, botVariant, color === 'r' ? null : color) }, botVariant === '960' ? 'Spela Chess960 mot spegelboten' : 'Spela mot spegelboten'),
+        h('a.btn.small', { href: '/mirrormatch' }, 'Spegelbot mot spegelbot'),
         h('button.small', { onclick: () => confirm('Börja om från noll? Spegelboten glömmer allt den har lärt sig och börjar lära sig igen från och med nu.') && api('/api/mirror', {}).then((r) => { mirror = r.mirror; draw(); }) }, 'Börja om från noll')));
   };
   const custom = h('input.num', { type: 'number', min: 250, max: 3200, step: 50, value: 1500 });
@@ -700,13 +792,17 @@ function botSetup(ctx) {
       h('h3', 'Egen styrka'),
       h('form.inline', { onsubmit: (e) => { e.preventDefault(); chosen = botFromElo(Math.max(250, Math.min(3200, Math.round(Number(custom.value)) || 1200))); draw(); } },
         custom, h('button', { type: 'submit' }, 'Välj den styrkan')),
+      h('h3', 'Betänketid'),
+      h('div.tabs.small.wrap', BOT_TCS.map(([v, label]) => h('button' + (botTc === v && !botCoach ? '.active' : ''), { disabled: botCoach, onclick: () => { botTc = v; draw(); } }, label))),
+      h('label.check', h('input', { type: 'checkbox', checked: botCoach, onchange: (e) => { botCoach = e.target.checked; draw(); } }),
+        ' Tränarläge: varnar när du är på väg att göra ett misstag och förklarar varför (utan klocka)'),
       h('h3', 'Din färg'),
       h('div.btnrow', [['w', 'Vit'], ['r', 'Slumpa'], ['b', 'Svart']].map(([c, label]) =>
         h('button' + (color === c ? '.active' : ''), { onclick: () => { color = c; draw(); } }, label))),
       h('button.primary.big', {
         onclick: () => {
           const mine = color === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
-          bot = { cfg: chosen, color: mine, moves: [], over: null, thinking: false, savedId: null, draw: null, variant: botVariant, startFen: botVariant === '960' ? random960Fen() : undefined };
+          bot = newBot({ cfg: chosen, color: mine, variant: botVariant, startFen: botVariant === '960' ? random960Fen() : undefined, tc: botCoach ? null : botTc, coach: botCoach });
           playSound('start');
           ctx.refresh();
         },

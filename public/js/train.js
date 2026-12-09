@@ -308,6 +308,8 @@ export function trainingView() {
       card('Slutspel', 'Klassiska slutspel mot Stockfish.', '/endgames', 'Välj slutspel'),
       card('Träna på dina misstag', 'Analysera ett parti och få dina misstag som uppgifter.', '/games', 'Mina partier'),
       card('Spela mot datorn', 'Fjorton motståndare från nybörjare till full styrka.', '/bot', 'Välj motståndare'),
+      card('Öppningsrepertoar', 'Bygg upp vad du spelar som vit och svart, öva in det och se var du avviker i dina partier.', '/repertoire', 'Min repertoar'),
+      card('Importera parti', 'Klistra in ett parti från en annan sajt och få analys med förklaringar till varje drag.', '/import', 'Importera'),
       card('Lektioner', 'Lär dig grunderna steg för steg: pjäserna, matt, taktik, öppningen och slutspelet.', '/learn', 'Börja lära dig'),
       card('Brädseende', 'Hitta rutorna snabbt och spela blindschack.', '/vision', 'Öva brädseende'),
       card('Studier', 'Spela in egna varianter med kommentarer och pilar, och dela dem.', '/studies', 'Mina studier')),

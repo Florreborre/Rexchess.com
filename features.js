@@ -160,7 +160,15 @@ module.exports = (ctx) => {
     for (const sql of ['DELETE FROM sessions WHERE user_id = ?', 'DELETE FROM friendships WHERE user_id = ?1 OR friend_id = ?1',
       'DELETE FROM tournament_players WHERE user_id = ?', 'DELETE FROM achievements WHERE user_id = ?', 'DELETE FROM blocks WHERE user_id = ?1 OR blocked_id = ?1',
       'DELETE FROM flags WHERE user_id = ?', "DELETE FROM corr_games WHERE status != 'finished' AND (white_id = ?1 OR black_id = ?1 OR host_id = ?1)",
-      'UPDATE games SET white_id = NULL WHERE white_id = ?', 'UPDATE games SET black_id = NULL WHERE black_id = ?', 'DELETE FROM users WHERE id = ?']) w.run(sql, u.id);
+      'UPDATE games SET white_id = NULL WHERE white_id = ?', 'UPDATE games SET black_id = NULL WHERE black_id = ?',
+      // Allt som tillkommit senare: privata uppgifter raderas, offentliga inlägg blir anonyma.
+      'DELETE FROM messages WHERE from_id = ?1 OR to_id = ?1', 'DELETE FROM notifications WHERE user_id = ?', 'DELETE FROM follows WHERE follower_id = ?1 OR followee_id = ?1',
+      'DELETE FROM mirror_bots WHERE user_id = ?', 'DELETE FROM repertoire WHERE user_id = ?', 'DELETE FROM studies WHERE owner_id = ?', 'DELETE FROM league WHERE user_id = ?', 'DELETE FROM league_tier WHERE user_id = ?',
+      'DELETE FROM challenge_claims WHERE user_id = ?', 'DELETE FROM puzzle_log WHERE user_id = ?', 'DELETE FROM final_players WHERE user_id = ?', 'DELETE FROM blog_likes WHERE user_id = ?',
+      "UPDATE forum_posts SET user_id = NULL, username = 'Borttaget konto' WHERE user_id = ?", "UPDATE forum_threads SET user_id = NULL, username = 'Borttaget konto' WHERE user_id = ?",
+      "UPDATE blog_posts SET user_id = NULL, username = 'Borttaget konto' WHERE user_id = ?", "UPDATE blog_comments SET user_id = NULL, username = 'Borttaget konto' WHERE user_id = ?",
+      "UPDATE chat_messages SET user_id = NULL, username = 'Borttaget konto' WHERE user_id = ?",
+      'DELETE FROM users WHERE id = ?']) w.run(sql, u.id);
     res.setHeader('Set-Cookie', 'sid=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0');
     res.json({ ok: true });
     for (const ws of sockets.get(u.id) || []) ws.close();
@@ -379,6 +387,7 @@ module.exports = (ctx) => {
   });
 
   // ---------- WebSocket: chatt, åskådare, ångra drag, returmatch, länk ----------
+  const saveChat = mirrored('INSERT INTO chat_messages (room, user_id, username, title, text, created_at) VALUES (?, ?, ?, ?, ?, ?)');
   const rooms = new Map(); // "game:<id>" | "tournament:<id>" | "club:<id>" -> { subs: Set<ws>, log: [] }
   const lastChat = new Map();
   const recent = new Map(); // nyss avslutade partier, för returmatch
@@ -389,6 +398,10 @@ module.exports = (ctx) => {
         const name = String(m.room || '');
         if (!/^(game|tournament|club):[\w-]{1,40}$/.test(name)) return;
         const rm = room(name);
+        if (!rm.loaded && !name.startsWith('game:')) { // hämta sparade meddelanden första gången rummet öppnas
+          rm.loaded = true;
+          rm.log = one('SELECT user_id AS uid, username AS user, title, text, created_at AS at FROM chat_messages WHERE room = ? ORDER BY created_at DESC LIMIT 60').all(name).reverse();
+        }
         rm.subs.add(ws);
         ws.send(JSON.stringify({ t: 'chatlog', room: name, messages: rm.log.filter((x) => !isBlocked(userId, x.uid)).map(({ uid, ...x }) => x) }));
         break;
@@ -404,11 +417,13 @@ module.exports = (ctx) => {
           const game = gamesById.get(name.slice(5));
           if (!game || (game.white.id !== userId && game.black.id !== userId)) return;
         }
+        if (name.startsWith('club:') && one('SELECT club_id FROM club_members WHERE user_id = ?').get(userId)?.club_id !== name.slice(5)) return; // bara klubbens medlemmar
         lastChat.set(userId, Date.now());
         const u = q.userById.get(userId);
         const msg = { uid: userId, user: u.username, title: titleFor(u.peak, u.games), text, at: Date.now() };
         rm.log.push(msg);
         if (rm.log.length > 60) rm.log.shift();
+        if (!name.startsWith('game:')) saveChat.run(name, userId, msg.user, msg.title || null, text, msg.at);
         const { uid, ...pub } = msg;
         const data = JSON.stringify({ t: 'chat', room: name, message: pub });
         for (const s of rm.subs) if (s.readyState === 1 && !isBlocked(s.userId, userId)) s.send(data);
