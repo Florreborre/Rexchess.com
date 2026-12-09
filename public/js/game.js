@@ -1,6 +1,6 @@
 // Spelvyer: lobby, onlineparti och parti mot datorn.
 import { Chess } from '/vendor/chess.js';
-import { h, state, api, fmtClock, REASONS, playSound, moveSound, endSound, roman, go, flagOf, avatarImg, icon, pieceSvg, settings } from './util.js';
+import { h, state, api, fmtClock, REASONS, playSound, moveSound, endSound, roman, go, flagOf, avatarImg, icon, pieceSvg, settings, keepVisible } from './util.js';
 import { gotwCard, topCard } from './social.js';
 import { finalCard } from './community.js';
 import { chatBox } from './chat.js';
@@ -160,7 +160,7 @@ export class GameScreen {
       rows.push(h('div.mvrow', h('span.mvnum', `${roman(i / 2 + 1)}.`), cell(i), cell(i + 1)));
     }
     this.moveList.replaceChildren(...(rows.length ? rows : [h('div.muted', 'Inga drag ännu.')]));
-    this.moveList.querySelector('.current')?.scrollIntoView({ block: 'nearest' });
+    keepVisible(this.moveList.querySelector('.current'));
     this.panel.replaceChildren(...(m.panel || []).filter(Boolean));
     this.renderClocks();
   }
@@ -626,7 +626,7 @@ export function botView(ctx) {
         }, 'Erbjud remi'),
         h('button', {
           disabled: b.thinking || b.moves.length < (b.color === 'w' ? 2 : 3),
-          onclick: () => { b.moves.splice(-2); b.draw(); },
+          onclick: () => { b.moves.splice(-2); Object.assign(b, { botOffer: false, playerOffer: false, note: null, lowCount: 0, evenCount: 0 }); b.draw(); },
         }, 'Ångra drag'),
         confirmButton('Ge upp', () => {
           b.over = { result: b.color === 'w' ? '0-1' : '1-0', reason: 'resign' };

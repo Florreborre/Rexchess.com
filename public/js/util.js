@@ -39,6 +39,21 @@ const ICONS = {
   film: [['rect', { x: 3.5, y: 4.5, width: 17, height: 15, rx: 2 }], ['path', { d: 'M7.5 4.5v15M16.5 4.5v15M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4' }]],
   compass: [['circle', { cx: 12, cy: 12, r: 8.5 }], ['path', { d: 'M15.5 8.5l-2 5-5 2 2-5z' }]],
 };
+// Visar ett element (t.ex. aktuellt drag i draglistan) genom att bara skrolla listan det ligger i – aldrig hela sidan.
+// scrollIntoView skrollar alla föräldrar, och på mobil (där draglistan ligger under brädet) hoppade sidan då ner efter varje drag.
+export function keepVisible(item) {
+  if (!item) return;
+  let box = item.parentElement;
+  while (box && box !== document.body) {
+    const o = getComputedStyle(box).overflowY;
+    if ((o === 'auto' || o === 'scroll') && box.scrollHeight > box.clientHeight) break;
+    box = box.parentElement;
+  }
+  if (!box || box === document.body) return;
+  const b = box.getBoundingClientRect(), r = item.getBoundingClientRect();
+  if (r.top < b.top) box.scrollTop += r.top - b.top;
+  else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom;
+}
 export function icon(name, size = 18, cls = '') {
   return svg('svg', { viewBox: '0 0 24 24', width: size, height: size, class: ('ico ' + cls).trim(), fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8,
     'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' }, ...(ICONS[name] || []).map(([tag, attrs]) => svg(tag, attrs)));

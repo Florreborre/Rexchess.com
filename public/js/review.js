@@ -1,6 +1,6 @@
 // Partianalys: Stockfish går igenom varje ställning, varje drag bedöms och spelarna får en träffsäkerhet.
 import { Chess } from '/vendor/chess.js';
-import { h, svg, state, api, REASONS, roman, go as navigate, icon } from './util.js';
+import { h, svg, state, api, REASONS, roman, go as navigate, icon, keepVisible } from './util.js';
 import { Board } from './board.js';
 import { getEngine } from './engine.js';
 import { matchOpening } from './openings.js';
@@ -360,7 +360,7 @@ function mount(root, src) {
         h('button.primary', { onclick: nextKey, disabled: ply >= n }, 'Nästa nyckeldrag'),
         mistakes().length > 0 && h('button', { onclick: () => { state.training = mistakes(); navigate('/train'); } }, `Träna på misstagen (${mistakes().length})`), share()].filter(Boolean));
     }
-    side.querySelector('.mv.current')?.scrollIntoView({ block: 'nearest' });
+    keepVisible(side.querySelector('.mv.current'));
   }
 
   let shareEl = null;

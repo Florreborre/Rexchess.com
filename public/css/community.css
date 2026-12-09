@@ -127,3 +127,12 @@ a.simulcell:hover { border-color: var(--gold); }
 /* ---------- Spegelboten ---------- */
 .mirrorcard { margin: 10px 0 4px; padding: 14px 16px; border: 1px solid var(--gold); border-radius: 12px; background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 12%, var(--panel)), var(--panel)); }
 .mirrorcard h3 { margin-top: 0; border: 0; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+
+/* Kortens dekorpjäs fick sticka ut utanför kortet, så att startsidan gick att skrolla i sidled på mobil. */
+.has-art { overflow: hidden; }
+
+/* Mobil: inloggad blev sidhuvudet bredare än skärmen (allt på en rad), och aviseringspanelen hamnade utanför till vänster. */
+@media (max-width: 700px) {
+  #userbox { flex-wrap: wrap; white-space: normal; max-width: 100%; row-gap: 6px; }
+  .notepanel { position: fixed; left: 8px; right: 8px; top: 70px; width: auto; max-height: 70vh; }
+}

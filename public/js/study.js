@@ -1,6 +1,6 @@
 // Studier: egna anteckningar med kapitel, varianter, kommentarer, pilar och markerade rutor. Kan delas med andra.
 import { Chess } from '/vendor/chess.js';
-import { h, state, api, go, userLink, playSound, moveSound, icon } from './util.js';
+import { h, state, api, go, userLink, playSound, moveSound, icon, keepVisible } from './util.js';
 import { Board } from './board.js';
 import { getEngine } from './engine.js';
 // Fyller ett element; tomma värden (null, false) hoppas över i stället för att visas som text.
@@ -207,7 +207,7 @@ function mount(root, study, owner) {
       isPublic && h('button.small', { onclick: (e) => navigator.clipboard?.writeText(location.href).then(() => { e.target.textContent = 'Länken är kopierad'; }) }, 'Kopiera länk'),
       owner && h('button.small.danger', { onclick: async () => { if (!confirm('Ta bort hela studien? Det går inte att ångra.')) return; await api(`/api/studies/${study.id}`, { delete: true }); go('/studies'); } }, 'Ta bort studien'));
     renderStatus();
-    side.querySelector('.mv.current')?.scrollIntoView({ block: 'nearest' });
+    keepVisible(side.querySelector('.mv.current'));
     runEngine();
   }
   render();
